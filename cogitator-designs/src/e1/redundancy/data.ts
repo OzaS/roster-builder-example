@@ -5,7 +5,7 @@ import type { Kind } from "../../sample";
  * Sample data for the Redundancy view (X1, Proposal): the X0 synthetic dataset of the Battle Augur docs
  * (`docs/06 DKLPO Format/examples/x0/`, "Lantern Marches"), with its planted copies R1–R10 as `augur dklpo clones` reports
  * them and the changes `augur dklpo extract --dry-run` plans (counts, bytes, lines and file names are the commands' own,
- * run on 2026-11-27). The large state is invented at the scale the plan reports for real data (counts only), with
+ * run on 2026-11-27; run again on 2026-11-28 after R11, the nested copy Ward Lantern, was planted in X0). The large state is invented at the scale the plan reports for real data (counts only), with
  * invented names (DEC-001).
  */
 
@@ -53,14 +53,14 @@ export type Group = {
 const m = (module: string, key: string, kind: Member["kind"], file: string, line: number, bytes: number, keeps?: string[]): Member =>
   ({ path: `${module}:${key}`, module, kind, file: `${module}/${file}`, line, bytes, keeps });
 
-export const LOGIC_BYTES = 12659;
+export const LOGIC_BYTES = 12891;
 
-/** The nine groups `augur dklpo clones` reports on X0, in its order (ranked by saved bytes within each kind). */
+/** The ten groups `augur dklpo clones` reports on X0 (after R11), in its order (ranked by saved bytes within each kind). */
 export const x0Groups: Group[] = [
   {
     id: "ember-guild:levy-band", name: "Levy Band", key: "levy-band", kind: "identical", subject: "entry", entryKind: "unit", saved: 287, shared: 8, base: "common-kit:levy-band",
     members: [m("ember-guild", "levy-band", "unit", "entries.dkl", 25, 214), m("moss-covenant", "levy-band", "unit", "entries.dkl", 26, 214), m("tide-compact", "levy-band", "unit", "entries.dkl", 22, 214)],
-    differences: [], plan: { overlays: 0, moved: 3, removed: 9, after: 12373, files: 8 },
+    differences: [], plan: { overlays: 0, moved: 3, removed: 9, after: 12605, files: 8 },
   },
   {
     id: "ember-guild:shield-line", name: "Shield Line", key: "shield-line", kind: "value-only", subject: "entry", entryKind: "unit", saved: 178, shared: 6, base: "common-kit:shield-line",
@@ -73,7 +73,7 @@ export const x0Groups: Group[] = [
       { place: "max.roster", values: ["max 2 in roster", "max 1 in roster", "max 3 in roster"], base: 0 },
       { place: "shieldbearer header", values: ["model shieldbearer 5..10", "model shieldbearer 10..20", "model shieldbearer 5..15"], base: 0 },
     ],
-    plan: { overlays: 4, moved: 2, removed: 6, after: 12481, files: 8 },
+    plan: { overlays: 4, moved: 2, removed: 6, after: 12713, files: 8 },
   },
   {
     id: "ember-guild:scout-riders", name: "Scout Riders", key: "scout-riders", kind: "value-only", subject: "entry", entryKind: "unit", saved: 83, shared: 5, base: "common-kit:scout-riders",
@@ -86,33 +86,38 @@ export const x0Groups: Group[] = [
       { place: "cost.pts", values: ["cost pts 60", "cost pts 55", "cost pts 65"], base: 0 },
       { place: "rider cost.pts", values: ["cost pts 14", "cost pts 13", "cost pts 15"], base: 0 },
     ],
-    plan: { overlays: 4, moved: 2, removed: 6, after: 12577, files: 8 },
+    plan: { overlays: 4, moved: 2, removed: 6, after: 12809, files: 8 },
   },
   {
     id: "ember-guild:stalker-beast", name: "Stalker Beast", key: "stalker-beast", kind: "value-only", subject: "entry", entryKind: "unit", saved: 0, shared: 4, base: "common-kit:stalker-beast",
     members: [m("ember-guild", "stalker-beast", "unit", "entries.dkl", 86, 137, []), m("moss-covenant", "stalker-beast", "unit", "entries.dkl", 67, 137, ["stalker: profile row 8\" | 3 | 5 | 5"]), m("tide-compact", "stalker-beast", "unit", "entries.dkl", 96, 137, ["stalker: profile row 7\" | 4 | 6 | 4"])],
     differences: [{ place: "stalker/stalker header", values: ["profile stalker: fighter | 8\" | 4 | 5 | 4", "profile stalker: fighter | 8\" | 3 | 5 | 5", "profile stalker: fighter | 7\" | 4 | 6 | 4"], base: 0 }],
-    plan: { overlays: 2, moved: 2, removed: 6, after: 12675, files: 8 },
+    plan: { overlays: 2, moved: 2, removed: 6, after: 12907, files: 8 },
   },
   {
     id: "ember-guild:signal-horn", name: "Signal Horn", key: "signal-horn", kind: "identical", subject: "entry", entryKind: "upgrade", saved: 8, shared: 3, base: "common-kit:signal-horn",
-    members: [m("ember-guild", "signal-horn", "upgrade", "entries.dkl", 106, 85), m("moss-covenant", "signal-horn", "upgrade", "entries.dkl", 92, 85), m("tide-compact", "signal-horn", "upgrade", "entries.dkl", 113, 85)],
-    differences: [], plan: { overlays: 0, moved: 1, removed: 3, after: 12652, files: 8 },
+    members: [m("ember-guild", "signal-horn", "upgrade", "entries.dkl", 110, 85), m("moss-covenant", "signal-horn", "upgrade", "entries.dkl", 96, 85), m("tide-compact", "signal-horn", "upgrade", "entries.dkl", 113, 85)],
+    differences: [], plan: { overlays: 0, moved: 2, removed: 6, after: 12884, files: 8 },
+  },
+  {
+    id: "ember-guild:ember-golem/ward-lantern", name: "Ward Lantern", key: "ward-lantern", kind: "identical", subject: "entry", entryKind: "upgrade", saved: 1, shared: 3, base: "common-kit:ward-lantern",
+    members: [m("ember-guild", "ember-golem/ward-lantern", "upgrade", "entries.dkl", 101, 116), m("moss-covenant", "bark-colossus/ward-lantern", "upgrade", "entries.dkl", 91, 116)],
+    differences: [], plan: { overlays: 0, moved: 1, removed: 2, after: 12895, files: 6 },
   },
   {
     id: "ember-guild:rally", name: "Rally", key: "rally", kind: "identical", subject: "rule", entryKind: "rule", saved: 0, shared: 1, base: "common-kit:rally",
     members: [m("ember-guild", "rally", "rule", "entries.dkl", 1, 21), m("moss-covenant", "rally", "rule", "entries.dkl", 1, 21), m("tide-compact", "rally", "rule", "entries.dkl", 1, 21)],
-    differences: [], plan: { overlays: 0, moved: 1, removed: 3, after: 12735, files: 8 },
+    differences: [], plan: { overlays: 0, moved: 2, removed: 6, after: 12967, files: 8 },
   },
   {
     id: "ember-guild:throwing-axe", name: "Throwing Axe", key: "throwing-axe", kind: "identical", subject: "profile", entryKind: "profile", saved: 0, shared: 1, base: "common-kit:throwing-axe",
     members: [m("ember-guild", "throwing-axe", "profile", "entries.dkl", 7, 42), m("moss-covenant", "throwing-axe", "profile", "entries.dkl", 7, 42), m("tide-compact", "throwing-axe", "profile", "entries.dkl", 7, 42)],
-    differences: [], plan: { overlays: 0, moved: 1, removed: 3, after: 12768, files: 8 },
+    differences: [], plan: { overlays: 0, moved: 1, removed: 3, after: 12976, files: 8 },
   },
   {
     id: "ash-lodge:smoke-flask", name: "Smoke Flask", key: "smoke-flask", kind: "identical", subject: "profile", entryKind: "profile", saved: 0, shared: 1, base: "common-kit:smoke-flask",
     members: [m("ash-lodge", "smoke-flask", "profile", "module.dkl", 19, 33), m("tide-compact", "smoke-flask", "profile", "entries.dkl", 8, 33)],
-    differences: [], plan: { overlays: 0, moved: 1, removed: 2, after: 12756, files: 6 },
+    differences: [], plan: { overlays: 0, moved: 2, removed: 4, after: 12970, files: 6 },
   },
   {
     id: "ember-guild:standard-guard", name: "Standard Guard", key: "standard-guard", kind: "similar", subject: "entry", entryKind: "unit", saved: 0, shared: 11,
@@ -122,8 +127,10 @@ export const x0Groups: Group[] = [
 ];
 
 /** Density (X1-6, MQ-10): bytes of every member beyond one per identical or value-only group, over the logic bytes. */
-export const x0Density = { cloneBytes: 1784, logicBytes: LOGIC_BYTES };
-export const afterShieldLine = { cloneBytes: 1361, logicBytes: 12481 };
+export const x0Density = { cloneBytes: 1900, logicBytes: LOGIC_BYTES };
+export const afterShieldLine = { cloneBytes: 1477, logicBytes: 12713 };
+/** After every identical and value-only group is extracted, one after another (the empty state). */
+export const afterAll = { cloneBytes: 0, logicBytes: 12596 };
 
 /** The change `extract ember-guild:shield-line --dry-run` plans, file by file (the base, the members' overlays, the names). */
 /** A line of a planned file: removed, added, or kept as it is (shown for context). */

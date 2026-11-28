@@ -10,6 +10,8 @@ import { flagsFrom, LinkedPage } from "./page";
 import { Pill } from "./parts";
 import { BackForward, Sidebar, SourceList, Win, type Mode } from "./shell";
 import { TEXT_MIN } from "./SourceScreen";
+import { ashLodge, CINDER, InheritedCellsPage, x0WithAshLodge } from "./InheritedCells";
+import { x0Tables } from "../redundancy/data";
 import { PageTools, Tip } from "./toolbar";
 import "./feedback.css";
 
@@ -17,10 +19,12 @@ import "./feedback.css";
  * The entry page after the user's feedback of 2026-11-26 (approved Proposals FB1, FB7, FB8, FB9), drawn on the E1 editor
  * shell: the page toolbar with icon buttons, Source and Run, and a ⋯ menu (FB1); the text-pack text on the page, a
  * rule's text as a Text block and the text behind `$` resolved (FB7); drag handles on the sidebar, the source list and
- * the page / text split (FB8); a profile cell edited in place (FB9). Static starting states, no focus on mount.
+ * the page / text split (FB8); a profile cell edited in place (FB9). XL-A7 (approved 2026-11-28): a derived profile's
+ * inherited `$` cell shows the base's text and language tag, on the X0 dataset (`InheritedCells`). Static starting states,
+ * no focus on mount.
  */
-export type EntryPageState = "toolbar" | "toolbar-menu" | "toolbar-tip" | "rule-text" | "label-text" | "resize-list" | "resize-split" | "cell-edit";
-export const entryPageStates: EntryPageState[] = ["toolbar", "toolbar-menu", "toolbar-tip", "rule-text", "label-text", "resize-list", "resize-split", "cell-edit"];
+export type EntryPageState = "toolbar" | "toolbar-menu" | "toolbar-tip" | "rule-text" | "label-text" | "resize-list" | "resize-split" | "cell-edit" | "inherited-text" | "inherited-text-tip";
+export const entryPageStates: EntryPageState[] = ["toolbar", "toolbar-menu", "toolbar-tip", "rule-text", "label-text", "resize-list", "resize-split", "cell-edit", "inherited-text", "inherited-text-tip"];
 
 const SQUAD = "iron-wardens:warden-squad";
 const CAPTAIN = "iron-wardens:warden-captain";
@@ -89,7 +93,8 @@ function Handle({ x, label, value, min, max, active, tip, onChange, onReset, onD
 
 export function EntryPageScreen({ mode, state = "toolbar", interactive }: { mode: Mode; state?: string; interactive: boolean }) {
   const s = (entryPageStates.includes(state as EntryPageState) ? state : "toolbar") as EntryPageState;
-  const entry = s === "rule-text" ? RULE : s === "label-text" ? CAPTAIN : SQUAD;
+  const inherited = s === "inherited-text" || s === "inherited-text-tip";
+  const entry = inherited ? CINDER : s === "rule-text" ? RULE : s === "label-text" ? CAPTAIN : SQUAD;
   const split = s === "resize-split";
   const resizing = s === "resize-list";
 
@@ -105,7 +110,7 @@ export function EntryPageScreen({ mode, state = "toolbar", interactive }: { mode
 
   const pageIssues = allDiagnostics.filter((d) => d.where === entry || d.where.startsWith(`${entry}/`));
   const placed = allDiagnostics.map((d) => place(d)).filter((p): p is NonNullable<typeof p> => Boolean(p && p.module === ironWardens.id));
-  const listSource = s === "rule-text" ? sourceById("demo-skirmish")! : sourceById("iron-wardens")!;
+  const listSource = inherited ? ashLodge : s === "rule-text" ? sourceById("demo-skirmish")! : sourceById("iron-wardens")!;
 
   /* FB9: Attack on Warden Squad's profile table, in place; the keys under the table. */
   const cellEdit = s === "cell-edit" ? { [PROFILE]: { cell: 1, content: <>4<span className="cg-caret" aria-hidden /></> } } : undefined;
@@ -115,7 +120,7 @@ export function EntryPageScreen({ mode, state = "toolbar", interactive }: { mode
   /* FB7: the text behind `$` shown resolved, with its language. */
   const texts = s === "label-text" ? { [LABEL]: "Squad leader" } : undefined;
 
-  const page = s === "rule-text" ? <RulePage /> : (
+  const page = inherited ? <InheritedCellsPage tip={s === "inherited-text-tip"} /> : s === "rule-text" ? <RulePage /> : (
     <LinkedPage key={s} id={entry} module={ironWardens} flags={flagsFrom(placed)} sel={split ? { line: SQUAD_DECL + 2, onSelect: () => undefined } : undefined}
       after={after} cellEdit={cellEdit} texts={texts} noTail={split} />
   );
@@ -124,11 +129,11 @@ export function EntryPageScreen({ mode, state = "toolbar", interactive }: { mode
       onFix={() => undefined} onUndo={() => undefined} onDiff={() => undefined} onAll={() => undefined} onChecks={() => undefined} onInsert={() => undefined} onProperties={() => undefined} />
   );
 
-  const crumbs = s === "rule-text" ? <>Demo Skirmish<span>/</span>Shield Wall</> : s === "label-text" ? <>Iron Wardens<span>/</span>Warden Captain</> : <>Iron Wardens<span>/</span>Warden Squad</>;
+  const crumbs = inherited ? <>Ash Lodge<span>/</span>Cinder Warden</> : s === "rule-text" ? <>Demo Skirmish<span>/</span>Shield Wall</> : s === "label-text" ? <>Iron Wardens<span>/</span>Warden Captain</> : <>Iron Wardens<span>/</span>Warden Squad</>;
   const main = (
     <main className="d-main" aria-label="Entry">
       <header className="d-top">
-        <BackForward back={s === "rule-text" ? "Warden Squad" : undefined} />
+        <BackForward back={s === "rule-text" ? "Warden Squad" : inherited ? "Ash Priest" : undefined} />
         <span className="d-crumbs">{crumbs}</span>
         <span className="d-spacer" />
         <PageTools key={s} interactive={interactive} menu={s === "toolbar-menu"} tip={s === "toolbar-tip" ? "checks" : null} source={split} />
@@ -154,7 +159,7 @@ export function EntryPageScreen({ mode, state = "toolbar", interactive }: { mode
       ) : (
         <div className="d-scroll helper-floating">
           <div className="d-doc">{page}</div>
-          {helper}
+          {inherited ? null : helper}
         </div>
       )}
     </main>
@@ -165,7 +170,8 @@ export function EntryPageScreen({ mode, state = "toolbar", interactive }: { mode
     <Win mode={mode} interactive={interactive}>
       <div className={`d-grid cg-fb-grid${drag === "side" || drag === "list" ? " dragging" : ""}`} style={{ gridTemplateColumns: columns }}
         onPointerDownCapture={(event) => { if (drag && !(event.target as HTMLElement).closest(".cg-fb-handle")) { setDrag(null); setTouched(true); } }}>
-        <Sidebar width={side} source={split ? null : listSource.id} entry={entry} updates={allDiagnostics.length} />
+        <Sidebar width={side} source={split ? null : listSource.id} entry={entry} updates={inherited ? 0 : allDiagnostics.length}
+          dataset={inherited ? { name: "Lantern Marches", mark: "L", sources: x0WithAshLodge, tables: x0Tables } : undefined} redundancy={inherited ? { count: "6" } : undefined} />
         {split ? <section className="d-src" aria-hidden /> : <SourceList width={list} source={listSource} entry={entry} />}
         {main}
         <aside className="d-panel" aria-hidden />

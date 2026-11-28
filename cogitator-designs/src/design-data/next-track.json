@@ -415,6 +415,34 @@
       "source": "User feedback 2026-11-26 (review page battle-augur-captures/feedback-2026-11-26/review); approved by the user 2026-11-26"
     },
     {
+      "id": "cg-xl-a7-inherited-cell-text",
+      "title": "E1: A derived profile's inherited $ cells show the base's text (XL-A7)",
+      "kind": "look",
+      "status": "approved",
+      "platforms": [
+        "desktop"
+      ],
+      "open": {
+        "desktop": "e1-editor-entry-page"
+      },
+      "summary": "States inherited-text and inherited-text-tip of e1-editor-entry-page, on the X0 dataset: a derived profile (profile smoke-flask extends common-kit:smoke-flask, in Cinder Warden's Flamebearer) shows its inherited $ cells with the base's text and the en tag on its table, the same way an inherited row's cells do (Signal Horn's Effect). The row stays locked (it isn't written here). The cell's tooltip names the base's pack and where to edit: “Common Kit’s text (common-kit/text/en.dkl), inherited through extends: edit it on Common Kit’s Smoke Flask”. Nothing else changes: the profile's own page (no row table) stays as built.",
+      "source": "X1 language readings review (review page battle-augur-captures/xl-lang/review/xl-proposals.html); approved by the user 2026-11-28"
+    },
+    {
+      "id": "cg-xl-a6-shared-text-choice",
+      "title": "E1: Editing a shared text, save shared or as the member's own (XL-A6)",
+      "kind": "look",
+      "status": "proposal",
+      "platforms": [
+        "desktop"
+      ],
+      "open": {
+        "desktop": "e1-editor-shared-text"
+      },
+      "summary": "The choice is approved in principle by the user (2026-11-28: A stays, with a choice of B); this look is a Proposal. On a member's text that its own $ position reads from the base's pack through the fallback, the field's foot names the shared text and the entries that read it, then two save actions: Save shared text (↵, the default, as built: the base's entry, every member reads it) and Save as <member>'s own (⌥↵: the member's own key in its own pack, an override; the other members keep the base's text), and Esc cancels. After Save as own the head names the member's pack and a line says the shared text stays for the others. Texts on statements the member only inherits stay locked.",
+      "source": "X1 language readings review (review page battle-augur-captures/xl-lang/review/xl-proposals.html), XL-A6 changed by the user 2026-11-28; drawn 2026-11-28"
+    },
+    {
       "id": "cg-e1-tools-convert-feedback",
       "title": "E1: Convert, narrow report header and Open dataset",
       "kind": "look",

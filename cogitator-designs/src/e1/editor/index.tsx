@@ -7,6 +7,7 @@ import { HelperNoFixScreen } from "./HelperNoFixScreen";
 import { PageEditScreen } from "./PageEditScreen";
 import { PinnedPagesScreen } from "./PinnedPagesScreen";
 import { ReferencesScreen } from "./ReferencesScreen";
+import { SharedTextScreen } from "./SharedTextScreen";
 import { SourceScreen } from "./SourceScreen";
 
 /** Worker B: source text beside the page, go to definition / backlinks / peek, the diagnostics inbox, in-editor empty states. */
@@ -145,7 +146,7 @@ export const editorScreens: E1Screen[] = [
     title: "Entry page: toolbar, text pack, resizing, cells",
     item: "cg-e1-editor-entry-page",
     summary:
-      "The entry page after the user's feedback of 2026-11-26 (approved Proposals FB1, FB7, FB8, FB9). FB1, the toolbar (option A): Back / Forward and the crumbs, then Run checks (the checklist icon, so the play icon means only Run) and Layer changes as icon buttons, a thin divider, Source and Run with their labels (Run the accent button: accent text, the play icon filled), and a ⋯ button whose menu lists Run checks ⌘⇧C, Layer changes ⌘⌥L, Source beside the page ⌘⌥U and Run the dataset ⌘R, then Focus mode ⌘. drawn disabled (not built yet) and “Every command and its key: ⌘K”. Keys leave the bar and appear in tooltips; Focus leaves the bar (it stays on ⌘.); “Read-only” stays only in the sidebar footer; below 1030 px of window Source and Run become their icons too. FB7, text-pack text on the page in the current language: a rule's text as a Text block under the properties (“Text”, the language, the text pack it comes from, “Click to edit”), and the text behind `$` in profile cells, names and labels shown resolved with its language; edits are saved into the pack, one undo step each; a missing text keeps the “No text” tag. FB8, drag handles on the sidebar's and the source list's right edge and on the page / text split, drawn as the helper panel's: an accent line on hover or drag, a col-resize cursor; the page keeps at least 480 px; double-click goes back to the drawn width; widths are remembered; a focused handle takes ← →. FB9 (its own later slice, after FB7): a profile table's cell edits in place, with the accent ring and the caret; Tab / ⇧Tab move between cells, ↵ saves, Esc cancels, one undo step per cell.",
+      "The entry page after the user's feedback of 2026-11-26 (approved Proposals FB1, FB7, FB8, FB9). FB1, the toolbar (option A): Back / Forward and the crumbs, then Run checks (the checklist icon, so the play icon means only Run) and Layer changes as icon buttons, a thin divider, Source and Run with their labels (Run the accent button: accent text, the play icon filled), and a ⋯ button whose menu lists Run checks ⌘⇧C, Layer changes ⌘⌥L, Source beside the page ⌘⌥U and Run the dataset ⌘R, then Focus mode ⌘. drawn disabled (not built yet) and “Every command and its key: ⌘K”. Keys leave the bar and appear in tooltips; Focus leaves the bar (it stays on ⌘.); “Read-only” stays only in the sidebar footer; below 1030 px of window Source and Run become their icons too. FB7, text-pack text on the page in the current language: a rule's text as a Text block under the properties (“Text”, the language, the text pack it comes from, “Click to edit”), and the text behind `$` in profile cells, names and labels shown resolved with its language; edits are saved into the pack, one undo step each; a missing text keeps the “No text” tag. FB8, drag handles on the sidebar's and the source list's right edge and on the page / text split, drawn as the helper panel's: an accent line on hover or drag, a col-resize cursor; the page keeps at least 480 px; double-click goes back to the drawn width; widths are remembered; a focused handle takes ← →. FB9 (its own later slice, after FB7): a profile table's cell edits in place, with the accent ring and the caret; Tab / ⇧Tab move between cells, ↵ saves, Esc cancels, one undo step per cell. XL-A7 (approved by the user 2026-11-28, not built yet; Next-track item cg-xl-a7-inherited-cell-text): a derived profile (`profile smoke-flask extends common-kit:smoke-flask`, drawn on the X0 dataset) shows its inherited `$` cells with the base's text and language tag on its table, the same way an inherited row's cells do; the row stays locked (it isn't written here); the cell's tooltip names the base's pack and says to edit the text on the base's page (“Common Kit’s text (common-kit/text/en.dkl), inherited through extends: edit it on Common Kit’s Smoke Flask”).",
     states: [
       { id: "toolbar", title: "Toolbar: icons, Source, Run, ⋯" },
       { id: "toolbar-menu", title: "Toolbar: the ⋯ menu" },
@@ -155,12 +156,27 @@ export const editorScreens: E1Screen[] = [
       { id: "resize-list", title: "Resizing the source list" },
       { id: "resize-split", title: "The page / text split's handle" },
       { id: "cell-edit", title: "A profile cell edited in place" },
+      { id: "inherited-text", title: "XL-A7: a derived profile's inherited $ cell shows the base's text" },
+      { id: "inherited-text-tip", title: "XL-A7: the inherited cell's tooltip" },
     ],
     tryIt: [
       { what: "Toolbar", how: "hover or focus a toolbar button for its tooltip and key; ⋯ opens the menu, Esc closes it; Layer changes toggles." },
       { what: "Resize", how: "drag the line at the sidebar's or the list's right edge (the page keeps 480 px); ← → on a focused handle; double-click goes back to the drawn width." },
     ],
     render: ({ mode, state, interactive }) => <EntryPageScreen mode={mode} state={state} interactive={interactive} />,
+  },
+  {
+    id: "e1-editor-shared-text",
+    group: "Edit",
+    title: "Editing a shared text (XL-A6, Proposal)",
+    item: "cg-xl-a6-shared-text-choice",
+    summary:
+      "Proposal (XL-A6, 2026-11-28): the user approved the choice in principle (A stays, with a choice of B); this look is not approved yet. A member that writes its own `text: $` (Ember Guild's Rally, which extends common-kit:rally) reads Common Kit's entry through the fallback while its own pack has none. Editing that text still writes the base's shared entry by default (A, as built), but the field's foot now says so: “Shared text: Common Kit's rally.text, read by 3 entries: Ember Guild's, Moss Covenant's and Tide Compact's Rally.” Two save actions follow: Save shared text (↵, the accent button: writes common-kit/text/en.dkl, every member reads it) and Save as Ember Guild's own (⌥↵: writes rally.text to ember-guild/text/en.dkl, an override; the other members keep Common Kit's text), then Esc cancels. Each button's tooltip names the file it writes and who reads it. After Save as own, the Text block's head names the member's pack, the Extends row reads “1 own, its own text”, and a line under the block says Common Kit's shared text stays for the other two. The foot appears only on a text the member's own position reads through the fallback; a text on a statement the member only inherits stays locked, as now. Drawn on the X0 dataset as the review page drew it (R7 extracted, Ember Guild's Rally writes its own text: $).",
+    states: [
+      { id: "choice", title: "Editing: the shared text named, two save actions" },
+      { id: "saved-own", title: "After Save as Ember Guild's own" },
+    ],
+    render: ({ mode, state, interactive }) => <SharedTextScreen key={state} mode={mode} state={state ?? "choice"} interactive={interactive} />,
   },
   {
     id: "e1-editor-cells",
