@@ -5,7 +5,7 @@ import type { Kind } from "../../sample";
 import { BackForward, EditorGrid, Sidebar, SourceList, Win, useWindowKeys, type Mode } from "../editor/shell";
 import { CommandLine, Facts } from "../tools/common";
 import {
-  afterShieldLine, bigGroup, bigModulesList, bigRows, bigTotals, moduleName, refusal, shieldLineChange, shieldLineText, x0Density, x0Groups, x0Sources, x0SourcesWithPatch, x0Tables, X0_DIR,
+  afterAll, afterShieldLine, bigGroup, bigModulesList, bigRows, bigTotals, moduleName, refusal, shieldLineChange, shieldLineText, x0Density, x0Groups, x0Sources, x0SourcesWithPatch, x0Tables, X0_DIR,
   type BigRow, type CopyKind, type FileChange, type Group, type Subject,
 } from "./data";
 import "../tools/tools.css";
@@ -309,7 +309,7 @@ function Detail({ g, phase, large, onApply, onUndo, onOpen, marking, onMarking, 
           { label: "Written", value: <>{plan!.files} files<span className="d-muted">the base in common-kit/module.dkl, 3 members, 4 text packs</span></> },
           { label: "Written once", value: <>{g.shared} statements, in the base<span className="d-muted">the members keep {plan!.overlays} values of their own</span></> },
           { label: "Text", value: <>{plan!.moved} names moved to Common Kit’s pack<span className="d-muted">{plan!.removed} entries left the members’ packs</span></> },
-          { label: "Rescan", value: <>8 → 7 groups to extract<span className="d-muted">no group is new; copies {pct(afterShieldLine.cloneBytes, afterShieldLine.logicBytes)} of the logic</span></> },
+          { label: "Rescan", value: <>9 → 8 groups to extract<span className="d-muted">no group is new; copies {pct(afterShieldLine.cloneBytes, afterShieldLine.logicBytes)} of the logic</span></> },
         ]} />
         <p className="cg-tl-note">The members keep their paths, so rosters and the XML export stay as they were. Undo (⌘Z) puts every file back as one step, here or on any page.</p>
       </div>
@@ -416,7 +416,7 @@ export function RedundancyScreen({ mode, state = "list", interactive }: { mode: 
   };
 
   const remaining = x0Groups.filter((g) => g.kind !== "similar" && !applied.has(g.id) && !marks.has(g.id));
-  const density = s === "empty" ? { cloneBytes: 0, logicBytes: 12402 } : applied.has(shield.id) && applied.size === 1 ? afterShieldLine : x0Density;
+  const density = s === "empty" ? afterAll : applied.has(shield.id) && applied.size === 1 ? afterShieldLine : x0Density;
   const selected = large ? bigGroup : x0Groups.find((g) => g.id === sel) ?? null;
 
   /* ---------- the list ---------- */
@@ -445,7 +445,7 @@ export function RedundancyScreen({ mode, state = "list", interactive }: { mode: 
         {s === "empty" ? (
           <div className="cg-rd-empty">
             <Check size={18} />
-            <p><strong>Nothing left to extract.</strong> No entry, group, rule or profile is written in two modules, identically or with other numbers. 8 groups were extracted in this session (⌘Z undoes the last).</p>
+            <p><strong>Nothing left to extract.</strong> No entry, group, rule or profile is written in two modules, identically or with other numbers. 9 groups were extracted in this session (⌘Z undoes the last).</p>
           </div>
         ) : bySubject.map(({ subject, groups: all }) => {
           const groups = all.filter((g) => !marks.has(g.id));
@@ -473,10 +473,10 @@ export function RedundancyScreen({ mode, state = "list", interactive }: { mode: 
   }
 
   const counts = s === "marked"
-    ? [{ k: "Identical", g: 4, m: 11 }, { k: "Value-only", g: 3, m: 9 }, { k: "Similar", g: 1, m: 2 }, { k: "Marked not copies", g: 1, m: 3 }]
+    ? [{ k: "Identical", g: 5, m: 13 }, { k: "Value-only", g: 3, m: 9 }, { k: "Similar", g: 1, m: 2 }, { k: "Marked not copies", g: 1, m: 3 }]
     : s === "empty"
     ? [{ k: "Identical", g: 0, m: 0 }, { k: "Value-only", g: 0, m: 0 }, { k: "Similar", g: 1, m: 2 }]
-    : [{ k: "Identical", g: 5, m: 14 }, { k: "Value-only", g: applied.has(shield.id) ? 2 : 3, m: applied.has(shield.id) ? 6 : 9 }, { k: "Similar", g: 1, m: 2 }];
+    : [{ k: "Identical", g: 6, m: 16 }, { k: "Value-only", g: applied.has(shield.id) ? 2 : 3, m: applied.has(shield.id) ? 6 : 9 }, { k: "Similar", g: 1, m: 2 }];
 
   let detail: ReactNode;
   if (!selected) detail = <Overview cloneBytes={density.cloneBytes} logicBytes={density.logicBytes} counts={counts} none={s === "empty"} />;
@@ -547,7 +547,7 @@ export function X0Editor({ mode, interactive, onClaim, overlay, menu, page, entr
   return (
     <Win mode={mode} interactive={interactive} onClaim={onClaim}>
       <div className="cg-tl-contents" inert={overlay ? true : undefined}>
-        <EditorGrid side={<Sidebar dataset={{ name: "Lantern Marches", mark: "L", sources: x0Sources, tables: x0Tables }} redundancy={{ count: "8" }} source={list.id} entry={entry} updates={0} />}
+        <EditorGrid side={<Sidebar dataset={{ name: "Lantern Marches", mark: "L", sources: x0Sources, tables: x0Tables }} redundancy={{ count: "9" }} source={list.id} entry={entry} updates={0} />}
           list={<SourceList source={list} entry={entry} />}>
           <main className="d-main" aria-label="Entry">
             <header className="d-top">
