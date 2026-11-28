@@ -5,3 +5,15 @@
 /* The cell's tooltip, drawn in (a native tooltip doesn't show in a capture): under the cell, wrapping at 420 px. */
 .fc-cg .cg-tip.cg-xl-tip { left: 0; width: max-content; max-width: 420px; text-align: left; white-space: normal; transform: none; }
 
+
+/* ---------- XL-A6 (Proposal): the text field's foot when the text is the base's shared entry ---------- */
+.fc-d .cg-xl-field { border-radius: var(--cg-radius-group); background: var(--cg-surface); box-shadow: inset 0 0 0 1.5px var(--cg-accent); cursor: text; }
+.fc-d .cg-xl-field p.cg-xl-value { margin: 0; line-height: 1.5; color: var(--cg-ink); }
+.fc-d .cg-xl-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cg-space-3) var(--cg-space-4); margin-top: var(--cg-space-5); padding-top: var(--cg-space-4); border-top: 1px solid var(--cg-line); color: var(--cg-muted); font-size: var(--cg-text-small); }
+.fc-d .cg-xl-shared { flex: 1 1 100%; margin: 0; line-height: 1.5; }
+.fc-d .cg-xl-shared strong { color: var(--cg-ink); font-weight: 500; }
+.fc-d .cg-xl-shared .mono { font: var(--cg-text-mono-kw) var(--cg-mono); }
+.fc-d .cg-xl-foot .d-btn kbd { margin-left: var(--cg-space-3); }
+.fc-d .cg-xl-foot .cg-xl-keys { margin-left: auto; white-space: nowrap; }
+.fc-d .cg-xl-after { margin: calc(-1 * var(--cg-space-3)) 0 var(--cg-space-6); color: var(--cg-muted); font-size: var(--cg-text-small); }
+.fc-d .cg-xl-after .cg-rd-own { margin-left: 0; }

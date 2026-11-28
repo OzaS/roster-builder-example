@@ -7,6 +7,7 @@ import { HelperNoFixScreen } from "./HelperNoFixScreen";
 import { PageEditScreen } from "./PageEditScreen";
 import { PinnedPagesScreen } from "./PinnedPagesScreen";
 import { ReferencesScreen } from "./ReferencesScreen";
+import { SharedTextScreen } from "./SharedTextScreen";
 import { SourceScreen } from "./SourceScreen";
 
 /** Worker B: source text beside the page, go to definition / backlinks / peek, the diagnostics inbox, in-editor empty states. */
@@ -163,6 +164,19 @@ export const editorScreens: E1Screen[] = [
       { what: "Resize", how: "drag the line at the sidebar's or the list's right edge (the page keeps 480 px); ← → on a focused handle; double-click goes back to the drawn width." },
     ],
     render: ({ mode, state, interactive }) => <EntryPageScreen mode={mode} state={state} interactive={interactive} />,
+  },
+  {
+    id: "e1-editor-shared-text",
+    group: "Edit",
+    title: "Editing a shared text (XL-A6, Proposal)",
+    item: "cg-xl-a6-shared-text-choice",
+    summary:
+      "Proposal (XL-A6, 2026-11-28): the user approved the choice in principle (A stays, with a choice of B); this look is not approved yet. A member that writes its own `text: $` (Ember Guild's Rally, which extends common-kit:rally) reads Common Kit's entry through the fallback while its own pack has none. Editing that text still writes the base's shared entry by default (A, as built), but the field's foot now says so: “Shared text: Common Kit's rally.text, read by 3 entries: Ember Guild's, Moss Covenant's and Tide Compact's Rally.” Two save actions follow: Save shared text (↵, the accent button: writes common-kit/text/en.dkl, every member reads it) and Save as Ember Guild's own (⌥↵: writes rally.text to ember-guild/text/en.dkl, an override; the other members keep Common Kit's text), then Esc cancels. Each button's tooltip names the file it writes and who reads it. After Save as own, the Text block's head names the member's pack, the Extends row reads “1 own, its own text”, and a line under the block says Common Kit's shared text stays for the other two. The foot appears only on a text the member's own position reads through the fallback; a text on a statement the member only inherits stays locked, as now. Drawn on the X0 dataset as the review page drew it (R7 extracted, Ember Guild's Rally writes its own text: $).",
+    states: [
+      { id: "choice", title: "Editing: the shared text named, two save actions" },
+      { id: "saved-own", title: "After Save as Ember Guild's own" },
+    ],
+    render: ({ mode, state, interactive }) => <SharedTextScreen key={state} mode={mode} state={state ?? "choice"} interactive={interactive} />,
   },
   {
     id: "e1-editor-cells",
