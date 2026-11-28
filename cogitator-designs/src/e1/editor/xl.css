@@ -1,0 +1,7 @@
+/* ---------- XL-A7 (approved 2026-11-28): a derived profile's inherited `$` cell shows the base's text and language tag ---------- */
+/* The text wraps right-aligned in its cell, the tag after it, as Signal Horn's inherited Effect cell (R2) is drawn. */
+.fc-d .d-tableblock td.cg-xl-inh-cell { position: relative; max-width: 340px; }
+.fc-d .d-tableblock td.cg-xl-inh-cell .cg-lang-tag { margin-left: var(--cg-space-3); line-height: 18px; }
+/* The cell's tooltip, drawn in (a native tooltip doesn't show in a capture): under the cell, wrapping at 420 px. */
+.fc-cg .cg-tip.cg-xl-tip { left: 0; width: max-content; max-width: 420px; text-align: left; white-space: normal; transform: none; }
+

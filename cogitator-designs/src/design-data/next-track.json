@@ -415,6 +415,20 @@
       "source": "User feedback 2026-11-26 (review page battle-augur-captures/feedback-2026-11-26/review); approved by the user 2026-11-26"
     },
     {
+      "id": "cg-xl-a7-inherited-cell-text",
+      "title": "E1: A derived profile's inherited $ cells show the base's text (XL-A7)",
+      "kind": "look",
+      "status": "approved",
+      "platforms": [
+        "desktop"
+      ],
+      "open": {
+        "desktop": "e1-editor-entry-page"
+      },
+      "summary": "States inherited-text and inherited-text-tip of e1-editor-entry-page, on the X0 dataset: a derived profile (profile smoke-flask extends common-kit:smoke-flask, in Cinder Warden's Flamebearer) shows its inherited $ cells with the base's text and the en tag on its table, the same way an inherited row's cells do (Signal Horn's Effect). The row stays locked (it isn't written here). The cell's tooltip names the base's pack and where to edit: “Common Kit’s text (common-kit/text/en.dkl), inherited through extends: edit it on Common Kit’s Smoke Flask”. Nothing else changes: the profile's own page (no row table) stays as built.",
+      "source": "X1 language readings review (review page battle-augur-captures/xl-lang/review/xl-proposals.html); approved by the user 2026-11-28"
+    },
+    {
       "id": "cg-e1-tools-convert-feedback",
       "title": "E1: Convert, narrow report header and Open dataset",
       "kind": "look",
