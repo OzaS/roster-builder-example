@@ -106,7 +106,7 @@ function RemoveConfirm({ platform }: { platform: Platform }) {
         <button type="button" className="d-btn sm">Show them<kbd>⇧F12</kbd></button>
         <span className="d-spacer" />
         <button type="button" className="d-btn sm">Cancel<kbd>Esc</kbd></button>
-        <button type="button" className="d-btn sm cg-sg-danger">Remove import<kbd>{keyOf(platform, "⌘⌫", "Ctrl+Del")}</kbd></button>
+        <button type="button" className="d-btn sm danger">Remove import<kbd>{keyOf(platform, "⌘⌫", "Ctrl+Del")}</kbd></button>
       </p>
     </div>
   );
