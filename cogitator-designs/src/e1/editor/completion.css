@@ -1,0 +1,47 @@
+/*
+ * SG2b-D Proposal (H5, Q5): the completion list. Every value from tokens.css: a floating list (float colour, popover
+ * radius, menu elevation), rows at the menu item height, the key in mono with the typed letters in the accent text
+ * colour, the selected row in the selection tint. Large text: rows grow and names wrap; Windows: its font and corners.
+ */
+.fc-cg .cg-cmp { width: 440px; padding: var(--cg-space-2); border: 1px solid var(--cg-line); border-radius: var(--cg-radius-popover); background: var(--cg-float); box-shadow: var(--cg-elev-menu);
+  color: var(--cg-ink); font: var(--cg-text)/var(--cg-leading) var(--cg-font); white-space: normal; cursor: default; text-align: left; }
+/* In the text view the key column lines up with the typed key: list padding + row padding + icon + gap, less the anchor's own 12 px. */
+.fc-cg .cg-code-anchor > .cg-cmp.in-code { left: calc(-1 * (var(--cg-space-2) + var(--cg-space-4) + 14px + var(--cg-space-4))); }
+.fc-cg .cg-cmp-head { padding: var(--cg-space-1) var(--cg-space-4) var(--cg-space-2); color: var(--cg-muted); font-size: var(--cg-text-caption); }
+.fc-cg .cg-cmp-head .mono { font: var(--cg-text-mono-kw) var(--cg-mono); color: var(--cg-ink); }
+.fc-cg .cg-cmp-row { display: grid; grid-template-columns: 14px minmax(0, max-content) minmax(0, 1fr) auto; align-items: center; gap: var(--cg-space-4); min-height: var(--cg-menu-item); padding: 0 var(--cg-space-4); border-radius: var(--cg-radius-control); }
+.fc-cg .cg-cmp-row > svg { color: var(--cg-muted); }
+.fc-cg .cg-cmp-row.sel { background: var(--cg-select); }
+.fc-cg .cg-cmp-row.sel > svg { color: var(--cg-accent-text); }
+.fc-cg .cg-cmp-row.off { color: var(--cg-muted); }
+.fc-cg .cg-cmp-row.off .cg-cmp-key { text-decoration: line-through; text-decoration-color: var(--cg-muted); }
+.fc-cg .cg-cmp-key { overflow: hidden; font: var(--cg-text-mono)/var(--cg-leading) var(--cg-mono); text-overflow: ellipsis; white-space: nowrap; }
+.fc-cg .cg-cmp-key mark { background: none; color: var(--cg-accent-text); font-weight: 700; }
+.fc-cg .cg-cmp-row.off .cg-cmp-key mark { color: inherit; font-weight: inherit; }
+.fc-cg .cg-cmp-prefix { color: var(--cg-muted); }
+.fc-cg .cg-cmp-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fc-cg .cg-cmp-where { color: var(--cg-muted); font-size: var(--cg-text-caption); white-space: nowrap; }
+.fc-cg .cg-cmp-detail { margin: var(--cg-space-2) 0 0; padding: var(--cg-space-3) var(--cg-space-4) var(--cg-space-2); border-top: 1px solid var(--cg-line); font-size: var(--cg-text-small); }
+.fc-cg .cg-cmp-detail p { display: flex; flex-wrap: wrap; gap: 0 var(--cg-space-4); }
+.fc-cg .cg-cmp-detail strong { font-weight: 600; }
+.fc-cg .cg-cmp-detail .mono { font: var(--cg-text-mono-kw) var(--cg-mono); color: var(--cg-ink); white-space: nowrap; }
+.fc-cg .cg-cmp-empty { display: grid; grid-template-columns: 15px minmax(0, 1fr); gap: 0 var(--cg-space-4); padding: var(--cg-space-3) var(--cg-space-4); color: var(--cg-muted); }
+.fc-cg .cg-cmp-empty > span { display: grid; gap: var(--cg-space-1); }
+.fc-cg .cg-cmp-empty strong { color: var(--cg-ink); font-weight: 600; }
+.fc-cg .cg-cmp-empty .mono { font: var(--cg-text-mono)/var(--cg-leading) var(--cg-mono); }
+.fc-cg .cg-cmp-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cg-space-1) var(--cg-space-2); margin-top: var(--cg-space-2); padding: var(--cg-space-2) var(--cg-space-4) var(--cg-space-1); border-top: 1px solid var(--cg-line); color: var(--cg-muted); font-size: var(--cg-text-caption); }
+.fc-cg .cg-cmp-foot > span:not(.cg-cmp-scope) { margin-right: var(--cg-space-4); }
+.fc-cg .cg-cmp-scope { margin-left: auto; }
+
+/* Large text: rows become a minimum height and the name wraps under the key rather than being cut. */
+.fc-cg[data-text="large"] .cg-cmp { width: 520px; }
+.fc-cg[data-text="large"] .cg-cmp-row { grid-template-columns: 14px minmax(0, max-content) minmax(0, 1fr); padding-block: var(--cg-space-1); }
+.fc-cg[data-text="large"] .cg-cmp-name { white-space: normal; }
+.fc-cg[data-text="large"] .cg-cmp-where { grid-column: 2 / -1; }
+
+/* A page field that takes a reference (Q5): the typed text after the chips, the list anchored under the field. */
+.fc-d .cg-cmp-field { display: contents; }
+.fc-d .cg-cmp-typed { font-family: var(--cg-font-ui); }
+.fc-d .cg-cmp-anchor { position: relative; display: inline-block; width: 0; height: 1px; align-self: flex-end; }
+.fc-d .cg-cmp-anchor > .cg-cmp { position: absolute; top: calc(var(--cg-space-2) + 1px); left: calc(-1 * (var(--cg-space-2) + var(--cg-space-4) + 14px + var(--cg-space-4) + 1ch)); z-index: 6; }
+.fc-d .cg-cmp-fieldhint { margin-left: auto; font-size: var(--cg-text-small); white-space: nowrap; }
