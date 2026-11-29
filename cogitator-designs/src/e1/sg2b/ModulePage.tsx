@@ -84,7 +84,7 @@ function ImportPicker({ platform }: { platform: Platform }) {
 }
 
 /** One import of the header: the module as a mention, what it is, roots (its root entries offered here too), remove on hover. */
-function ImportRow({ name, kind, roots, hover, added, children }: { name: string; kind: string; roots?: boolean; hover?: boolean; added?: boolean; children?: ReactNode }) {
+export function ImportRow({ name, kind, roots, hover, added, children }: { name: string; kind: string; roots?: boolean; hover?: boolean; added?: boolean; children?: ReactNode }) {
   return (
     <span className={`cg-sg-imp${hover ? " is-hover" : ""}${added ? " cg-sg-added" : ""}`}>
       <span className="d-mention">{name}</span><span className="d-muted">{kind}</span>

@@ -26,7 +26,7 @@ const TYPE_TIPS: Record<Column["type"], string> = {
   str: "Any text (the default, not written)", num: "A number", roll: "A roll like 3+", dice: "Dice like D6+1", dist: "A distance like 6\"", list: "A comma list",
 };
 
-function ColumnRow({ column, selected, menu }: { column: Column; selected?: boolean; menu?: ReactNode }) {
+export function ColumnRow({ column, selected, menu }: { column: Column; selected?: boolean; menu?: ReactNode }) {
   return (
     <div className={`cg-sg-colrow${selected ? " selected" : ""}`} role="row" aria-selected={selected}>
       <span className="cg-sg-grip" title="Drag to move the column (or ⌥↑ ⌥↓): every row's cells move with it"><GripVertical size={14} /></span>
