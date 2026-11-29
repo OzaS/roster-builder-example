@@ -33,6 +33,16 @@
 .fc-cg .cg-cmp-foot > span:not(.cg-cmp-scope) { margin-right: var(--cg-space-4); }
 .fc-cg .cg-cmp-scope { margin-left: auto; }
 
+/* SG2b-D round 2 (SB3b): the create row with no match. A plus instead of a kind icon, the verb in the accent text colour,
+   the key in mono, the accept key at its end; it has the selection tint because it is the only row (↵ runs it). */
+.fc-cg .cg-cmp-row.cg-cmp-create { grid-template-columns: 14px minmax(0, 1fr) auto; margin-top: var(--cg-space-1); }
+.fc-cg .cg-cmp-row.cg-cmp-create > svg, .fc-cg .cg-cmp-row.cg-cmp-create.sel > svg { color: var(--cg-accent-text); }
+.fc-cg .cg-cmp-createlabel { overflow: hidden; color: var(--cg-accent-text); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.fc-cg .cg-cmp-createlabel .mono { font: var(--cg-text-mono)/var(--cg-leading) var(--cg-mono); }
+.fc-cg .cg-cmp-row.cg-cmp-create kbd { color: var(--cg-muted); }
+.fc-cg .cg-cmp-hascreate .cg-cmp-detail p { display: block; }
+.fc-cg .cg-cmp-hascreate .cg-cmp-empty { padding-bottom: var(--cg-space-2); }
+
 /* Large text: rows become a minimum height and the name wraps under the key rather than being cut. */
 .fc-cg[data-text="large"] .cg-cmp { width: 520px; }
 .fc-cg[data-text="large"] .cg-cmp-row { grid-template-columns: 14px minmax(0, max-content) minmax(0, 1fr); padding-block: var(--cg-space-1); }

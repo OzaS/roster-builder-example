@@ -1,4 +1,4 @@
-import { Code2, Focus, SearchX, X } from "lucide-react";
+import { Code2, Focus, Plus, SearchX, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { WinCaption } from "../../frames";
 import { KindIcon } from "../../glyphs";
@@ -51,11 +51,31 @@ function Marked({ text, marks }: { text: string; marks: number[] }) {
  * from the text pack and where it lives; the selected row has the selection tint and a detail line under the list; a
  * foot with the keys and how many keys are in scope. With no match it says so and how many keys there are in scope.
  */
-export function CompletionList({ head, items, selected = 0, detail, scope, empty, platform = "mac", inCode = true, label }: {
+export function CompletionList({ head, items, selected = 0, detail, scope, empty, platform = "mac", inCode = true, label, create }: {
   head: ReactNode; items: CompletionItem[]; selected?: number; detail?: ReactNode; scope: ReactNode; empty?: ReactNode;
   platform?: "mac" | "windows"; inCode?: boolean; label: string;
+  /**
+   * SG2b-D round 2 (SB3b, Proposal): with no match, a create row under the "no key" line, as the fix menu offers
+   * (Create <kind> <typed key> in <this module>…). Selected, so ↵ runs it; Tab doesn't (Tab only accepts a key that exists).
+   * `detail` then says what ↵ writes.
+   */
+  create?: ReactNode;
 }) {
   const k = keysFor(platform);
+  if (create && !items.length) {
+    return (
+      <div className={`cg-cmp cg-cmp-hascreate${inCode ? " in-code" : ""}`} role="listbox" aria-label={label}>
+        <p className="cg-cmp-head">{head}</p>
+        <div className="cg-cmp-empty" role="status"><SearchX size={15} /><span>{empty}</span></div>
+        <div role="option" aria-selected className="cg-cmp-row cg-cmp-create sel"><Plus size={14} /><span className="cg-cmp-createlabel">{create}</span><kbd>{k.accept}</kbd></div>
+        {detail ? <div className="cg-cmp-detail">{detail}</div> : null}
+        <p className="cg-cmp-foot">
+          <kbd>{k.accept}</kbd><span>create</span><kbd>{k.esc}</kbd><span>close, keep the text</span>
+          <span className="cg-cmp-scope">{scope}</span>
+        </p>
+      </div>
+    );
+  }
   return (
     <div className={`cg-cmp${inCode ? " in-code" : ""}`} role="listbox" aria-label={label}>
       <p className="cg-cmp-head">{head}</p>
@@ -80,13 +100,14 @@ export function CompletionList({ head, items, selected = 0, detail, scope, empty
 
 /* ---------- Text view states (e1-editor-source) ---------- */
 
-export type CompletionState = "complete-open" | "complete-qualified" | "complete-none" | "complete-large" | "complete-windows";
+export type CompletionState = "complete-open" | "complete-qualified" | "complete-none" | "complete-large" | "complete-windows" | "complete-none-create";
 export const completionStates: { id: CompletionState; title: string }[] = [
   { id: "complete-open", title: "SG2b-D: completion while typing a key" },
   { id: "complete-qualified", title: "SG2b-D: another module's key, written qualified" },
   { id: "complete-none", title: "SG2b-D: no key matches" },
   { id: "complete-large", title: "SG2b-D: completion, large text" },
   { id: "complete-windows", title: "SG2b-D: completion, Windows" },
+  { id: "complete-none-create", title: "Round 2 (SB3b): no key matches, the list offers to create it" },
 ];
 
 /** Warden Captain, a new unit-level line being typed after its cost: `use l`. A unit's `use` names an upgrade or a rule. Near the editor's foot, so the list opens above the line. */
@@ -111,7 +132,8 @@ export function CompletionScreen({ mode, state = "complete-open", interactive }:
   const s = (completionStates.some((x) => x.id === state) ? state : "complete-open") as CompletionState;
   const platform = s === "complete-windows" ? "windows" : "mac";
   const iron = s === "complete-open" || s === "complete-large";
-  const typed = s === "complete-none" ? "glaive" : "b";
+  const none = s === "complete-none" || s === "complete-none-create";
+  const typed = none ? "glaive" : "b";
   const module = iron ? captainTyping : frostTyping(typed);
   const line = iron ? CAPTAIN_COST + 1 : RIME + 1;
   const col = iron ? 6 : 10;
@@ -121,6 +143,11 @@ export function CompletionScreen({ mode, state = "complete-open", interactive }:
   const list = iron ? (
     <CompletionList label="Completions for l" platform={platform} head={<>A unit's <span className="mono">use</span> names an upgrade or a rule</>} items={openItems} selected={0} scope="3 of 4 keys in scope"
       detail={<><p><strong>Longbow</strong><span className="d-muted">upgrade in this module · 4 pts</span></p><p className="d-muted">profile longbow: Weapon | 24 | 3 · used by Warden Archers</p></>} />
+  ) : s === "complete-none-create" ? (
+    <CompletionList label="No completions for glaive; create it" platform={platform} head={<>A group's <span className="mono">use</span> names an upgrade</>} items={[]}
+      empty={<><strong>No key named <span className="mono">glaive</span> here.</strong><span className="d-muted">4 upgrades in scope: 1 in this module, 3 in Iron Wardens.</span></>} scope="0 of 4 keys in scope"
+      create={<>Create upgrade <span className="mono">glaive</span> in Frost Wardens…</>}
+      detail={<><p className="d-muted">{k.accept} adds <span className="mono">upgrade glaive</span> after Frost Wardens' last upgrade (the name “Glaive” in text/en.dkl) and keeps <span className="mono">use glaive</span> here, now resolved; its lines open in a peek to fill in. One undo step ({platform === "windows" ? "Ctrl+Z" : "⌘Z"}) takes both back.</p></>} />
   ) : s === "complete-none" ? (
     <CompletionList label="No completions for glaive" platform={platform} head={<>A group's <span className="mono">use</span> names an upgrade</>} items={[]}
       empty={<><strong>No key named <span className="mono">glaive</span> here.</strong><span className="d-muted">4 upgrades in scope: 1 in this module, 3 in Iron Wardens.</span></>} scope="0 of 4 keys in scope" />

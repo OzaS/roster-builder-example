@@ -41,3 +41,10 @@
 .fc-cg .cg-sc-ro { color: var(--cg-muted); }
 .fc-cg .cg-rn-addrow.cg-sc-startrow > svg.cg-sc-ok { color: var(--cg-status-ok); }
 .fc-cg .cg-rn-addrow.cg-sc-startrow > svg.cg-sc-x { color: var(--cg-status-error); }
+
+/* SG2b-D round 2 (SB12b): the strip's note while the file is edited in the text view */
+.fc-cg .cg-sc-note { display: grid; grid-template-columns: 14px minmax(0, 1fr); align-items: start; gap: var(--cg-space-4); margin: var(--cg-space-3) 0 0; padding-left: var(--cg-space-3); color: var(--cg-muted); line-height: 1.45; }
+.fc-cg .cg-sc-note > svg { margin-top: 2px; color: var(--cg-accent-text); }
+.fc-cg .cg-sc-note > svg.cg-sc-ok { color: var(--cg-status-ok); }
+.fc-cg .cg-sc-note strong { color: var(--cg-ink); font-weight: 600; }
+.fc-cg .cg-sc-note.bad > svg, .fc-cg .cg-sc-note.bad strong { color: var(--cg-status-error); }
