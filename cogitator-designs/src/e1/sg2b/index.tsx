@@ -1,6 +1,7 @@
 import type { E1Screen } from "../types";
 import { ModulePageScreen, modulePageStates } from "./ModulePage";
 import { NewModuleScreen, newModuleStates } from "./NewModule";
+import { ProfileTypeScreen, profileTypeStates } from "./ProfileType";
 
 /**
  * SG2b-D design pass (Proposal, 2026-11-28; worker A): the New module sheet, a module page's header facts, the profile
@@ -33,5 +34,15 @@ export const sg2bScreens: E1Screen[] = [
       "Proposal (SG2b-D, A5). A module's own page (its name in the crumbs, the header's statements) shows the header facts as a properties block, like an entry page's: Kind and key; Name (the text pack's module: name, with its pack); System (the system it belongs to as a mention, the revision it declares, and the system's revision now beside it); Revision (its own); Imports, one row per imported module (a mention, library or catalogue, a roots check: its root entries offered here too, and × on hover to remove the line); Add import… under them; the files. Add import… opens a picker of the dataset's modules, libraries first: one already imported is checked and off, one that imports this module back says it would make a cycle; ↵ adds the line, ⌥↵ adds it with roots; the new row is marked until saved. Removing an import that references use asks first, naming how many references it breaks, with Show them. Under the facts: the root entries (the force's choices) and the top level's / menu, which gains Root use (a link at the top level: root use) and Profile type; Root use opens the reference picker for what a force can offer.",
     states: modulePageStates,
     render: ({ mode, platform, state, interactive }) => <ModulePageScreen key={`${state}-${platform}`} mode={mode} platform={platform} state={state} interactive={interactive} />,
+  },
+  {
+    id: "sg2b-profile-type",
+    group: "Modules and types (SG2b)",
+    title: "A profile type's page: its columns",
+    item: "cg-sg2b-profile-type",
+    summary:
+      "Proposal (SG2b-D, F1 and Q10). The page of a profile type: Kind and key, Name (from the text pack), how many profiles use it (a backlinks button, ⇧F12, and the modules). Its columns as an aligned table without grid lines: a drag handle (on hover), the key, the name from the text pack, the value type (str muted as the default, num, roll, dice, dist, list), the flags (text, hidden, kind) and the default and format rules. A line says every profile of the type is kept in step, with the count. Add column opens a new row in the selection tint (key focused, name, value type, the text and hidden checks; ↵ adds it at the end, Esc cancels) and says what it writes: an empty cell at the end of every profile's row and the name in the text pack. A column's menu (right-click or ⇧F10): Move up ⌥↑, Move down ⌥↓ (or drag the handle), Rename key… F2, Remove column…; each moves every row's cells with it. Removing a column that profiles fill asks first (how many profiles in which modules, whether an effect names it, the files that change; one undo step). Under the columns, the first profiles of the type with the change marked (a new column tinted, a column that goes flagged), and Show all in a table view. Profile type is a top-level row of the / menu (the module page's top-slash state).",
+    states: profileTypeStates,
+    render: ({ mode, platform, state, interactive }) => <ProfileTypeScreen key={`${state}-${platform}`} mode={mode} platform={platform} state={state} interactive={interactive} />,
   },
 ];

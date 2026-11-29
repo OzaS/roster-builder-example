@@ -581,6 +581,20 @@
       },
       "summary": "A5. A module's own page shows its header as a properties block like an entry page's: Kind and key, Name (the text pack's module: name), System (a mention, the revision it declares, the system's revision now), Revision, Imports (a row per import: the module as a mention, library or catalogue, a roots check, × on hover) with Add import… under them, Files. Add import… lists the dataset's modules, libraries first (one already imported checked and off, one that would make a cycle says so); ↵ adds the line, ⌥↵ with roots; the new row is marked until saved. Removing an import that references use asks first, naming the count, with Show them. Under the facts: the root entries and the top level's / menu, which gains Root use and Profile type; Root use opens the reference picker.",
       "source": "SG2b-D design pass (2026-11-28)"
+    },
+    {
+      "id": "cg-sg2b-profile-type",
+      "title": "SG2b: A profile type's page, its columns kept in step",
+      "kind": "screen",
+      "status": "proposal",
+      "platforms": [
+        "desktop"
+      ],
+      "open": {
+        "desktop": "sg2b-profile-type"
+      },
+      "summary": "F1, Q10. A profile type's page: Kind and key, Name, how many profiles use it (backlinks ⇧F12). Its columns as an aligned table without grid lines (drag handle on hover, key, name from the text pack, value type, flags text / hidden / kind, default and format), a line saying every profile of the type is kept in step with the count, Add column (a new row in the selection tint: key, name, value type, text and hidden; ↵ adds at the end, each profile's row gets an empty cell), a column's menu (Move up ⌥↑, Move down ⌥↓ or drag, Rename key… F2, Remove column…), and removing a column that profiles fill asks first (the count by module, effects that name it, the files; one undo step). The first profiles of the type show the change. Profile type is a top-level row of the / menu (sg2b-module-page, state top-slash).",
+      "source": "SG2b-D design pass (2026-11-28)"
     }
   ]
 }
