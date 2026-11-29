@@ -63,7 +63,7 @@ export function RefPicker({ platform, verb, where, query, groups, selected = "",
         ))}
         {more ? (
           <button type="button" className="cg-sg-pick-more" tabIndex={interactive ? 0 : -1} title={`Adds import ${more.module.toLowerCase().replace(/\s+/g, "-")} to ${more.from}'s header, then lists them`}>
-            <ChevronRight size={13} /><span>{more.count} more in <strong>{more.module}</strong>, which {more.from} doesn’t import</span><span className="cg-linkbtn">Import {more.module}…</span>
+            <ChevronRight size={13} /><span>{more.count} more in <strong>{more.module}</strong>, not imported here</span><span className="cg-linkbtn">Import {more.module}…</span>
           </button>
         ) : null}
       </div>

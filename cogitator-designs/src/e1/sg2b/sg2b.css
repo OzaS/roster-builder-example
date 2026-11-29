@@ -80,7 +80,7 @@
 .fc-d .d-slashmenu > button .cg-sg-newtag + kbd { margin-left: var(--cg-space-3); }
 
 /* The reference picker (a popover in place of the / menu) */
-.fc-cg .cg-sg-picker { width: 520px; overflow: hidden; border: 1px solid var(--cg-line); border-radius: var(--cg-radius-popover); background: var(--cg-float); box-shadow: var(--cg-elev-menu); color: var(--cg-ink); }
+.fc-cg .cg-sg-picker { width: 580px; overflow: hidden; border: 1px solid var(--cg-line); border-radius: var(--cg-radius-popover); background: var(--cg-float); box-shadow: var(--cg-elev-menu); color: var(--cg-ink); }
 .fc-cg .cg-sg-picker-at { position: absolute; left: 30px; top: calc(var(--cg-row) + var(--cg-space-1)); z-index: 6; }
 .fc-cg .cg-sg-pick-input { height: calc(var(--cg-header) - var(--cg-space-2)); gap: var(--cg-space-4); }
 .fc-cg .cg-sg-pick-input input { font-size: var(--cg-text); }
@@ -151,3 +151,8 @@
 .fc-cg .cg-sg-rmsheet .mono { font: var(--cg-text-mono-kw) var(--cg-mono); }
 .fc-cg .cg-sg-rmsheet .cg-dialog-actions .d-btn.cg-sg-danger { background: var(--cg-status-error); color: var(--cg-accent-ink); }
 .fc-cg[data-text="large"] .cg-sg-colrow { grid-template-columns: 20px minmax(90px, 1fr) minmax(90px, 1fr) 64px minmax(90px, 1fr) minmax(80px, 1fr); }
+
+/* Use… on an entry page: the / menu's Use row and the picker in a block */
+.fc-cg .cg-sg-usepage .d-kw { min-width: 56px; }
+.fc-d .cg-sg-usemenu { left: 56px; }
+.fc-cg .cg-sg-picker-in { left: 56px; }

@@ -595,6 +595,20 @@
       },
       "summary": "F1, Q10. A profile type's page: Kind and key, Name, how many profiles use it (backlinks ⇧F12). Its columns as an aligned table without grid lines (drag handle on hover, key, name from the text pack, value type, flags text / hidden / kind, default and format), a line saying every profile of the type is kept in step with the count, Add column (a new row in the selection tint: key, name, value type, text and hidden; ↵ adds at the end, each profile's row gets an empty cell), a column's menu (Move up ⌥↑, Move down ⌥↓ or drag, Rename key… F2, Remove column…), and removing a column that profiles fill asks first (the count by module, effects that name it, the files; one undo step). The first profiles of the type show the change. Profile type is a top-level row of the / menu (sg2b-module-page, state top-slash).",
       "source": "SG2b-D design pass (2026-11-28)"
+    },
+    {
+      "id": "cg-sg2b-use-picker",
+      "title": "SG2b: Use… in the / menu and the reference picker",
+      "kind": "behaviour",
+      "status": "proposal",
+      "platforms": [
+        "desktop"
+      ],
+      "open": {
+        "desktop": "e1-editor-page-edits"
+      },
+      "summary": "G2. States use-menu, use-picker, use-as, use-inserted of e1-editor-page-edits (the approved states unchanged), and root-use / top-slash of sg2b-module-page. In a block the / menu gains Use (use ref [as key]) after Profile; at the top level Root use (root use ref). Choosing it opens the reference picker in the menu's place: a search over the entries and rules in scope (this module, the system, the imports) by name and key, grouped by module with its role, each row with its kind, its name from the text pack, its key as it will be written (qualified module:key from another module) and its cost; a target the block already uses is marked; matches in a module that isn't imported fold into one line offering the import. An as field (Tab) gives the link its own key, optional, asked for when the block has the default key already. The foot shows the line it writes; ↵ inserts it and the page draws it as a mention, selected, unsaved.",
+      "source": "SG2b-D design pass (2026-11-28)"
     }
   ]
 }
