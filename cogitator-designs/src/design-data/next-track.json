@@ -553,6 +553,20 @@
       },
       "summary": "No tabs in the top bar: Pin page in the page's ⋯ menu or an entry's context menu; ⌃1–⌃9 open the first nine pins; a pin's context menu unpins or reorders; pins kept per dataset; the pinned page you're on highlighted. A 36 px bar at the bottom of the page column, shown only when something is pinned, Recent ▾ on its right listing the last pages opened. Drawn beyond the approved image as elaborations of its text (to confirm): the Recent list, the pin's menu, Pin page in both menus, n more ▾ for chips that don't fit, a pin whose entry is gone drawn muted (“Not in the dataset now”), large text, 40 px on Windows.",
       "source": "Review page battle-augur-captures/fb9-tables/review2 (P6x, option A); approved by the user 2026-11-27"
+    },
+    {
+      "id": "cg-sg2b-new-module",
+      "title": "SG2b: New module (a catalogue or a library)",
+      "kind": "screen",
+      "status": "proposal",
+      "platforms": [
+        "desktop"
+      ],
+      "open": {
+        "desktop": "sg2b-new-module"
+      },
+      "summary": "A4, Q4. New Module… in the File menu after New Dataset… (no chord), in the ⌘K palette and on a + at the end of the sidebar's Sources heading. A sheet over the editor in the New dataset sheet's look: Kind (Catalogue / Library), Name (focused; the text pack's module: name) and Key (follows the name until edited; Q4: the module key and its folder), Imports (optional, a catalogue's libraries) or Imported by (optional, a library's catalogues), the system line (not a choice), the files with what each holds, Create ↵ disabled until valid, Cancel Esc. A key a module or a folder has turns Key red and says which; nothing is written over. Create writes the two files and opens the module empty (the e1-editor-empty look); Edit › Undo New Module (⌘Z) removes them, one undo step. Windows dialog, large text and the 960 px window drawn.",
+      "source": "SG2b-D design pass (2026-11-28)"
     }
   ]
 }

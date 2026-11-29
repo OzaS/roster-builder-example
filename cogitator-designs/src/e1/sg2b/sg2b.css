@@ -1,0 +1,39 @@
+/*
+ * SG2b-D design pass (Proposal, 2026-11-28): the New module sheet, a module page's header facts, the profile type page
+ * and the reference picker. Every value from tokens.css; `cg-sg-` names nothing else uses.
+ */
+
+/* The sidebar's Sources heading with its + (New module…) */
+.fc-d .d-side h3.cg-sg-srchead { display: flex; align-items: center; justify-content: space-between; padding-right: var(--cg-space-2); }
+.fc-cg .cg-sg-srcadd-at { position: relative; display: inline-flex; margin: calc(-1 * var(--cg-space-2)) 0; }
+.fc-cg .cg-sg-srcadd { color: var(--cg-muted); }
+.fc-cg .cg-tip.cg-sg-srctip { right: 0; left: auto; transform: none; }
+
+/* The File / Edit menus drawn in the window */
+.fc-cg .cg-sg-appmenu { position: absolute; top: var(--cg-space-2); left: var(--cg-space-9); z-index: 9; width: 280px; }
+.fc-cg .cg-sg-editmenu { left: var(--cg-space-10); }
+.fc-cg .cg-menu-item.cg-sg-new-item, .fc-cg .cg-menu-item.cg-sg-new-item .cg-menu-key { background: var(--cg-accent); color: var(--cg-accent-ink); }
+
+/* The sheet */
+.fc-cg .cg-dialog.cg-sg-new .cg-dialog-target { margin-bottom: var(--cg-space-5); }
+.fc-cg .cg-sg-opt { margin-left: var(--cg-space-3); color: var(--cg-muted); font-weight: 400; }
+.fc-cg .cg-sg-checks { display: grid; gap: var(--cg-space-1); }
+.fc-cg .cg-sg-checks .cg-check { display: grid; grid-template-columns: 14px max-content max-content minmax(0, 1fr); align-items: center; gap: 0 var(--cg-space-4); }
+.fc-cg[data-platform="windows"] .cg-sg-checks .cg-check { grid-template-columns: 20px max-content max-content minmax(0, 1fr); min-height: var(--cg-control); }
+.fc-cg[data-platform="windows"] .cg-sg-checks .cg-check > i { width: 20px; height: 20px; }
+.fc-cg .cg-sg-checks .cg-check > span { font-weight: 600; }
+.fc-cg .cg-sg-checks .cg-check small { overflow: hidden; color: var(--cg-muted); font-size: var(--cg-text-small); text-overflow: ellipsis; white-space: nowrap; }
+.fc-cg .cg-sg-checks .cg-check small.mono { font: var(--cg-text-mono-kw) var(--cg-mono); }
+.fc-cg .cg-sg-sys { display: inline-flex; vertical-align: bottom; align-items: center; gap: var(--cg-space-2); color: var(--cg-ink); font-weight: 500; }
+.fc-cg .cg-sg-sys > svg { color: var(--cg-muted); }
+.fc-cg .cg-sg-line { margin: 0; color: var(--cg-muted); font-size: var(--cg-text-small); line-height: 1.45; }
+.fc-cg .cg-sg-line .mono { color: var(--cg-ink); font: var(--cg-text-mono) var(--cg-mono); white-space: nowrap; }
+.fc-cg[data-text="large"] .cg-sg-files li small { white-space: normal; text-align: right; }
+.fc-cg .cg-sg-files li.cg-sg-changed > svg { color: var(--cg-accent-text); }
+.fc-cg .cg-sg-why { color: var(--cg-muted); }
+.fc-cg[data-text="large"] .cg-sg-checks .cg-check { grid-template-columns: 14px max-content minmax(0, 1fr); }
+.fc-cg[data-text="large"] .cg-sg-checks .cg-check small:last-child { grid-column: 2 / -1; white-space: normal; }
+
+/* Overlays over the editor: a sheet under the title row (macOS), the centred dialog (Windows) */
+.cg-ed[data-platform="windows"] .cg-scrim.cg-sg-scrim.center { justify-content: center; }
+.cg-ed .cg-scrim.cg-sg-scrim .cg-sg-palette { margin-top: 120px; }
