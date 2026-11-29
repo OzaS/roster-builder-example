@@ -19,17 +19,19 @@ import "./tools.css";
 export const kindPlural: Record<DiagKind, string> = { error: "Errors", preservation: "Preservation failures", suggestion: "Authoring suggestions" };
 
 /** The editor behind a sheet or a popover: sidebar, Iron Wardens in the list, an entry page. `overlay` floats over it. */
-export function EditorBehind({ mode, interactive, onClaim, entry = "iron-wardens:warden-squad", top, overlay, popover, foot, updates = 10, modal }: {
+export function EditorBehind({ mode, interactive, onClaim, entry = "iron-wardens:warden-squad", top, overlay, popover, foot, updates = 10, modal, platform, large }: {
   mode: Mode; interactive: boolean; onClaim?: () => void; entry?: string; top?: ReactNode; overlay?: ReactNode; popover?: ReactNode; foot?: ReactNode; updates?: number; modal?: boolean;
+  /** SG2b-D: the Windows frame (the sidebar's keys, the caption is the caller's `top`) and large text. */
+  platform?: "mac" | "windows"; large?: boolean;
 }) {
   const list = sourceById("iron-wardens");
   const name = entry.split(":")[1].split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
   return (
-    <Win mode={mode} interactive={interactive} onClaim={onClaim}>
+    <Win mode={mode} interactive={interactive} onClaim={onClaim} platform={platform} large={large}>
       <div className="cg-tl-contents" inert={modal ? true : undefined}>
-        <EditorGrid side={<Sidebar source="iron-wardens" entry={entry} updates={updates} foot={foot} />} list={list ? <SourceList source={list} entry={entry} /> : undefined}>
+        <EditorGrid side={<Sidebar source="iron-wardens" entry={entry} updates={updates} foot={foot} platform={platform} />} list={list ? <SourceList source={list} entry={entry} platform={platform} /> : undefined}>
           <main className="d-main" aria-label="Entry">
-            <header className="d-top">
+            <header className={`d-top${platform === "windows" ? " cg-pin-top-win" : ""}`}>
               <BackForward />
               <span className="d-crumbs">Iron Wardens<span>/</span>{name}</span>
               <span className="d-spacer" />

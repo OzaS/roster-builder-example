@@ -581,6 +581,20 @@
       },
       "summary": "New state of e1-editor-entry-page (category-complete). Q5, left open by the SG2b grooming: page fields that take a reference (a category, a cost type, a Use target) complete too, with the same list under the field. Drawn on Warden Squad's Categories field: its two categories as chips, l typed, Leader offered from the system, Line struck and not offered (“set already”); the detail line says what ↵ adds (cat leader); “Esc closes the list” replaces “↵ saves” while it is open; the helper box becomes its pill while the list is open. Alternative: the text view only for now (SG2b-3 builds completion in the text view; page fields keep typing the key).",
       "source": "SG2b-D design pass (2026-11-28)"
+    },
+    {
+      "id": "cg-sg2b-tests-step",
+      "title": "SG2b-D: Tests, the fifth step of Run checks (Q2, J6)",
+      "kind": "behaviour",
+      "status": "proposal",
+      "platforms": [
+        "desktop"
+      ],
+      "open": {
+        "desktop": "e1-tools-checks"
+      },
+      "summary": "New states of e1-tools-checks (tests-passed, tests-failed, tests-none, tests-not-run, tests-windows, tests-large). Run checks gets a fifth step, Tests, after the export check: it runs the scenarios under test/ of the dataset and of each layer as augur dklpo test --with <layers> does (the dataset's own judged on the dataset alone, a layer's with the layers) and says “4 scenarios · 3 passed, 1 failed”. The result gets a Tests row after the class rows (n failed, n passed, a chevron) that opens the results list in the same popover (‹ Check run goes back): each scenario with its status edge, id, owning layer, the configuration that judges it, the file and its steps; a failed one opens to the failing step and the expectations that differ, expected beside actual (points total 107 → 110), what was as expected, Open in runner (↵) and Show the file; Open in runner shows on hover for the others; Run tests again. A failed test makes the toolbar button read “1 test failed · 14:22” and the sidebar foot “Checked 14:22 · 1 test failed”. No scenarios: the step reads “no scenarios in test/”, the row says “No test scenarios. Save one from the runner” with Open the runner ⌘R. A dataset with errors: Tests not run (as augur dklpo test refuses it). The command to copy adds && augur dklpo test <dir> --with <layers>. New primitive: tools.tests in the Elements view.",
+      "source": "SG2b-D design pass (2026-11-28)"
     }
   ]
 }

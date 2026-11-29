@@ -5,6 +5,7 @@ import { State, type Mode, type Platform } from "../../language/Specimen";
 import { c1Differences, checkResults, exportReasons } from "./data";
 import { ClassRow, ContractRow, Hunk } from "./common";
 import "./tools.css";
+import { ScenarioRow, scenarios, TestsRow } from "./TestsStep";
 
 /**
  * Elements view renderers for the tool primitives (E1 part 2, worker A): the check status button, the class row, the
@@ -116,6 +117,23 @@ export const toolRenderers: Record<string, Renderer> = {
             <p className="cg-tl-rosters"><Users size={14} /><span><strong>Rosters keep it for review.</strong> The selection stays unresolved with “moved to …: add it again”.</span></p>
           </div>
         </State>
+      </div>
+    ),
+  },
+  "tools.tests": {
+    wide: true,
+    render: (_mode, platform) => (
+      <div className="cg-row-flex">
+        <div className="cg-stack" style={{ width: 448 }}>
+          <State label="Tests row: all passed (leads into the results)">{<TestsRow passed={4} failed={0} />}</State>
+          <State label="Tests row: one failed">{<TestsRow passed={3} failed={1} />}</State>
+          <State label="Tests row: no scenarios">{<TestsRow passed={0} failed={0} none />}</State>
+          <State label="Tests row: not run (the dataset has errors)">{<TestsRow passed={0} failed={0} notRun />}</State>
+        </div>
+        <div className="cg-stack" style={{ width: 448 }}>
+          <State label="Scenario result: failed, open (expected beside actual)"><ScenarioRow s={scenarios[0]} open platform={platform} /></State>
+          <State label="Scenario result: passed; a layer's scenario"><div><ScenarioRow s={scenarios[1]} platform={platform} /><ScenarioRow s={scenarios[3]} platform={platform} /></div></State>
+        </div>
       </div>
     ),
   },
