@@ -69,12 +69,14 @@
 .fc-cg .cg-sg-imppick .cg-menu-item .cg-menu-key { display: inline-flex; align-items: center; gap: var(--cg-space-2); }
 .fc-cg .cg-sg-imppick-foot { margin-top: var(--cg-space-2); padding-top: var(--cg-space-3); border-top: 1px solid var(--cg-line); white-space: normal; }
 .fc-cg .cg-sg-imppick-foot .mono, .fc-cg .cg-sg-confirm .mono { font: var(--cg-text-mono-kw) var(--cg-mono); }
-.fc-cg .cg-sg-confirm { position: absolute; top: calc(100% + var(--cg-space-2)); left: 0; z-index: 12; width: 440px; padding: var(--cg-space-5) var(--cg-space-6); }
+.fc-cg .cg-menu.wide.cg-sg-confirm { position: absolute; top: calc(100% + var(--cg-space-2)); left: 0; z-index: 12; width: 460px; padding: var(--cg-space-5) var(--cg-space-6); }
 .fc-cg .cg-sg-confirm-in { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: var(--cg-space-4); font-size: var(--cg-text-small); line-height: 1.45; }
 .fc-cg .cg-sg-confirm-in > svg { margin-top: var(--cg-space-1); }
 .fc-cg .cg-sg-confirm-in p { margin: 0; }
 .fc-cg .cg-sg-confirm-actions { display: flex; align-items: center; gap: var(--cg-space-3); margin: var(--cg-space-5) 0 0; }
-.fc-cg .d-btn.cg-sg-danger { background: var(--cg-status-error); color: var(--cg-accent-ink); }
+/* The destructive choice is red text on a plain button, as in the confirmation dialogs (Don't save). */
+.fc-cg .cg-sg-confirm .d-btn.danger { color: var(--cg-status-error); }
+.fc-cg .d-btn.danger kbd { color: var(--cg-ink); border-color: var(--cg-ink); }
 .fc-cg .cg-sg-confirm .d-btn kbd { margin-left: var(--cg-space-3); }
 .fc-d .cg-sg-count { margin-left: var(--cg-space-3); font-size: var(--cg-text); font-weight: 400; }
 .fc-d .d-block.cg-sg-fold { width: 100%; gap: var(--cg-space-3); color: var(--cg-muted); text-align: left; }
@@ -159,7 +161,6 @@
 .fc-cg .cg-sg-rmlist { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); display: grid; gap: var(--cg-space-1) var(--cg-space-6); }
 .fc-cg .cg-sg-rmlist li > span small { margin-left: var(--cg-space-3); }
 .fc-cg .cg-sg-rmsheet .mono { font: var(--cg-text-mono-kw) var(--cg-mono); }
-.fc-cg .cg-sg-rmsheet .cg-dialog-actions .d-btn.cg-sg-danger { background: var(--cg-status-error); color: var(--cg-accent-ink); }
 .fc-cg[data-text="large"] .cg-sg-colrow { grid-template-columns: 20px minmax(90px, 1fr) minmax(90px, 1fr) 64px minmax(90px, 1fr) minmax(80px, 1fr); }
 
 /* Use… on an entry page: the / menu's Use row and the picker in a block */

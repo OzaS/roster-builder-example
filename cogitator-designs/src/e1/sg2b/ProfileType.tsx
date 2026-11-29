@@ -81,7 +81,7 @@ function NewColumnRow({ platform }: { platform: Platform }) {
 }
 
 function RemoveSheet({ platform }: { platform: Platform }) {
-  const remove = <button key="remove" type="button" className="d-btn cg-sg-danger">Remove column<kbd>{keyOf(platform, "⌘↵", "Ctrl+Enter")}</kbd></button>;
+  const remove = <button key="remove" type="button" className="d-btn danger">Remove column<kbd>{keyOf(platform, "⌘↵", "Ctrl+Enter")}</kbd></button>;
   const cancel = <button key="cancel" type="button" className="d-btn">Cancel<kbd>Esc</kbd></button>;
   return (
     <div className={`cg-dialog cg-sg-rmsheet${platform === "mac" ? " sheet" : ""}`} role="alertdialog" aria-modal="true" aria-label="Remove the column toughness">
