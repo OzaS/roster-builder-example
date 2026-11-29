@@ -2,6 +2,7 @@ import type { E1Screen } from "../types";
 import { DiagnosticsScreen } from "./DiagnosticsScreen";
 import { EmptyScreen } from "./EmptyScreen";
 import { CellsScreen } from "./CellsScreen";
+import { CompletionFieldScreen, CompletionScreen, completionStates } from "./Completion";
 import { EntryPageScreen } from "./EntryPageScreen";
 import { HelperNoFixScreen } from "./HelperNoFixScreen";
 import { PageEditScreen } from "./PageEditScreen";
@@ -31,6 +32,7 @@ export const editorScreens: E1Screen[] = [
       { id: "no-fix-card", title: "As built: hover card, fix buttons disabled" },
       { id: "parse-error-no-fix", title: "As built: module doesn't parse, no fixes yet" },
       { id: "text-alone", title: "As built: 960 px, the text alone" },
+      ...completionStates,
     ],
     tryIt: [
       { what: "Sync", how: "click a block or a property on the page: its lines light up in the text; click a line in the text: its block lights up (a line in another entry opens that entry)." },
@@ -39,7 +41,9 @@ export const editorScreens: E1Screen[] = [
       { what: "Unknown reference", how: "in the error state pick Change to iron-wardens:halberd: the underline, the gutter icon and the red mention on the page go." },
       { what: "Parse error", how: "Indent to 4 spaces (or Go to line, then ↵): the module parses and the Source button comes back." },
     ],
-    render: ({ mode, state, interactive }) => <SourceScreen mode={mode} state={state} interactive={interactive} />,
+    render: ({ mode, state, interactive }) => (state?.startsWith("complete-")
+      ? <CompletionScreen key={state} mode={mode} state={state} interactive={interactive} />
+      : <SourceScreen mode={mode} state={state} interactive={interactive} />),
   },
   {
     id: "e1-editor-references",
@@ -160,12 +164,15 @@ export const editorScreens: E1Screen[] = [
       { id: "cell-edit", title: "A profile cell edited in place" },
       { id: "inherited-text", title: "XL-A7: a derived profile's inherited $ cell shows the base's text" },
       { id: "inherited-text-tip", title: "XL-A7: the inherited cell's tooltip" },
+      { id: "category-complete", title: "SG2b-D (Q5): a category field completes" },
     ],
     tryIt: [
       { what: "Toolbar", how: "hover or focus a toolbar button for its tooltip and key; ⋯ opens the menu, Esc closes it; Layer changes toggles." },
       { what: "Resize", how: "drag the line at the sidebar's or the list's right edge (the page keeps 480 px); ← → on a focused handle; double-click goes back to the drawn width." },
     ],
-    render: ({ mode, state, interactive }) => <EntryPageScreen mode={mode} state={state} interactive={interactive} />,
+    render: ({ mode, state, interactive }) => (state === "category-complete"
+      ? <CompletionFieldScreen mode={mode} interactive={interactive} />
+      : <EntryPageScreen mode={mode} state={state} interactive={interactive} />),
   },
   {
     id: "e1-editor-shared-text",

@@ -7,6 +7,7 @@ import { ChangeCard, Changed, LayerRow, RowMenu, ValueChain } from "./LayerStack
 import "./layers.css";
 import "./search.css";
 import "./runner.css";
+import { expectations, ScenarioStartList, ScenarioStrip } from "./scenario";
 
 /**
  * Elements view renderers for the E1 part 2 primitives (layer row, value chain, layer overlay, search field and rows,
@@ -166,5 +167,21 @@ export const layerRenderers: Record<string, Renderer> = {
       </div>
     ),
     after: <p className="cg-lang-text">Rows from top: count (stepper), choice (segmented), toggle taken, toggle hidden, a count below its minimum (error edge), an option the last reload changed (accent edge).</p>,
+  },
+  "runner.scenario": {
+    wide: true,
+    render: () => (
+      <div className="cg-row-flex">
+        <State label="Scenario strip: two expectations differ"><div className="cg-rn" style={{ width: 600 }}><ScenarioStrip /></div></State>
+        <State label="Scenario rows at the runner's start (the first hovered)"><div className="cg-rn-start" style={{ width: 600, padding: 0 }}><ScenarioStartList /></div></State>
+        <State label="Save over: what changes, old struck → new">
+          <div className="cg-sc-changes" style={{ width: 420 }}>
+            {expectations.filter((e) => e.expected !== e.now).map((e) => (
+              <div key={e.key} className="cg-sc-change"><span className="cg-sc-what"><span className="mono">{e.kind}</span><span>{e.key}</span></span><span className="num cg-sc-old">{e.expected}</span><span className="cg-sc-arrow">→</span><span className="num cg-sc-new">{e.now}</span></div>
+            ))}
+          </div>
+        </State>
+      </div>
+    ),
   },
 };

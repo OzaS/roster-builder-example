@@ -5,6 +5,7 @@ import { ExportScreen } from "./ExportScreen";
 import { PaletteScreen } from "./PaletteScreen";
 import { RenameScreen } from "./RenameScreen";
 import { RoundtripScreen } from "./RoundtripScreen";
+import { TestsChecksScreen, testsStates } from "./TestsStep";
 
 /** Part 2, worker A: the command-line tools inside the editor (run checks, convert, export, roundtrip, rename with a move record). */
 export const toolScreens: E1Screen[] = [
@@ -23,13 +24,16 @@ export const toolScreens: E1Screen[] = [
       { id: "stale", title: "Out of date since the last check" },
       { id: "before-run", title: "As built: before any run (Run checks ⌘⇧C)" },
       { id: "as-built", title: "As built: beside Focus, Source and Run; the two commands" },
+      ...testsStates,
     ],
     tryIt: [
       { what: "Run", how: "⌘⇧C or Run again: the steps fill with counts, then the result; Esc or Cancel stops a run (the old results stay, out of date)." },
       { what: "Status", how: "the toolbar button and the sidebar's foot follow the run; the button opens and closes the popover." },
       { what: "Doesn't compile", how: "Indent to 4 spaces, then Run again: the run goes through Lower and the export check." },
     ],
-    render: ({ mode, state, interactive }) => <ChecksScreen key={state} mode={mode} state={state} interactive={interactive} />,
+    render: ({ mode, state, interactive }) => (state?.startsWith("tests-")
+      ? <TestsChecksScreen key={state} mode={mode} state={state} interactive={interactive} />
+      : <ChecksScreen key={state} mode={mode} state={state} interactive={interactive} />),
   },
   {
     id: "e1-tools-convert",
