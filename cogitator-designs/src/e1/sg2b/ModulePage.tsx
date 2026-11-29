@@ -100,7 +100,7 @@ function RemoveConfirm({ platform }: { platform: Platform }) {
     <div className="cg-menu wide cg-sg-confirm" role="alertdialog" aria-label="Remove the import of Common Kit">
       <div className="cg-sg-confirm-in">
         <DiagIcon kind="error" size={14} />
-        <p><strong>Remove import common-kit?</strong> 17 references in Ember Guild name <span className="mono">common-kit:</span> (Great Blade, Spear, Wargear and 14 more). Without the import they resolve to nothing: 17 errors.</p>
+        <p><strong>Remove import common-kit?</strong> 17 references in Ember Guild name <span className="mono">common-kit:</span> (Great Blade, Spear, Wargear and 14 more). Without the import they reach outside the module’s imports.</p>
       </div>
       <p className="cg-sg-confirm-actions">
         <button type="button" className="d-btn sm">Show them<kbd>⇧F12</kbd></button>
