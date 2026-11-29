@@ -6,7 +6,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { DiagIcon, KindIcon } from "../../glyphs";
 import { SynText } from "../editor/code";
 import { runCatalogue, runCategories, startRoster, type RunOption, type RunSel, type RunUnit } from "./data";
-import { SaveOver, ScenarioStartList, ScenarioStrip, scenarioCatalogue, scenarioRoster } from "./scenario";
+import { SaveOver, ScenarioStartList, ScenarioStrip, scenarioCatalogue, scenarioRoster, type ScenarioFileState } from "./scenario";
 
 /**
  * The dataset runner: a basic roster builder over the dataset being edited, rebuilt on every save (or while typing)
@@ -17,7 +17,9 @@ import { SaveOver, ScenarioStartList, ScenarioStrip, scenarioCatalogue, scenario
 
 export type RunnerState = "empty" | "progress" | "reloaded" | "error" | "review" | "save-test" | "detached" | "narrow"
   /* SG2b-D Proposal (J5, J7, Q3): the scenarios at the start, a scenario open, Save over, the scenario file beside it. */
-  | "scenarios" | "scenario" | "save-over" | "scenario-file";
+  | "scenarios" | "scenario" | "save-over" | "scenario-file"
+  /* SG2b-D round 2 (SB12b, Proposal): the scenario file edited in the text view, and a save refused. */
+  | "scenario-file-edit" | "scenario-file-error";
 export type RunnerVariant = "docked" | "detached" | "full";
 type Live = "live" | "paused" | "error" | "building";
 
@@ -74,16 +76,19 @@ function validate(cat: RunUnit[], roster: RunSel[]): Issue[] {
 const BUILD_1 = { at: "12:04:31", ms: 180 };
 const BUILD_2 = { at: "12:06:02", ms: 164 };
 
-export function RunnerPane({ state, variant, interactive, onOpenEntry, reveal, onDock, onDetach, onClose, onGoToError, onScenarioFile }: {
+export function RunnerPane({ state, variant, interactive, onOpenEntry, reveal, onDock, onDetach, onClose, onGoToError, onScenarioFile, scenarioFile }: {
   state: RunnerState; variant: RunnerVariant; interactive: boolean; onOpenEntry?: (id: string) => void; reveal?: { id: string; n: number };
   onDock?: () => void; onDetach?: () => void; onClose?: () => void; onGoToError?: () => void;
   /** SG2b-D: Show the file of the open scenario (the text view, read-only). */
   onScenarioFile?: () => void;
+  /** SG2b-D round 2 (SB12b): the open scenario's file edited in the text view (unsaved, a save refused, saved and re-read). */
+  scenarioFile?: ScenarioFileState;
 }) {
   const reloadedStart = state === "reloaded" || state === "review";
   /* SG2b-D: a scenario open in the runner (its roster rebuilt by name, judged on the dataset alone, after the save that changed the captain's cost). */
-  const sg2b = state === "scenarios" || state === "scenario" || state === "save-over" || state === "scenario-file";
-  const scenarioStart = state === "scenario" || state === "save-over" || state === "scenario-file";
+  const fileEdit = state === "scenario-file-edit" || state === "scenario-file-error";
+  const sg2b = state === "scenarios" || state === "scenario" || state === "save-over" || state === "scenario-file" || fileEdit;
+  const scenarioStart = state === "scenario" || state === "save-over" || state === "scenario-file" || fileEdit;
   const [build, setBuild] = useState<1 | 2>(reloadedStart || scenarioStart ? 2 : 1);
   const [buildAt, setBuildAt] = useState(reloadedStart || scenarioStart ? BUILD_2 : BUILD_1);
   const [live, setLive] = useState<Live>(state === "error" ? "error" : "live");
@@ -331,7 +336,7 @@ export function RunnerPane({ state, variant, interactive, onOpenEntry, reveal, o
               <button type="button" role="menuitem" className="cg-menu-item" onClick={() => { reset(); }}><Plus size={14} />New roster</button>
               <button type="button" role="menuitem" className="cg-menu-item"><FolderOpen size={14} />Open saved roster…<span className="cg-menu-key">⌥⌘O</span></button>
               {sg2b ? <button type="button" role="menuitem" className="cg-menu-item"><FlaskConical size={14} />Open scenario…<span className="cg-menu-key">⇧⌥⌘O</span></button> : null}
-              {sg2b && scenario ? <button type="button" role="menuitem" className="cg-menu-item" onClick={() => { setMenu(null); setSaveOver(true); }}><Save size={14} />Save over scenario…</button> : null}
+              {sg2b && scenario ? <button type="button" role="menuitem" className="cg-menu-item" disabled={scenarioFile === "edit" || scenarioFile === "error"} title={scenarioFile === "edit" || scenarioFile === "error" ? "The file has unsaved edits in the text view: save or revert them first" : undefined} onClick={() => { setMenu(null); setSaveOver(true); }}><Save size={14} />Save over scenario…</button> : null}
               <button type="button" role="menuitem" className="cg-menu-item"><Save size={14} />Save roster as…</button>
               <button type="button" role="menuitem" className="cg-menu-item" onClick={() => { setMenu(null); setSaveTest(true); }}><FlaskConical size={14} />Save as test scenario…</button>
               <div className="cg-menu-sep" />
@@ -349,7 +354,7 @@ export function RunnerPane({ state, variant, interactive, onOpenEntry, reveal, o
       {head}
       {config}
       {banner}
-      {scenario ? <ScenarioStrip onSelect={setSel} onSaveOver={() => setSaveOver(true)} onClose={() => setScenario(false)} onFile={onScenarioFile} /> : null}
+      {scenario ? <ScenarioStrip onSelect={setSel} onSaveOver={() => setSaveOver(true)} onClose={() => setScenario(false)} onFile={onScenarioFile} file={scenarioFile} /> : null}
       {savedTest ? <div className="cg-ly-callout accent cg-rn-banner" role="status"><Check size={14} /><span>Saved <span className="mono">{savedTest}</span> · <code>augur dklpo test</code> runs it in each configuration</span><span className="cg-rn-banner-actions"><button type="button" className="d-icon sm" aria-label="Hide" onClick={() => setSavedTest(null)}><X size={13} /></button></span></div> : null}
       {body}
       {foot}

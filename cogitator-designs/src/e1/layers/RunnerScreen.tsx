@@ -10,7 +10,7 @@ import { LinkedPage } from "../editor/page";
 import { Pill } from "../editor/parts";
 import { BackForward, EditorGrid, Sidebar, Win, type Mode, useWindowKeys } from "../editor/shell";
 import { RunnerPane, type RunnerState } from "./runner";
-import { SCENARIO_FILE, ScenarioFileNote, scenarioLines } from "./scenario";
+import { SCENARIO_FILE, ScenarioFileEdit, ScenarioFileNote, scenarioLines, type ScenarioFileState } from "./scenario";
 import "./layers.css";
 import "./runner.css";
 
@@ -21,7 +21,7 @@ import "./runner.css";
  * (or, by setting, a pause in typing) rebuilds the dataset and the runner swaps to the new build keeping the roster.
  */
 
-const ALL: RunnerState[] = ["empty", "progress", "reloaded", "error", "review", "save-test", "detached", "narrow", "scenarios", "scenario", "save-over", "scenario-file"];
+const ALL: RunnerState[] = ["empty", "progress", "reloaded", "error", "review", "save-test", "detached", "narrow", "scenarios", "scenario", "save-over", "scenario-file", "scenario-file-edit", "scenario-file-error"];
 /** The page beside the runner keeps at least `pageMin`; the runner is at most what is left at the design width. */
 const RUNNER_MAX = layout.windowDesign - layout.sidebar - layout.pageMin; // 728
 
@@ -48,7 +48,9 @@ export function RunnerScreen({ mode, state = "progress", interactive }: { mode: 
   const [entry, setEntry] = useState(s === "reloaded" ? "iron-wardens:warden-captain" : "iron-wardens:warden-squad");
   const [left, setLeft] = useState<"page" | "text">(s === "reloaded" || s === "error" ? "text" : "page");
   /* SG2b-D: the open scenario's file, read-only in the text view. */
-  const [scenarioFile, setScenarioFile] = useState(s === "scenario-file");
+  const [scenarioFile, setScenarioFile] = useState(s === "scenario-file" || s === "scenario-file-edit" || s === "scenario-file-error");
+  /* SG2b-D round 2 (SB12b): the scenario file editable in the text view; ⌘S checks and saves it, the runner re-reads it. */
+  const [fileEdit, setFileEdit] = useState<ScenarioFileState | undefined>(s === "scenario-file-edit" ? "edit" : s === "scenario-file-error" ? "error" : undefined);
   const [reveal, setReveal] = useState<{ id: string; n: number } | undefined>(undefined);
   const [width, setWidth] = useState(RUNNER_MAX);
   const [dragging, setDragging] = useState(false);
@@ -59,6 +61,7 @@ export function RunnerScreen({ mode, state = "progress", interactive }: { mode: 
   const showInRunner = () => { setReveal({ id: entry, n: (reveal?.n ?? 0) + 1 }); if (narrow) setNarrowView("runner"); if (where === "closed") setWhere("docked"); };
   const claim = useWindowKeys(interactive, (event: KeyboardEvent) => {
     if ((event.target as HTMLElement).tagName === "INPUT") return;
+    if (fileEdit === "edit" && scenarioFile && event.metaKey && event.code === "KeyS") { event.preventDefault(); setFileEdit("saved"); return; }
     if (event.metaKey && event.altKey && event.code === "KeyR") { event.preventDefault(); showInRunner(); return; }
     if (event.metaKey && !event.shiftKey && event.code === "KeyR") { event.preventDefault(); toggleRun(); }
   });
@@ -80,7 +83,9 @@ export function RunnerScreen({ mode, state = "progress", interactive }: { mode: 
   const runnerOpen = narrow ? narrowView === "runner" : where === "docked";
 
   /* The page area: the entry page, or the module text when the state is about a save or typing. */
-  const page = scenarioFile ? (
+  const page = scenarioFile && fileEdit ? (
+    <ScenarioFileEdit state={fileEdit} onPage={() => setScenarioFile(false)} onFix={() => setFileEdit("edit")} onRevert={() => setFileEdit(undefined)} />
+  ) : scenarioFile ? (
     <div className="cg-split-text cg-rn-text" aria-label="Scenario file, read-only">
       <CodeHead path={SCENARIO_FILE} where="read-only · a test scenario"><button type="button" className="d-ghost sm" onClick={() => setScenarioFile(false)}>Page</button></CodeHead>
       <ScenarioFileNote />
@@ -157,7 +162,7 @@ export function RunnerScreen({ mode, state = "progress", interactive }: { mode: 
         onPointerDown={onResizeDown} onPointerMove={onResizeMove} onPointerUp={onResizeUp} onPointerCancel={onResizeUp}
         onKeyDown={(e) => { if (e.key === "ArrowLeft") setWidth((w) => Math.min(RUNNER_MAX, w + 16)); if (e.key === "ArrowRight") setWidth((w) => Math.max(layout.runnerMin, w - 16)); }} title="Drag to resize; the page keeps at least 480 px" />
       <div className="cg-rn-dockin" style={{ width }}>
-        <RunnerPane state={s} variant="docked" interactive={interactive} onOpenEntry={openEntry} reveal={reveal} onDetach={() => setWhere("detached")} onClose={() => setWhere("closed")} onGoToError={() => setLeft("text")} onScenarioFile={() => setScenarioFile(true)} />
+        <RunnerPane state={s} variant="docked" interactive={interactive} onOpenEntry={openEntry} reveal={reveal} onDetach={() => setWhere("detached")} onClose={() => setWhere("closed")} onGoToError={() => setLeft("text")} onScenarioFile={() => setScenarioFile(true)} scenarioFile={fileEdit} />
       </div>
     </aside>
   ) : undefined;
@@ -165,7 +170,7 @@ export function RunnerScreen({ mode, state = "progress", interactive }: { mode: 
   return (
     <Win mode={mode} interactive={interactive} onClaim={claim}>
       <EditorGrid panelWidth={width} panel={dock}
-        side={<Sidebar entry={entry} source={null} updates={allDiagnostics.length} onEntry={openEntry} foot={s === "error" ? <><span className="d-dot cg-dot-err" />Unsaved · 1 parse error</> : undefined} />}>
+        side={<Sidebar entry={entry} source={null} updates={allDiagnostics.length} onEntry={openEntry} foot={s === "error" ? <><span className="d-dot cg-dot-err" />Unsaved · 1 parse error</> : fileEdit === "error" ? <><span className="d-dot cg-dot-err" />Unsaved · save refused</> : fileEdit === "edit" ? <><span className="d-dot cg-dot-warn" />Unsaved · 1 file</> : undefined} />}>
         <main className="d-main" aria-label="Entry">
           {toolbar}
           {page}

@@ -173,6 +173,9 @@ export const layerRenderers: Record<string, Renderer> = {
     render: () => (
       <div className="cg-row-flex">
         <State label="Scenario strip: two expectations differ"><div className="cg-rn" style={{ width: 600 }}><ScenarioStrip /></div></State>
+        <State label="Round 2 (SB12b): the file edited in the text view, unsaved (Proposal)"><div className="cg-rn" style={{ width: 600 }}><ScenarioStrip file="edit" /></div></State>
+        <State label="Round 2 (SB12b): a save refused (Proposal)"><div className="cg-rn" style={{ width: 600 }}><ScenarioStrip file="error" /></div></State>
+        <State label="Round 2 (SB12b): saved, re-read (Proposal)"><div className="cg-rn" style={{ width: 600 }}><ScenarioStrip file="saved" /></div></State>
         <State label="Scenario rows at the runner's start (the first hovered)"><div className="cg-rn-start" style={{ width: 600, padding: 0 }}><ScenarioStartList /></div></State>
         <State label="Save over: what changes, old struck → new">
           <div className="cg-sc-changes" style={{ width: 420 }}>

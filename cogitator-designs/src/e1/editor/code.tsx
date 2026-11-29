@@ -16,8 +16,8 @@ export type CodePop = { line: number; col: number; node: ReactNode; above?: bool
 
 const rank: Record<DiagKind, number> = { error: 0, preservation: 1, suggestion: 2 };
 
-function Line({ text, marks, caret, pop, onHover, pick }: { text: string; marks: CodeMark[]; caret?: number; pop?: CodePop; onHover?: (id: string | null) => void; pick?: [number, number] }) {
-  const classes = charClasses(text);
+function Line({ text, marks, caret, pop, onHover, pick, highlight = charClasses }: { text: string; marks: CodeMark[]; caret?: number; pop?: CodePop; onHover?: (id: string | null) => void; pick?: [number, number]; highlight?: (line: string) => SynClass[] }) {
+  const classes = highlight(text);
   const markAt = (i: number) => marks.filter((m) => i >= m.from && i < m.to).sort((a, b) => rank[a.kind] - rank[b.kind])[0];
   const runs: { text: string; c: SynClass; mark?: CodeMark; start: number; picked?: boolean }[] = [];
   for (let i = 0; i < text.length; i += 1) {
@@ -49,13 +49,15 @@ function Line({ text, marks, caret, pop, onHover, pick }: { text: string; marks:
   );
 }
 
-export function CodeView({ lines, marks = [], selected, caret, pop, inline, onLine, onHover, scrollTo, start = 1, end, label, compact, wrapClass = "", pick }: {
+export function CodeView({ lines, marks = [], selected, caret, pop, inline, onLine, onHover, scrollTo, start = 1, end, label, compact, wrapClass = "", pick, highlight }: {
   lines: string[]; marks?: CodeMark[]; selected?: [number, number] | null; caret?: CodeCaret | null; pop?: CodePop | null;
   /** Text selected in one line (an inserted statement's placeholder key, ready to type over): 0-based columns, `to` exclusive. */
   pick?: { line: number; from: number; to: number } | null;
   inline?: Record<number, ReactNode>; onLine?: (line: number) => void; onHover?: (id: string | null) => void;
   /** Line to keep in view (scrolled to on mount and when it changes; placed a few lines below the top). */
   scrollTo?: number; start?: number; end?: number; label: string; compact?: boolean; wrapClass?: string;
+  /** Per-character syntax classes of a line; DKLPO's by default (SG2b-D round 2: YAML for a test scenario). */
+  highlight?: (line: string) => SynClass[];
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -78,7 +80,7 @@ export function CodeView({ lines, marks = [], selected, caret, pop, inline, onLi
         onClick={onLine ? () => onLine(n) : undefined}>
         <span className="cg-code-gut" aria-hidden>{kind ? <DiagIcon kind={kind} size={12} /> : null}</span>
         <span className="cg-code-num" aria-hidden>{n}</span>
-        <span className="cg-code-text"><Line text={text} marks={marks.filter((m) => m.line === n)} caret={caret?.line === n ? caret.col : undefined} pop={pop?.line === n ? pop : undefined} onHover={onHover} pick={pick?.line === n ? [pick.from, pick.to] : undefined} />{text ? null : "​"}</span>
+        <span className="cg-code-text"><Line text={text} marks={marks.filter((m) => m.line === n)} caret={caret?.line === n ? caret.col : undefined} pop={pop?.line === n ? pop : undefined} onHover={onHover} pick={pick?.line === n ? [pick.from, pick.to] : undefined} highlight={highlight} />{text ? null : "​"}</span>
       </div>,
     );
     if (inline?.[n]) rows.push(<div key={`i${n}`} className="cg-code-inline">{inline[n]}</div>);
