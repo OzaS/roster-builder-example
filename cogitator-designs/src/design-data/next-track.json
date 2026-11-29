@@ -432,15 +432,15 @@
       "id": "cg-xl-a6-shared-text-choice",
       "title": "E1: Editing a shared text, save shared or as the member's own (XL-A6)",
       "kind": "look",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "desktop"
       ],
       "open": {
         "desktop": "e1-editor-shared-text"
       },
-      "summary": "The choice is approved in principle by the user (2026-11-28: A stays, with a choice of B); this look is a Proposal. On a member's text that its own $ position reads from the base's pack through the fallback, the field's foot names the shared text and the entries that read it, then two save actions: Save shared text (↵, the default, as built: the base's entry, every member reads it) and Save as <member>'s own (⌥↵: the member's own key in its own pack, an override; the other members keep the base's text), and Esc cancels. After Save as own the head names the member's pack and a line says the shared text stays for the others. Texts on statements the member only inherits stay locked.",
-      "source": "X1 language readings review (review page battle-augur-captures/xl-lang/review/xl-proposals.html), XL-A6 changed by the user 2026-11-28; drawn 2026-11-28"
+      "summary": "The choice and this look are approved by the user (2026-11-28: A stays, with a choice of B; the look approved after gallery #65). On a member's text that its own $ position reads from the base's pack through the fallback, the field's foot names the shared text and the entries that read it, then two save actions: Save shared text (↵, the default, as built: the base's entry, every member reads it) and Save as <member>'s own (⌥↵: the member's own key in its own pack, an override; the other members keep the base's text), and Esc cancels. After Save as own the head names the member's pack and a line says the shared text stays for the others. Texts on statements the member only inherits stay locked.",
+      "source": "X1 language readings review (review page battle-augur-captures/xl-lang/review/xl-proposals.html), XL-A6 changed by the user 2026-11-28; drawn 2026-11-28, look approved 2026-11-28"
     },
     {
       "id": "cg-e1-tools-convert-feedback",
