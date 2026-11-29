@@ -34,6 +34,16 @@
 .fc-cg[data-text="large"] .cg-sg-checks .cg-check { grid-template-columns: 14px max-content minmax(0, 1fr); }
 .fc-cg[data-text="large"] .cg-sg-checks .cg-check small:last-child { grid-column: 2 / -1; white-space: normal; }
 
+/* Round 2 (SA1b): the derived key, the system's key a fixed muted prefix and the module's part typed after it (a row of its own, so the whole key fits) */
+.fc-cg .e1s-new-grid.cg-sg-one { grid-template-columns: minmax(0, 1fr); }
+.fc-cg .cg-sg-keyrow { display: grid; gap: var(--cg-space-2); }
+.fc-cg .cg-sg-keyrow > span:first-child { color: var(--cg-muted); font-size: var(--cg-text-small); }
+.fc-cg .cg-sg-keyrow .cg-sg-opt { margin-left: var(--cg-space-3); font-size: var(--cg-text-caption); }
+.fc-cg .cg-sg-keyrow .cg-tl-prefix { flex: none; white-space: pre; }
+
+/* SA1b: the longer paths keep their whole width; what each file holds goes under its path */
+.fc-cg .e1s-new-files.cg-sg-longpaths li small { grid-column: 2 / -1; justify-self: start; white-space: normal; }
+
 /* Overlays over the editor: a sheet under the title row (macOS), the centred dialog (Windows) */
 .cg-ed[data-platform="windows"] .cg-scrim.cg-sg-scrim.center { justify-content: center; }
 .cg-ed .cg-scrim.cg-sg-scrim .cg-sg-palette { margin-top: 120px; }

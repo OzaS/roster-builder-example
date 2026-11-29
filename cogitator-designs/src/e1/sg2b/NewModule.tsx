@@ -21,7 +21,19 @@ import "../start/new-dataset.css";
  * e1-editor-empty look); Edit › Undo New Module (⌘Z) removes them again, one undo step.
  */
 export type ModuleKind = "catalogue" | "library";
-export type NewModuleInit = { kind: ModuleKind; name: string; key?: string; taken?: "module" | "folder"; imports?: string[]; importedBy?: string[] };
+export type NewModuleInit = { kind: ModuleKind; name: string; key?: string; taken?: "module" | "folder"; imports?: string[]; importedBy?: string[];
+  /** SG2b-D round 2 (SA1b, Proposal): the key is the system's key, a hyphen and the part typed (`key` is then that part). */
+  prefixed?: boolean };
+
+/**
+ * SG2b-D round 2 (SA1b, Proposal, 2026-11-28): a module's key derived from its parent's. A module never lives without its
+ * system, so the Key field starts with the system's key and a hyphen, fixed and muted, and only the part after it is typed
+ * (it follows the name until edited). The whole key is the header key and the folder (a module key must equal its
+ * directory, `dklpo/module-dir`); other modules write `<whole key>:entry`. Only `-` joins them: `.`, `/` and `:` already
+ * mean a property path, a child path and a qualified reference, and a KEY allows none of them.
+ */
+export const SYSTEM_KEY = "lantern-marches";
+const PREFIX = `${SYSTEM_KEY}-`;
 
 const KINDS: { id: ModuleKind; label: string; note: string }[] = [
   { id: "catalogue", label: "Catalogue", note: "A faction or list players pick. The system’s forces offer its root entries." },
@@ -43,6 +55,8 @@ const TAKEN: Record<string, string> = {
   "tide-compact": "the catalogue Tide Compact", "moss-covenant": "the catalogue Moss Covenant", "ash-lodge": "the catalogue Ash Lodge",
 };
 const FOLDERS: Record<string, string> = { test: "the test scenarios", roster: "saved rosters" };
+/** SA1b, taken-prefixed: Salt Reavers was made earlier with the derived key (that state's dataset only). */
+const TAKEN_PREFIXED: Record<string, string> = { ...TAKEN, [`${PREFIX}salt-reavers`]: "the catalogue Salt Reavers" };
 
 /** The header line of the new module, as written. */
 export function moduleLines(kind: ModuleKind, key: string, imports: string[]) {
@@ -56,15 +70,18 @@ function Box({ checked }: { checked: boolean }) {
 export function NewModuleSheet({ platform, init, onCancel, onCreate }: { platform: Platform; init: NewModuleInit; onCancel: () => void; onCreate: (key: string) => void }) {
   const [kind, setKind] = useState<ModuleKind>(init.kind);
   const [name, setName] = useState(init.name);
-  const [key, setKey] = useState(init.key ?? keyFrom(init.name));
+  /* With a derived key (SA1b) this is the part after the system's key; the whole key is `full`. */
+  const [part, setKey] = useState(init.key ?? keyFrom(init.name));
   const [follows, setFollows] = useState(init.key === undefined);
   const [imports, setImports] = useState<string[]>(init.imports ?? ["common-kit"]);
   const [importedBy, setImportedBy] = useState<string[]>(init.importedBy ?? []);
   const [hidden, setHidden] = useState(false);
-  const takenBy = TAKEN[key];
+  const prefixed = Boolean(init.prefixed);
+  const key = prefixed && part !== "" ? `${PREFIX}${part}` : part;
+  const takenBy = (prefixed && init.taken === "module" ? TAKEN_PREFIXED : TAKEN)[key];
   const folder = FOLDERS[key];
-  const formatProblem = key !== "" ? keyProblem(key)?.replace("the dataset", "the module") : undefined;
-  const problem = name.trim() === "" ? "Give the module a name." : key === "" ? "Give the module a key." : formatProblem ?? (takenBy ? `The key ${key} is taken.` : folder ? `The dataset has a folder ${key}/.` : undefined);
+  const formatProblem = part !== "" ? keyProblem(part)?.replace("the dataset", "the module") : undefined;
+  const problem = name.trim() === "" ? "Give the module a name." : part === "" ? "Give the module a key." : formatProblem ?? (takenBy ? `The key ${key} is taken.` : folder ? `The dataset has a folder ${key}/.` : undefined);
   const canCreate = problem === undefined;
   const files: [string, string][] = [
     [`${key || "key"}/module.dkl`, `the header: ${kind}, system${imports.length && kind === "catalogue" ? `, ${imports.length} import${imports.length > 1 ? "s" : ""}` : ""}`],
@@ -97,13 +114,22 @@ export function NewModuleSheet({ platform, init, onCancel, onCreate }: { platfor
               </span>
             </section>
             <section className="e1s-new-sec">
-              <div className="e1s-new-grid">
+              <div className={`e1s-new-grid${prefixed ? " cg-sg-one" : ""}`}>
                 <label><span>Name</span><span className="cg-tl-field focus"><input value={name} aria-label="Name" onChange={(event) => { setName(event.target.value); if (follows) setKey(keyFrom(event.target.value)); }} /></span></label>
-                <label><span>Key</span><span className={`cg-tl-field mono${bad ? " bad" : ""}`}><input value={key} aria-label="Key" spellCheck={false} onChange={(event) => { setKey(event.target.value); setFollows(false); }} /></span></label>
+                {prefixed ? null : <label><span>Key</span><span className={`cg-tl-field mono${bad ? " bad" : ""}`}><input value={key} aria-label="Key" spellCheck={false} onChange={(event) => { setKey(event.target.value); setFollows(false); }} /></span></label>}
               </div>
+              {prefixed ? (
+                <label className="cg-sg-keyrow"><span>Key <span className="cg-sg-opt">the system’s key, then this module’s part</span></span>
+                  <span className={`cg-tl-field mono${bad ? " bad" : ""}`} title={`${PREFIX} comes from the system Lantern Marches and can’t be edited here`}>
+                    <span className="cg-tl-prefix" aria-hidden>{PREFIX}</span>
+                    <input value={part} aria-label={`Key, after ${PREFIX}`} spellCheck={false} onChange={(event) => { setKey(event.target.value); setFollows(false); }} />
+                  </span>
+                </label>
+              ) : null}
               {formatProblem ? <p className="e1s-new-bad"><CircleAlert size={13} /><span>{formatProblem}</span></p>
-                : takenBy ? <p className="e1s-new-bad"><CircleAlert size={13} /><span><span className="mono">{key}</span> is taken: {takenBy} has that key. Choose another key; nothing is written over.</span></p>
+                : takenBy ? <p className="e1s-new-bad"><CircleAlert size={13} /><span><span className="mono">{key}</span> is taken: {takenBy} has that key. {prefixed ? <>Change the part after <span className="mono">{PREFIX}</span></> : "Choose another key"}; nothing is written over.</span></p>
                 : folder ? <p className="e1s-new-bad"><CircleAlert size={13} /><span>The dataset already has a folder <span className="mono">{key}/</span> ({folder}). Choose another key; nothing is written over.</span></p>
+                : prefixed ? <p className="cg-sg-line">The whole key names the module and its folder; other modules write <span className="mono">{key || `${PREFIX}…`}:entry</span> (its own pages just <span className="mono">entry</span>).</p>
                 : <p className="cg-sg-line">The key names the module and its folder; other modules write <span className="mono">{key || "key"}:entry</span>.</p>}
             </section>
             <section className="e1s-new-sec">
@@ -137,7 +163,7 @@ export function NewModuleSheet({ platform, init, onCancel, onCreate }: { platfor
                 <>
                   <p className="e1s-new-sum">Creates <span className="mono">{key}/</span> with 2 files{changed.length ? <>, changes {changed.length}</> : null}<button type="button" className="e1s-new-link" aria-expanded={!hidden} onClick={() => setHidden(!hidden)}>{hidden ? "Show files" : "Hide files"}</button></p>
                   {hidden ? null : (
-                    <ul className="cg-dialog-list e1s-new-files cg-sg-files" aria-label="Files Create writes">
+                    <ul className={`cg-dialog-list e1s-new-files cg-sg-files${prefixed ? " cg-sg-longpaths" : ""}`} aria-label="Files Create writes">
                       {files.map(([path, note]) => <li key={path}><File size={13} /><span>{path}</span><small>{note}</small></li>)}
                       {changed.map(([path, note]) => <li key={path} className="cg-sg-changed"><FilePen size={13} /><span>{path}</span><small>{note}</small></li>)}
                     </ul>
@@ -255,7 +281,7 @@ function BackgroundPage() {
   );
 }
 
-export type NewModuleState = "opens" | "opens-palette" | "sheet" | "library" | "taken" | "taken-folder" | "created" | "undo" | "large" | "narrow";
+export type NewModuleState = "opens" | "opens-palette" | "sheet" | "library" | "taken" | "taken-folder" | "created" | "undo" | "large" | "narrow" | "sheet-prefixed" | "taken-prefixed";
 export const newModuleStates: { id: NewModuleState; title: string }[] = [
   { id: "opens", title: "File › New Module… and the sidebar’s +" },
   { id: "opens-palette", title: "⌘K: “module” finds New Module…" },
@@ -267,6 +293,8 @@ export const newModuleStates: { id: NewModuleState; title: string }[] = [
   { id: "undo", title: "Edit › Undo New Module" },
   { id: "large", title: "Sheet: large text" },
   { id: "narrow", title: "Sheet at the 960 px minimum window" },
+  { id: "sheet-prefixed", title: "Round 2 (SA1b): the key derived from the system’s key" },
+  { id: "taken-prefixed", title: "Round 2 (SA1b): a derived key a module has" },
 ];
 
 const INITS: Partial<Record<NewModuleState, NewModuleInit>> = {
@@ -276,7 +304,11 @@ const INITS: Partial<Record<NewModuleState, NewModuleInit>> = {
   "taken-folder": { kind: "catalogue", name: "Test" },
   large: { kind: "catalogue", name: "Salt Reavers" },
   narrow: { kind: "catalogue", name: "Salt Reavers" },
+  "sheet-prefixed": { kind: "catalogue", name: "Salt Reavers", prefixed: true },
+  "taken-prefixed": { kind: "catalogue", name: "Salt Reavers", prefixed: true, taken: "module" },
 };
+/** taken-prefixed: Salt Reavers was made earlier with the derived key, so the dataset lists it. */
+const withPrefixedSaltReavers = withSaltReavers.map((src) => (src === saltReavers ? { ...saltReavers, id: `${PREFIX}salt-reavers`, tag: undefined } : src));
 
 export function NewModuleScreen({ mode, platform = "mac", state = "sheet", interactive }: { mode: Mode; platform?: Platform; state?: string; interactive: boolean }) {
   const s = (newModuleStates.some((x) => x.id === state) ? state : "sheet") as NewModuleState;
@@ -316,7 +348,7 @@ export function NewModuleScreen({ mode, platform = "mac", state = "sheet", inter
   }
   return (
     <SgEditor mode={mode} platform={platform} large={s === "large"} width={s === "narrow" ? layout.windowMin : undefined} interactive={interactive} onClaim={claim}
-      sources={sgSources} listSource={s === "narrow" ? undefined : emberGuild} list={s === "narrow" ? null : undefined} entry="ember-guild:forge-master"
+      sources={s === "taken-prefixed" ? withPrefixedSaltReavers : sgSources} listSource={s === "narrow" ? undefined : emberGuild} list={s === "narrow" ? null : undefined} entry="ember-guild:forge-master"
       crumbs={<>Ember Guild<span>/</span>Forge Master</>} back="Levy Band" page={<BackgroundPage />}
       newModule={s === "opens" ? { hover: true } : {}} menu={s === "opens" ? <FileMenu platform={platform} /> : null} overlay={overlay} />
   );
