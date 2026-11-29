@@ -89,7 +89,7 @@ export const completionStates: { id: CompletionState; title: string }[] = [
   { id: "complete-windows", title: "SG2b-D: completion, Windows" },
 ];
 
-/** Warden Captain, a new unit-level line being typed after its cost: `use l`. A unit's `use` names an upgrade or a rule. */
+/** Warden Captain, a new unit-level line being typed after its cost: `use l`. A unit's `use` names an upgrade or a rule. Near the editor's foot, so the list opens above the line. */
 const CAPTAIN_COST = lineOf(ironWardens, "cost pts 45");
 const captainTyping: ModuleText = { ...ironWardens, lines: [...ironWardens.lines.slice(0, CAPTAIN_COST), "  use l", ...ironWardens.lines.slice(CAPTAIN_COST)] };
 /** Ice Guard's weapon group, a new line after `use rime-blade`: a group's `use` names an upgrade. */
@@ -156,7 +156,7 @@ export function CompletionScreen({ mode, state = "complete-open", interactive }:
               <CodeHead path={module.path} where={`${module.lines.length} lines · typing in ${entryName}`}>
                 <button type="button" className="d-icon sm" aria-label="Close the text" title="Close the text: page only (⌘⌥U)"><X size={14} /></button>
               </CodeHead>
-              <CodeView lines={module.lines} marks={marks} caret={{ line, col: caretCol }} pop={{ line, col, node: list }} label={`${module.path}, DKLPO text`} scrollTo={line} />
+              <CodeView lines={module.lines} marks={marks} caret={{ line, col: caretCol }} pop={{ line, col, node: list, above: s === "complete-open" }} label={`${module.path}, DKLPO text`} scrollTo={line} />
               <CodeStatus caret={{ line, col: caretCol }} fmt="clean" counts={counts} />
             </div>
           </div>
