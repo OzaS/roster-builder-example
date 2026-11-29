@@ -13,7 +13,7 @@ export const X0_DIR = "~/Datasets/lantern-marches";
 
 export const siegeWorks: DSource = {
   id: "siege-works", name: "Siege Works", kind: "catalogue", tag: "library",
-  groups: [{ label: "Upgrades", rows: [
+  groups: [{ label: "Units", rows: [{ id: "siege-works:siege-crew", name: "Siege Crew", kind: "unit", cost: 45 }] }, { label: "Upgrades", rows: [
     { id: "siege-works:scythe-blades", name: "Scythe Blades", kind: "upgrade", cost: 8 },
     { id: "siege-works:bolt-thrower", name: "Bolt Thrower", kind: "upgrade", cost: 25 },
     { id: "siege-works:iron-plating", name: "Iron Plating", kind: "upgrade", cost: 10 },
@@ -55,7 +55,7 @@ export const emberGuild: DSource = (() => {
 export type ImportChoice = { key: string; name: string; kind: "library" | "catalogue"; note: string; state?: "imported" | "cycle" | "self" };
 export const importChoices: ImportChoice[] = [
   { key: "common-kit", name: "Common Kit", kind: "library", note: "2 rules, 6 upgrades, 2 units", state: "imported" },
-  { key: "siege-works", name: "Siege Works", kind: "library", note: "4 upgrades" },
+  { key: "siege-works", name: "Siege Works", kind: "library", note: "1 unit, 4 upgrades" },
   { key: "tide-compact", name: "Tide Compact", kind: "catalogue", note: "9 units, a profile type" },
   { key: "moss-covenant", name: "Moss Covenant", kind: "catalogue", note: "8 units" },
   { key: "ash-lodge", name: "Ash Lodge", kind: "catalogue", note: "imports Ember Guild: a cycle", state: "cycle" },

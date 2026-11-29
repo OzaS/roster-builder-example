@@ -9,6 +9,7 @@ import "../editor/feedback.css";
 import "../editor/pins.css";
 import "../tools/tools.css";
 import "../start/start.css";
+import "../editor/page-edit.css";
 import "./sg2b.css";
 
 /**

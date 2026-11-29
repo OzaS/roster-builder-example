@@ -1,4 +1,5 @@
 import type { E1Screen } from "../types";
+import { ModulePageScreen, modulePageStates } from "./ModulePage";
 import { NewModuleScreen, newModuleStates } from "./NewModule";
 
 /**
@@ -22,5 +23,15 @@ export const sg2bScreens: E1Screen[] = [
       { what: "Create or cancel", how: "Create ↵ opens the new module empty (Undo in the toast brings the editor back); Cancel or Esc closes the sheet without writing anything." },
     ],
     render: ({ mode, platform, state, interactive }) => <NewModuleScreen key={`${state}-${platform}`} mode={mode} platform={platform} state={state} interactive={interactive} />,
+  },
+  {
+    id: "sg2b-module-page",
+    group: "Modules and types (SG2b)",
+    title: "A module's page: its header facts",
+    item: "cg-sg2b-module-page",
+    summary:
+      "Proposal (SG2b-D, A5). A module's own page (its name in the crumbs, the header's statements) shows the header facts as a properties block, like an entry page's: Kind and key; Name (the text pack's module: name, with its pack); System (the system it belongs to as a mention, the revision it declares, and the system's revision now beside it); Revision (its own); Imports, one row per imported module (a mention, library or catalogue, a roots check: its root entries offered here too, and × on hover to remove the line); Add import… under them; the files. Add import… opens a picker of the dataset's modules, libraries first: one already imported is checked and off, one that imports this module back says it would make a cycle; ↵ adds the line, ⌥↵ adds it with roots; the new row is marked until saved. Removing an import that references use asks first, naming how many references it breaks, with Show them. Under the facts: the root entries (the force's choices) and the top level's / menu, which gains Root use (a link at the top level: root use) and Profile type; Root use opens the reference picker for what a force can offer.",
+    states: modulePageStates,
+    render: ({ mode, platform, state, interactive }) => <ModulePageScreen key={`${state}-${platform}`} mode={mode} platform={platform} state={state} interactive={interactive} />,
   },
 ];

@@ -567,6 +567,20 @@
       },
       "summary": "A4, Q4. New Module… in the File menu after New Dataset… (no chord), in the ⌘K palette and on a + at the end of the sidebar's Sources heading. A sheet over the editor in the New dataset sheet's look: Kind (Catalogue / Library), Name (focused; the text pack's module: name) and Key (follows the name until edited; Q4: the module key and its folder), Imports (optional, a catalogue's libraries) or Imported by (optional, a library's catalogues), the system line (not a choice), the files with what each holds, Create ↵ disabled until valid, Cancel Esc. A key a module or a folder has turns Key red and says which; nothing is written over. Create writes the two files and opens the module empty (the e1-editor-empty look); Edit › Undo New Module (⌘Z) removes them, one undo step. Windows dialog, large text and the 960 px window drawn.",
       "source": "SG2b-D design pass (2026-11-28)"
+    },
+    {
+      "id": "cg-sg2b-module-page",
+      "title": "SG2b: A module's page shows its header facts",
+      "kind": "screen",
+      "status": "proposal",
+      "platforms": [
+        "desktop"
+      ],
+      "open": {
+        "desktop": "sg2b-module-page"
+      },
+      "summary": "A5. A module's own page shows its header as a properties block like an entry page's: Kind and key, Name (the text pack's module: name), System (a mention, the revision it declares, the system's revision now), Revision, Imports (a row per import: the module as a mention, library or catalogue, a roots check, × on hover) with Add import… under them, Files. Add import… lists the dataset's modules, libraries first (one already imported checked and off, one that would make a cycle says so); ↵ adds the line, ⌥↵ with roots; the new row is marked until saved. Removing an import that references use asks first, naming the count, with Show them. Under the facts: the root entries and the top level's / menu, which gains Root use and Profile type; Root use opens the reference picker.",
+      "source": "SG2b-D design pass (2026-11-28)"
     }
   ]
 }
