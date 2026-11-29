@@ -9,6 +9,7 @@ import { PinnedPagesScreen } from "./PinnedPagesScreen";
 import { ReferencesScreen } from "./ReferencesScreen";
 import { SharedTextScreen } from "./SharedTextScreen";
 import { SourceScreen } from "./SourceScreen";
+import { isUseState, UseScreen, useStates } from "../sg2b/UseFlow";
 
 /** Worker B: source text beside the page, go to definition / backlinks / peek, the diagnostics inbox, in-editor empty states. */
 export const editorScreens: E1Screen[] = [
@@ -103,8 +104,9 @@ export const editorScreens: E1Screen[] = [
       { id: "inserted", title: "After inserting, text open, unsaved" },
       { id: "context-menu", title: "Statement context menu" },
       { id: "top-refusal", title: "A move refused in the top bar" },
+      ...useStates,
     ],
-    render: ({ mode, state, interactive }) => <PageEditScreen mode={mode} state={state} interactive={interactive} />,
+    render: ({ mode, state, interactive }) => (isUseState(state) ? <UseScreen key={state} mode={mode} state={state} interactive={interactive} /> : <PageEditScreen mode={mode} state={state} interactive={interactive} />),
   },
   {
     id: "e1-editor-helper-no-fixes",
