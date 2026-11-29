@@ -595,6 +595,20 @@
       },
       "summary": "New states of e1-tools-checks (tests-passed, tests-failed, tests-none, tests-not-run, tests-windows, tests-large). Run checks gets a fifth step, Tests, after the export check: it runs the scenarios under test/ of the dataset and of each layer as augur dklpo test --with <layers> does (the dataset's own judged on the dataset alone, a layer's with the layers) and says “4 scenarios · 3 passed, 1 failed”. The result gets a Tests row after the class rows (n failed, n passed, a chevron) that opens the results list in the same popover (‹ Check run goes back): each scenario with its status edge, id, owning layer, the configuration that judges it, the file and its steps; a failed one opens to the failing step and the expectations that differ, expected beside actual (points total 107 → 110), what was as expected, Open in runner (↵) and Show the file; Open in runner shows on hover for the others; Run tests again. A failed test makes the toolbar button read “1 test failed · 14:22” and the sidebar foot “Checked 14:22 · 1 test failed”. No scenarios: the step reads “no scenarios in test/”, the row says “No test scenarios. Save one from the runner” with Open the runner ⌘R. A dataset with errors: Tests not run (as augur dklpo test refuses it). The command to copy adds && augur dklpo test <dir> --with <layers>. New primitive: tools.tests in the Elements view.",
       "source": "SG2b-D design pass (2026-11-28)"
+    },
+    {
+      "id": "cg-sg2b-runner-scenarios",
+      "title": "SG2b-D: Test scenarios in the runner, and changing expectations (J5, J7, Q3)",
+      "kind": "behaviour",
+      "status": "proposal",
+      "platforms": [
+        "desktop"
+      ],
+      "open": {
+        "desktop": "e1-layers-runner"
+      },
+      "summary": "New states of e1-layers-runner (scenarios, scenario, save-over, scenario-file); empty keeps its approved look. The runner's start lists the dataset's scenarios (test/ of the dataset and of each layer) with their last result from Run checks, the faction, size and time, Open on hover, then Open scenario… ⇧⌥⌘O (a scenario file from anywhere, run on this dataset); the Roster ▾ menu gets Open scenario… and, with one open, Save over scenario…. Opening one rebuilds its roster from its steps by name and switches Runs to the configuration that judges it (the dataset's: Dataset alone); a strip under the configuration row shows the file, each expectation expected beside now with pass or fail (a selection's row selects it), “2 of 4 expectations differ · 3 steps rebuilt by name · judged on the dataset alone · compared again on every reload”, Save over scenario… and × (close: the roster stays). Save over (Q3) asks first: “Save over captain-halberd?”, the expectations that change (points total 107 → 110, Warden Captain 47 → 50), what stays and that the steps are unchanged, that the file is written anew as Save as test writes it (id and description kept, hand comments not); Save as a new scenario… / Cancel / Save over ↵. The scenario file opens in the text view read-only (the file name in the strip, or Show the file in Run checks): a note says a scenario changes through the runner, Open in another editor; the status line reads Read-only · YAML · test scenario. Read-only because the text view is the DKLPO editor (parse, fmt, diagnostics, completion, pages) and a hand-edited scenario could stop augur dklpo test from reading it; Save over keeps it valid. Model counts in Save as test stay as drawn (state save-test). New primitive: runner.scenario in the Elements view.",
+      "source": "SG2b-D design pass (2026-11-28)"
     }
   ]
 }
