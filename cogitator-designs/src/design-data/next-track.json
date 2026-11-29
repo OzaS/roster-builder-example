@@ -558,7 +558,7 @@
       "id": "cg-sg2b-new-module",
       "title": "SG2b: New module (a catalogue or a library)",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "desktop"
       ],
@@ -566,7 +566,7 @@
         "desktop": "sg2b-new-module"
       },
       "summary": "A4, Q4. New Module… in the File menu after New Dataset… (no chord), in the ⌘K palette and on a + at the end of the sidebar's Sources heading. A sheet over the editor in the New dataset sheet's look: Kind (Catalogue / Library), Name (focused; the text pack's module: name) and Key (follows the name until edited; Q4: the module key and its folder), Imports (optional, a catalogue's libraries) or Imported by (optional, a library's catalogues), the system line (not a choice), the files with what each holds, Create ↵ disabled until valid, Cancel Esc. A key a module or a folder has turns Key red and says which; nothing is written over. Create writes the two files and opens the module empty (the e1-editor-empty look); Edit › Undo New Module (⌘Z) removes them, one undo step. Windows dialog, large text and the 960 px window drawn. Round 2 (2026-11-28, SA1b, the user's change to SA1): states sheet-prefixed and taken-prefixed draw the key derived from the parent's: Key on a row of its own starts with the system's key and a hyphen (lantern-marches-), fixed and muted, and only the part after it is typed (following the name until edited); the whole key lantern-marches-salt-reavers is the header key and the folder (Creates lantern-marches-salt-reavers/, the files under it, what each holds under its path), the line under Key says other modules write lantern-marches-salt-reavers:entry and the module's own pages just entry; a whole key a module has turns Key red and asks to change the part after the prefix. Only - joins them (a KEY allows no . / or :, which mean property paths, child paths and qualified references), and the key must equal the folder (dklpo/module-dir); the round-1 states stay for comparison.",
-      "source": "SG2b-D design pass (2026-11-28); round 1 decided by the user 2026-11-28 (all approved but SA1 / SB3 / SB12, drawn again in round 2: review page battle-augur-captures/sg2b-d/review2)"
+      "source": "SG2b-D design pass (2026-11-28); round 1 decided by the user 2026-11-28 (all approved but SA1 / SB3 / SB12, drawn again in round 2: review page battle-augur-captures/sg2b-d/review2); round 2 approved by the user 2026-11-28 (SA1b–SA1b-3: the key = the system key, a hyphen, the module part; existing modules keep theirs; a soft warning for a part that repeats a module key; a system key rename offers to rename the prefixed modules; review page battle-augur-captures/sg2b-d/review2)"
     },
     {
       "id": "cg-sg2b-module-page",
@@ -614,7 +614,7 @@
       "id": "cg-sg2b-completion",
       "title": "SG2b-D: Reference completion in the text view (H5)",
       "kind": "behaviour",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "desktop"
       ],
@@ -622,7 +622,7 @@
         "desktop": "e1-editor-source"
       },
       "summary": "New states of e1-editor-source (complete-open, complete-qualified, complete-none, complete-large, complete-windows). Typing a key where a reference goes opens the completion list under the typed key (above it when there is no room below, as near the editor's foot): a head line says what the position takes (a unit's use: an upgrade or a rule); the keys a reference may name there, nearest first (this module, the system, then the modules this one imports), another module's key written qualified (iron-wardens:halberd, the module part muted), each with its name from the text pack, its kind icon and where it lives, the typed letters marked. ↑ ↓ move, ↵ or Tab accept, Esc closes; the selected row's detail line says which module it is in, what it is and what ↵ writes. With no match the list says “No key named … here” and how many keys are in scope. Opens on the first letter typed in a reference position; the list is 440 px (520 at large text, where rows grow and where-it-lives goes under the key). New primitive: editor.completion in the Elements view. Round 2 (2026-11-28, SB3b, the user chose B): state complete-none-create. With no match the list keeps “No key named glaive here” and the count in scope, and under it offers a create row as the fix menu does: “Create upgrade glaive in Frost Wardens…” (the kind the position takes, the typed key, the current module), drawn with a plus in place of a kind icon and the label in the accent text colour, the key in mono, ↵ at the row's end; it is the only row, so it is selected. ↵ adds upgrade glaive after the module's last upgrade (the name “Glaive” in its en text pack), keeps use glaive as typed (now resolved) and opens the new lines in a peek to fill in; one undo step takes both back. Tab doesn't create (Tab only accepts a key that exists); Esc closes and keeps the text. The detail says what ↵ writes; the foot reads ↵ create, Esc close, keep the text. complete-none stays for comparison.",
-      "source": "SG2b-D design pass (2026-11-28); round 1 decided by the user 2026-11-28 (all approved but SA1 / SB3 / SB12, drawn again in round 2: review page battle-augur-captures/sg2b-d/review2)"
+      "source": "SG2b-D design pass (2026-11-28); round 1 decided by the user 2026-11-28 (all approved but SA1 / SB3 / SB12, drawn again in round 2: review page battle-augur-captures/sg2b-d/review2); round 2 approved by the user 2026-11-28 (SB3b, SB3b-1: no match offers Create <kind> <key> in <module>…, its lines open in a peek; review page battle-augur-captures/sg2b-d/review2)"
     },
     {
       "id": "cg-sg2b-completion-fields",
@@ -656,7 +656,7 @@
       "id": "cg-sg2b-runner-scenarios",
       "title": "SG2b-D: Test scenarios in the runner, and changing expectations (J5, J7, Q3)",
       "kind": "behaviour",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "desktop"
       ],
@@ -664,7 +664,7 @@
         "desktop": "e1-layers-runner"
       },
       "summary": "New states of e1-layers-runner (scenarios, scenario, save-over, scenario-file); empty keeps its approved look. The runner's start lists the dataset's scenarios (test/ of the dataset and of each layer) with their last result from Run checks, the faction, size and time, Open on hover, then Open scenario… ⇧⌥⌘O (a scenario file from anywhere, run on this dataset); the Roster ▾ menu gets Open scenario… and, with one open, Save over scenario…. Opening one rebuilds its roster from its steps by name and switches Runs to the configuration that judges it (the dataset's: Dataset alone); a strip under the configuration row shows the file, each expectation expected beside now with pass or fail (a selection's row selects it), “2 of 4 expectations differ · 3 steps rebuilt by name · judged on the dataset alone · compared again on every reload”, Save over scenario… and × (close: the roster stays). Save over (Q3) asks first: “Save over captain-halberd?”, the expectations that change (points total 107 → 110, Warden Captain 47 → 50), what stays and that the steps are unchanged, that the file is written anew as Save as test writes it (id and description kept, hand comments not); Save as a new scenario… / Cancel / Save over ↵. The scenario file opens in the text view read-only (the file name in the strip, or Show the file in Run checks): a note says a scenario changes through the runner, Open in another editor; the status line reads Read-only · YAML · test scenario. Read-only because the text view is the DKLPO editor (parse, fmt, diagnostics, completion, pages) and a hand-edited scenario could stop augur dklpo test from reading it; Save over keeps it valid. Model counts in Save as test stay as drawn (state save-test). New primitive: runner.scenario in the Elements view. Round 2 (2026-11-28, SB12b, the editable variant the user asked to see): states scenario-file-edit and scenario-file-error. The scenario file opens in the text view editable, with YAML colours (keys as keywords, text as strings, numbers, punctuation muted; the names it resolves by name, faction, force and entries, in the reference colour), not the DKLPO highlighter; the head says edited / save refused with Revert and Page, the status line reads Unsaved · ⌘S checks and saves, the caret and YAML · test scenario (no fmt, no DKLPO version). ⌘S checks the scenario before writing: it must parse as YAML, be a test scenario (the test-set format without data:) and name only entries, a faction and a force the dataset has. A refused save shows the error the way the text view does (wavy underline, gutter icon, the note under the line: Not saved · unknown entry, “Iron Wardens has no entry named Warden Captian … Closest: Warden Captain” with Change to Warden Captain; the status line's count and Not saved); the file on disk stays as it was and the edits stay unsaved (sidebar foot: Unsaved · save refused). In the runner, while the file has unsaved edits the open scenario's strip says the runner compares with the saved file until ⌘S, and Save over scenario… is off (also in the Roster menu) so it can't write over the edits; a refused save says so and the runner keeps the saved scenario; a save that passes re-reads the scenario at once (try it: ⌘S in scenario-file-edit; all 4 expectations then pass). Comments typed by hand stay until a Save over rewrites the file. scenario-file (read-only) stays for comparison.",
-      "source": "SG2b-D design pass (2026-11-28); round 1 decided by the user 2026-11-28 (all approved but SA1 / SB3 / SB12, drawn again in round 2: review page battle-augur-captures/sg2b-d/review2)"
+      "source": "SG2b-D design pass (2026-11-28); round 1 decided by the user 2026-11-28 (all approved but SA1 / SB3 / SB12, drawn again in round 2: review page battle-augur-captures/sg2b-d/review2); round 2 approved by the user 2026-11-28 (SB12b–SB12b-2: the scenario file editable, checked on ⌘S, no Save anyway, YAML errors only on save; review page battle-augur-captures/sg2b-d/review2)"
     }
   ]
 }
