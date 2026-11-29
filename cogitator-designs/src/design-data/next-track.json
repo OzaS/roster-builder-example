@@ -553,6 +553,118 @@
       },
       "summary": "No tabs in the top bar: Pin page in the page's ⋯ menu or an entry's context menu; ⌃1–⌃9 open the first nine pins; a pin's context menu unpins or reorders; pins kept per dataset; the pinned page you're on highlighted. A 36 px bar at the bottom of the page column, shown only when something is pinned, Recent ▾ on its right listing the last pages opened. Drawn beyond the approved image as elaborations of its text (to confirm): the Recent list, the pin's menu, Pin page in both menus, n more ▾ for chips that don't fit, a pin whose entry is gone drawn muted (“Not in the dataset now”), large text, 40 px on Windows.",
       "source": "Review page battle-augur-captures/fb9-tables/review2 (P6x, option A); approved by the user 2026-11-27"
+    },
+    {
+      "id": "cg-sg2b-new-module",
+      "title": "SG2b: New module (a catalogue or a library)",
+      "kind": "screen",
+      "status": "proposal",
+      "platforms": [
+        "desktop"
+      ],
+      "open": {
+        "desktop": "sg2b-new-module"
+      },
+      "summary": "A4, Q4. New Module… in the File menu after New Dataset… (no chord), in the ⌘K palette and on a + at the end of the sidebar's Sources heading. A sheet over the editor in the New dataset sheet's look: Kind (Catalogue / Library), Name (focused; the text pack's module: name) and Key (follows the name until edited; Q4: the module key and its folder), Imports (optional, a catalogue's libraries) or Imported by (optional, a library's catalogues), the system line (not a choice), the files with what each holds, Create ↵ disabled until valid, Cancel Esc. A key a module or a folder has turns Key red and says which; nothing is written over. Create writes the two files and opens the module empty (the e1-editor-empty look); Edit › Undo New Module (⌘Z) removes them, one undo step. Windows dialog, large text and the 960 px window drawn.",
+      "source": "SG2b-D design pass (2026-11-28)"
+    },
+    {
+      "id": "cg-sg2b-module-page",
+      "title": "SG2b: A module's page shows its header facts",
+      "kind": "screen",
+      "status": "proposal",
+      "platforms": [
+        "desktop"
+      ],
+      "open": {
+        "desktop": "sg2b-module-page"
+      },
+      "summary": "A5. A module's own page shows its header as a properties block like an entry page's: Kind and key, Name (the text pack's module: name), System (a mention, the revision it declares, the system's revision now), Revision, Imports (a row per import: the module as a mention, library or catalogue, a roots check, × on hover) with Add import… under them, Files. Add import… lists the dataset's modules, libraries first (one already imported checked and off, one that would make a cycle says so); ↵ adds the line, ⌥↵ with roots; the new row is marked until saved. Removing an import that references use asks first, naming the count, with Show them. Under the facts: the root entries and the top level's / menu, which gains Root use and Profile type; Root use opens the reference picker.",
+      "source": "SG2b-D design pass (2026-11-28)"
+    },
+    {
+      "id": "cg-sg2b-profile-type",
+      "title": "SG2b: A profile type's page, its columns kept in step",
+      "kind": "screen",
+      "status": "proposal",
+      "platforms": [
+        "desktop"
+      ],
+      "open": {
+        "desktop": "sg2b-profile-type"
+      },
+      "summary": "F1, Q10. A profile type's page: Kind and key, Name, how many profiles use it (backlinks ⇧F12). Its columns as an aligned table without grid lines (drag handle on hover, key, name from the text pack, value type, flags text / hidden / kind, default and format), a line saying every profile of the type is kept in step with the count, Add column (a new row in the selection tint: key, name, value type, text and hidden; ↵ adds at the end, each profile's row gets an empty cell), a column's menu (Move up ⌥↑, Move down ⌥↓ or drag, Rename key… F2, Remove column…), and removing a column that profiles fill asks first (the count by module, effects that name it, the files; one undo step). The first profiles of the type show the change. Profile type is a top-level row of the / menu (sg2b-module-page, state top-slash).",
+      "source": "SG2b-D design pass (2026-11-28)"
+    },
+    {
+      "id": "cg-sg2b-use-picker",
+      "title": "SG2b: Use… in the / menu and the reference picker",
+      "kind": "behaviour",
+      "status": "proposal",
+      "platforms": [
+        "desktop"
+      ],
+      "open": {
+        "desktop": "e1-editor-page-edits"
+      },
+      "summary": "G2. States use-menu, use-picker, use-as, use-inserted of e1-editor-page-edits (the approved states unchanged), and root-use / top-slash of sg2b-module-page. In a block the / menu gains Use (use ref [as key]) after Profile; at the top level Root use (root use ref). Choosing it opens the reference picker in the menu's place: a search over the entries and rules in scope (this module, the system, the imports) by name and key, grouped by module with its role, each row with its kind, its name from the text pack, its key as it will be written (qualified module:key from another module) and its cost; a target the block already uses is marked; matches in a module that isn't imported fold into one line offering the import. An as field (Tab) gives the link its own key, optional, asked for when the block has the default key already. The foot shows the line it writes; ↵ inserts it and the page draws it as a mention, selected, unsaved.",
+      "source": "SG2b-D design pass (2026-11-28)"
+    },
+    {
+      "id": "cg-sg2b-completion",
+      "title": "SG2b-D: Reference completion in the text view (H5)",
+      "kind": "behaviour",
+      "status": "proposal",
+      "platforms": [
+        "desktop"
+      ],
+      "open": {
+        "desktop": "e1-editor-source"
+      },
+      "summary": "New states of e1-editor-source (complete-open, complete-qualified, complete-none, complete-large, complete-windows). Typing a key where a reference goes opens the completion list under the typed key (above it when there is no room below, as near the editor's foot): a head line says what the position takes (a unit's use: an upgrade or a rule); the keys a reference may name there, nearest first (this module, the system, then the modules this one imports), another module's key written qualified (iron-wardens:halberd, the module part muted), each with its name from the text pack, its kind icon and where it lives, the typed letters marked. ↑ ↓ move, ↵ or Tab accept, Esc closes; the selected row's detail line says which module it is in, what it is and what ↵ writes. With no match the list says “No key named … here” and how many keys are in scope. Opens on the first letter typed in a reference position; the list is 440 px (520 at large text, where rows grow and where-it-lives goes under the key). New primitive: editor.completion in the Elements view.",
+      "source": "SG2b-D design pass (2026-11-28)"
+    },
+    {
+      "id": "cg-sg2b-completion-fields",
+      "title": "SG2b-D: Completion in page fields that take a reference (Q5, open)",
+      "kind": "behaviour",
+      "status": "proposal",
+      "platforms": [
+        "desktop"
+      ],
+      "open": {
+        "desktop": "e1-editor-entry-page"
+      },
+      "summary": "New state of e1-editor-entry-page (category-complete). Q5, left open by the SG2b grooming: page fields that take a reference (a category, a cost type, a Use target) complete too, with the same list under the field. Drawn on Warden Squad's Categories field: its two categories as chips, l typed, Leader offered from the system, Line struck and not offered (“set already”); the detail line says what ↵ adds (cat leader); “Esc closes the list” replaces “↵ saves” while it is open; the helper box becomes its pill while the list is open. Alternative: the text view only for now (SG2b-3 builds completion in the text view; page fields keep typing the key).",
+      "source": "SG2b-D design pass (2026-11-28)"
+    },
+    {
+      "id": "cg-sg2b-tests-step",
+      "title": "SG2b-D: Tests, the fifth step of Run checks (Q2, J6)",
+      "kind": "behaviour",
+      "status": "proposal",
+      "platforms": [
+        "desktop"
+      ],
+      "open": {
+        "desktop": "e1-tools-checks"
+      },
+      "summary": "New states of e1-tools-checks (tests-passed, tests-failed, tests-none, tests-not-run, tests-windows, tests-large). Run checks gets a fifth step, Tests, after the export check: it runs the scenarios under test/ of the dataset and of each layer as augur dklpo test --with <layers> does (the dataset's own judged on the dataset alone, a layer's with the layers) and says “4 scenarios · 3 passed, 1 failed”. The result gets a Tests row after the class rows (n failed, n passed, a chevron) that opens the results list in the same popover (‹ Check run goes back): each scenario with its status edge, id, owning layer, the configuration that judges it, the file and its steps; a failed one opens to the failing step and the expectations that differ, expected beside actual (points total 107 → 110), what was as expected, Open in runner (↵) and Show the file; Open in runner shows on hover for the others; Run tests again. A failed test makes the toolbar button read “1 test failed · 14:22” and the sidebar foot “Checked 14:22 · 1 test failed”. No scenarios: the step reads “no scenarios in test/”, the row says “No test scenarios. Save one from the runner” with Open the runner ⌘R. A dataset with errors: Tests not run (as augur dklpo test refuses it). The command to copy adds && augur dklpo test <dir> --with <layers>. New primitive: tools.tests in the Elements view.",
+      "source": "SG2b-D design pass (2026-11-28)"
+    },
+    {
+      "id": "cg-sg2b-runner-scenarios",
+      "title": "SG2b-D: Test scenarios in the runner, and changing expectations (J5, J7, Q3)",
+      "kind": "behaviour",
+      "status": "proposal",
+      "platforms": [
+        "desktop"
+      ],
+      "open": {
+        "desktop": "e1-layers-runner"
+      },
+      "summary": "New states of e1-layers-runner (scenarios, scenario, save-over, scenario-file); empty keeps its approved look. The runner's start lists the dataset's scenarios (test/ of the dataset and of each layer) with their last result from Run checks, the faction, size and time, Open on hover, then Open scenario… ⇧⌥⌘O (a scenario file from anywhere, run on this dataset); the Roster ▾ menu gets Open scenario… and, with one open, Save over scenario…. Opening one rebuilds its roster from its steps by name and switches Runs to the configuration that judges it (the dataset's: Dataset alone); a strip under the configuration row shows the file, each expectation expected beside now with pass or fail (a selection's row selects it), “2 of 4 expectations differ · 3 steps rebuilt by name · judged on the dataset alone · compared again on every reload”, Save over scenario… and × (close: the roster stays). Save over (Q3) asks first: “Save over captain-halberd?”, the expectations that change (points total 107 → 110, Warden Captain 47 → 50), what stays and that the steps are unchanged, that the file is written anew as Save as test writes it (id and description kept, hand comments not); Save as a new scenario… / Cancel / Save over ↵. The scenario file opens in the text view read-only (the file name in the strip, or Show the file in Run checks): a note says a scenario changes through the runner, Open in another editor; the status line reads Read-only · YAML · test scenario. Read-only because the text view is the DKLPO editor (parse, fmt, diagnostics, completion, pages) and a hand-edited scenario could stop augur dklpo test from reading it; Save over keeps it valid. Model counts in Save as test stay as drawn (state save-test). New primitive: runner.scenario in the Elements view.",
+      "source": "SG2b-D design pass (2026-11-28)"
     }
   ]
 }

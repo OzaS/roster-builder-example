@@ -74,10 +74,12 @@ export type SideProps = {
   redundancy?: { count: ReactNode; active?: boolean; stale?: boolean; onOpen?: () => void };
   /** Pinned pages (TV-P6b): on Windows the sidebar has no traffic lights (the caption is at the top right) and writes keys as Ctrl+. */
   platform?: "mac" | "windows";
+  /** SG2b-D Proposal: a + at the end of the Sources heading opens New module… (hovered: its tooltip drawn). */
+  newModule?: { hover?: boolean; onClick?: () => void };
 };
 
 /** D's sidebar (B): dataset switcher, Search, Updates, Layers, the source tree, tables, text pack. */
-export function Sidebar({ active, source, entry, updates, broken, onUpdates, onSearch, onSource, onEntry, foot, extra, layers, onLayers, width = layout.sidebar, dataset, redundancy, platform = "mac" }: SideProps) {
+export function Sidebar({ active, source, entry, updates, broken, onUpdates, onSearch, onSource, onEntry, foot, extra, layers, onLayers, width = layout.sidebar, dataset, redundancy, platform = "mac", newModule }: SideProps) {
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set([entry?.split(":")[0] ?? (dataset ? dataset.sources[1]?.id ?? "" : "iron-wardens")]));
   const shownSources = dataset?.sources ?? sources;
   const shownTables = dataset?.tables ?? tables;
@@ -91,7 +93,14 @@ export function Sidebar({ active, source, entry, updates, broken, onUpdates, onS
         <button type="button" className={`d-item${active === "layers" ? " active" : ""}`} onClick={onLayers} aria-pressed={active === "layers"} title="Open the layer stack (⇧⌘L)"><Layers size={15} />Layers<span className="d-muted">{layers ?? "3 of 4"}</span></button>
         {redundancy ? <button type="button" className={`d-item${redundancy.active ? " active" : ""}`} onClick={redundancy.onOpen} aria-pressed={redundancy.active} title="Open Redundancy: copies across modules (⇧⌘D)"><Copy size={15} />Redundancy<span className={redundancy.stale ? "d-muted cg-rd-stalecount" : "d-muted"}>{redundancy.count}</span></button> : null}
 
-        <h3>Sources</h3>
+        {newModule ? (
+          <h3 className="cg-sg-srchead">Sources
+            <span className="cg-sg-srcadd-at">
+              <button type="button" className={`d-icon sm cg-sg-srcadd${newModule.hover ? " is-hover" : ""}`} aria-label="New module: a catalogue or a library" onClick={newModule.onClick}><Plus size={14} /></button>
+              {newModule.hover ? <span className="cg-tip cg-sg-srctip" role="tooltip">New module…</span> : null}
+            </span>
+          </h3>
+        ) : <h3>Sources</h3>}
         {shownSources.map((s) => {
           const isOpen = expanded.has(s.id) && broken !== s.id;
           const children = s.groups.find((group) => group.label === "Units")?.rows ?? s.groups.filter((group) => group.label === "Forces" || group.label === "Rules").flatMap((group) => group.rows.slice(0, 1));

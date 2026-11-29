@@ -10,6 +10,7 @@ import { LinkedPage } from "../editor/page";
 import { Pill } from "../editor/parts";
 import { BackForward, EditorGrid, Sidebar, Win, type Mode, useWindowKeys } from "../editor/shell";
 import { RunnerPane, type RunnerState } from "./runner";
+import { SCENARIO_FILE, ScenarioFileNote, scenarioLines } from "./scenario";
 import "./layers.css";
 import "./runner.css";
 
@@ -20,7 +21,7 @@ import "./runner.css";
  * (or, by setting, a pause in typing) rebuilds the dataset and the runner swaps to the new build keeping the roster.
  */
 
-const ALL: RunnerState[] = ["empty", "progress", "reloaded", "error", "review", "save-test", "detached", "narrow"];
+const ALL: RunnerState[] = ["empty", "progress", "reloaded", "error", "review", "save-test", "detached", "narrow", "scenarios", "scenario", "save-over", "scenario-file"];
 /** The page beside the runner keeps at least `pageMin`; the runner is at most what is left at the design width. */
 const RUNNER_MAX = layout.windowDesign - layout.sidebar - layout.pageMin; // 728
 
@@ -46,6 +47,8 @@ export function RunnerScreen({ mode, state = "progress", interactive }: { mode: 
   const [narrowView, setNarrowView] = useState<"page" | "runner">("runner");
   const [entry, setEntry] = useState(s === "reloaded" ? "iron-wardens:warden-captain" : "iron-wardens:warden-squad");
   const [left, setLeft] = useState<"page" | "text">(s === "reloaded" || s === "error" ? "text" : "page");
+  /* SG2b-D: the open scenario's file, read-only in the text view. */
+  const [scenarioFile, setScenarioFile] = useState(s === "scenario-file");
   const [reveal, setReveal] = useState<{ id: string; n: number } | undefined>(undefined);
   const [width, setWidth] = useState(RUNNER_MAX);
   const [dragging, setDragging] = useState(false);
@@ -73,11 +76,18 @@ export function RunnerScreen({ mode, state = "progress", interactive }: { mode: 
   const onResizeUp = () => { drag.current = null; setDragging(false); };
 
   const pageIssues = allDiagnostics.filter((d) => d.where === entry || d.where.startsWith(`${entry}/`));
-  const crumbs = <>{sourceOfEntry(entry)?.name ?? "Dataset"}<span>/</span>{left === "text" ? <span className="mono cg-crumb-mono">module.dkl</span> : pageFor(entry).name}</>;
+  const crumbs = scenarioFile ? <>Demo Skirmish<span>/</span><span className="mono cg-crumb-mono">{SCENARIO_FILE}</span></> : <>{sourceOfEntry(entry)?.name ?? "Dataset"}<span>/</span>{left === "text" ? <span className="mono cg-crumb-mono">module.dkl</span> : pageFor(entry).name}</>;
   const runnerOpen = narrow ? narrowView === "runner" : where === "docked";
 
   /* The page area: the entry page, or the module text when the state is about a save or typing. */
-  const page = left === "text" ? (
+  const page = scenarioFile ? (
+    <div className="cg-split-text cg-rn-text" aria-label="Scenario file, read-only">
+      <CodeHead path={SCENARIO_FILE} where="read-only · a test scenario"><button type="button" className="d-ghost sm" onClick={() => setScenarioFile(false)}>Page</button></CodeHead>
+      <ScenarioFileNote />
+      <CodeView lines={scenarioLines} label={`${SCENARIO_FILE}, read-only`} />
+      <footer className="cg-code-status"><span>Read-only</span><span className="d-spacer" /><span>Ln 1, Col 1</span><span>UTF-8</span><span>LF</span><span>YAML · test scenario</span></footer>
+    </div>
+  ) : left === "text" ? (
     <div className="cg-split-text cg-rn-text" aria-label="Source text">
       <CodeHead path={ironWardens.path} where={s === "error" ? "doesn't parse · typing" : "saved 12:06:01"}><button type="button" className="d-ghost sm" onClick={() => setLeft("page")}>Page</button></CodeHead>
       {s === "error" ? (
@@ -147,7 +157,7 @@ export function RunnerScreen({ mode, state = "progress", interactive }: { mode: 
         onPointerDown={onResizeDown} onPointerMove={onResizeMove} onPointerUp={onResizeUp} onPointerCancel={onResizeUp}
         onKeyDown={(e) => { if (e.key === "ArrowLeft") setWidth((w) => Math.min(RUNNER_MAX, w + 16)); if (e.key === "ArrowRight") setWidth((w) => Math.max(layout.runnerMin, w - 16)); }} title="Drag to resize; the page keeps at least 480 px" />
       <div className="cg-rn-dockin" style={{ width }}>
-        <RunnerPane state={s} variant="docked" interactive={interactive} onOpenEntry={openEntry} reveal={reveal} onDetach={() => setWhere("detached")} onClose={() => setWhere("closed")} onGoToError={() => setLeft("text")} />
+        <RunnerPane state={s} variant="docked" interactive={interactive} onOpenEntry={openEntry} reveal={reveal} onDetach={() => setWhere("detached")} onClose={() => setWhere("closed")} onGoToError={() => setLeft("text")} onScenarioFile={() => setScenarioFile(true)} />
       </div>
     </aside>
   ) : undefined;
@@ -159,7 +169,7 @@ export function RunnerScreen({ mode, state = "progress", interactive }: { mode: 
         <main className="d-main" aria-label="Entry">
           {toolbar}
           {page}
-          {left === "page" ? <Pill issues={pageIssues} /> : null}
+          {left === "page" && !scenarioFile ? <Pill issues={pageIssues} /> : null}
         </main>
       </EditorGrid>
       {where === "detached" ? (

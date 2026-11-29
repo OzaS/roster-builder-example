@@ -14,6 +14,7 @@ import { BacklinksPanel, Peek, Unresolved } from "./ReferencesScreen";
 import { BackForward } from "./shell";
 import { PinBar, PinMenu, RecentMenu, ref as pinRef, WAR_HORN } from "./PinnedPagesScreen";
 import "./editor.css";
+import { CompletionList, openItems, qualifiedItems } from "./Completion";
 
 /**
  * Elements view renderers for the part B primitives (code editor, diagnostic card, quick-fix menu, status line, linked
@@ -261,5 +262,36 @@ export const editorRenderers: Record<string, Renderer> = {
         </State>
       </div>
     ),
+  },
+  "editor.completion": {
+    wide: true,
+    render: (mode, platform) => {
+      const enter = platform === "windows" ? "Enter" : "↵";
+      return (
+        <div className="cg-row-flex">
+          <State label="Keys in this module and the system, first selected">
+            <CompletionList inCode={false} platform={platform} label="Completions for l" head={<>A unit's <span className="mono">use</span> names an upgrade or a rule</>} items={openItems} scope="3 of 4 keys in scope"
+              detail={<><p><strong>Longbow</strong><span className="d-muted">upgrade in this module · 4 pts</span></p></>} />
+          </State>
+          <State label="Another module's key, written qualified">
+            <CompletionList inCode={false} platform={platform} label="Completions for b" head={<>A group's <span className="mono">use</span> names an upgrade</>} items={qualifiedItems} selected={1} scope="3 of 4 keys in scope"
+              detail={<><p><strong>Halberd</strong><span className="d-muted">upgrade in Iron Wardens · 2 pts</span></p><p className="d-muted">{enter} writes <span className="mono">iron-wardens:halberd</span></p></>} />
+          </State>
+          <State label="No key matches">
+            <CompletionList inCode={false} platform={platform} label="No completions" head={<>A group's <span className="mono">use</span> names an upgrade</>} items={[]}
+              empty={<><strong>No key named <span className="mono">glaive</span> here.</strong><span className="d-muted">4 upgrades in scope: 1 in this module, 3 in Iron Wardens.</span></>} scope="0 of 4 keys in scope" />
+          </State>
+          <State label="A page field: an entry set already (struck, not offered)">
+            <CompletionList inCode={false} platform={platform} label="Completions for the category l" head="A category of the system or this module" scope="1 of 3 categories"
+              items={[{ kind: "category", key: "leader", marks: [0], name: "Leader", where: "system" }, { kind: "category", key: "line", marks: [0], name: "Line", where: "system", unavailable: "set already" }]} />
+          </State>
+          <State label="Large text: rows grow, where it lives under the key">
+            <div className={`fc-cg ${mode}`} data-text="large" data-platform={platform === "windows" ? "windows" : undefined}>
+              <CompletionList inCode={false} platform={platform} label="Completions for l, large text" head={<>A unit's <span className="mono">use</span> names an upgrade or a rule</>} items={openItems} scope="3 of 4 keys in scope" />
+            </div>
+          </State>
+        </div>
+      );
+    },
   },
 };

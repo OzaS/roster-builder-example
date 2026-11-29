@@ -6,6 +6,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { DiagIcon, KindIcon } from "../../glyphs";
 import { SynText } from "../editor/code";
 import { runCatalogue, runCategories, startRoster, type RunOption, type RunSel, type RunUnit } from "./data";
+import { SaveOver, ScenarioStartList, ScenarioStrip, scenarioCatalogue, scenarioRoster } from "./scenario";
 
 /**
  * The dataset runner: a basic roster builder over the dataset being edited, rebuilt on every save (or while typing)
@@ -14,7 +15,9 @@ import { runCatalogue, runCategories, startRoster, type RunOption, type RunSel, 
  * full (the 960 px window). Every value from the tokens; the new classes are `cg-rn-*` in `layers.css`.
  */
 
-export type RunnerState = "empty" | "progress" | "reloaded" | "error" | "review" | "save-test" | "detached" | "narrow";
+export type RunnerState = "empty" | "progress" | "reloaded" | "error" | "review" | "save-test" | "detached" | "narrow"
+  /* SG2b-D Proposal (J5, J7, Q3): the scenarios at the start, a scenario open, Save over, the scenario file beside it. */
+  | "scenarios" | "scenario" | "save-over" | "scenario-file";
 export type RunnerVariant = "docked" | "detached" | "full";
 type Live = "live" | "paused" | "error" | "building";
 
@@ -71,22 +74,29 @@ function validate(cat: RunUnit[], roster: RunSel[]): Issue[] {
 const BUILD_1 = { at: "12:04:31", ms: 180 };
 const BUILD_2 = { at: "12:06:02", ms: 164 };
 
-export function RunnerPane({ state, variant, interactive, onOpenEntry, reveal, onDock, onDetach, onClose, onGoToError }: {
+export function RunnerPane({ state, variant, interactive, onOpenEntry, reveal, onDock, onDetach, onClose, onGoToError, onScenarioFile }: {
   state: RunnerState; variant: RunnerVariant; interactive: boolean; onOpenEntry?: (id: string) => void; reveal?: { id: string; n: number };
   onDock?: () => void; onDetach?: () => void; onClose?: () => void; onGoToError?: () => void;
+  /** SG2b-D: Show the file of the open scenario (the text view, read-only). */
+  onScenarioFile?: () => void;
 }) {
   const reloadedStart = state === "reloaded" || state === "review";
-  const [build, setBuild] = useState<1 | 2>(reloadedStart ? 2 : 1);
-  const [buildAt, setBuildAt] = useState(reloadedStart ? BUILD_2 : BUILD_1);
+  /* SG2b-D: a scenario open in the runner (its roster rebuilt by name, judged on the dataset alone, after the save that changed the captain's cost). */
+  const sg2b = state === "scenarios" || state === "scenario" || state === "save-over" || state === "scenario-file";
+  const scenarioStart = state === "scenario" || state === "save-over" || state === "scenario-file";
+  const [build, setBuild] = useState<1 | 2>(reloadedStart || scenarioStart ? 2 : 1);
+  const [buildAt, setBuildAt] = useState(reloadedStart || scenarioStart ? BUILD_2 : BUILD_1);
   const [live, setLive] = useState<Live>(state === "error" ? "error" : "live");
-  const [roster, setRoster] = useState<RunSel[]>(state === "empty" ? [] : reloadedStart ? reloadedRoster() : startRoster());
-  const [started, setStarted] = useState(state !== "empty");
-  const [sel, setSel] = useState<string>(state === "review" ? "s2:kept" : state === "reloaded" ? "s1" : "s2");
+  const [roster, setRoster] = useState<RunSel[]>(state === "empty" || state === "scenarios" ? [] : scenarioStart ? scenarioRoster() : reloadedStart ? reloadedRoster() : startRoster());
+  const [started, setStarted] = useState(state !== "empty" && state !== "scenarios");
+  const [sel, setSel] = useState<string>(state === "review" ? "s2:kept" : state === "reloaded" ? "s1" : scenarioStart ? "c1" : "s2");
+  const [scenario, setScenario] = useState(scenarioStart);
+  const [saveOver, setSaveOver] = useState(state === "save-over");
   const [summary, setSummary] = useState<ReactNode | null>(reloadedStart ? "reload" : null);
   const [kept, setKept] = useState<ReadonlySet<string>>(new Set(reloadedStart ? ["s2"] : []));
   const [menu, setMenu] = useState<"live" | "runs" | "roster" | null>(state === "detached" ? "live" : null);
   const [mode, setMode] = useState<"save" | "typing">(state === "error" ? "typing" : "save");
-  const [withLayers, setWithLayers] = useState(true);
+  const [withLayers, setWithLayers] = useState(!scenarioStart);
   const [draft, setDraft] = useState(false);
   const [limit, setLimit] = useState(500);
   const [saveTest, setSaveTest] = useState(state === "save-test");
@@ -101,7 +111,7 @@ export function RunnerPane({ state, variant, interactive, onOpenEntry, reveal, o
     if (hit) setSel(hit.uid);
   }, [reveal]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const cat = catalogueFor(build);
+  const cat = scenario ? scenarioCatalogue(catalogueFor(build)) : catalogueFor(build);
   const issues = validate(cat, roster);
   const total = roster.reduce((sum, s) => { const u = cat.find((x) => x.id === s.unit); return sum + (u ? costOf(u, s) : 0); }, 0);
   const layersLabel = withLayers ? `Dataset + ${draft ? 4 : 3} layers` : "Dataset alone";
@@ -230,7 +240,7 @@ export function RunnerPane({ state, variant, interactive, onOpenEntry, reveal, o
   }
 
   /* ---------- Body ---------- */
-  const body = !started ? <StartForm onStart={() => { setStarted(true); }} /> : (
+  const body = !started ? <StartForm onStart={() => { setStarted(true); }} scenarios={sg2b} onScenario={() => { setRoster(scenarioRoster()); setStarted(true); setScenario(true); setWithLayers(false); setBuild(2); setSel("c1"); }} /> : (
     <div className="cg-rn-body">
       <section className="cg-rn-add" aria-label="Add to Warband">
         <p className="cg-rn-h">Add<span className="d-muted">to Warband</span></p>
@@ -320,6 +330,8 @@ export function RunnerPane({ state, variant, interactive, onOpenEntry, reveal, o
             <div className="cg-menu cg-rn-menu up" role="menu" aria-label="Roster">
               <button type="button" role="menuitem" className="cg-menu-item" onClick={() => { reset(); }}><Plus size={14} />New roster</button>
               <button type="button" role="menuitem" className="cg-menu-item"><FolderOpen size={14} />Open saved roster…<span className="cg-menu-key">⌥⌘O</span></button>
+              {sg2b ? <button type="button" role="menuitem" className="cg-menu-item"><FlaskConical size={14} />Open scenario…<span className="cg-menu-key">⇧⌥⌘O</span></button> : null}
+              {sg2b && scenario ? <button type="button" role="menuitem" className="cg-menu-item" onClick={() => { setMenu(null); setSaveOver(true); }}><Save size={14} />Save over scenario…</button> : null}
               <button type="button" role="menuitem" className="cg-menu-item"><Save size={14} />Save roster as…</button>
               <button type="button" role="menuitem" className="cg-menu-item" onClick={() => { setMenu(null); setSaveTest(true); }}><FlaskConical size={14} />Save as test scenario…</button>
               <div className="cg-menu-sep" />
@@ -337,9 +349,11 @@ export function RunnerPane({ state, variant, interactive, onOpenEntry, reveal, o
       {head}
       {config}
       {banner}
+      {scenario ? <ScenarioStrip onSelect={setSel} onSaveOver={() => setSaveOver(true)} onClose={() => setScenario(false)} onFile={onScenarioFile} /> : null}
       {savedTest ? <div className="cg-ly-callout accent cg-rn-banner" role="status"><Check size={14} /><span>Saved <span className="mono">{savedTest}</span> · <code>augur dklpo test</code> runs it in each configuration</span><span className="cg-rn-banner-actions"><button type="button" className="d-icon sm" aria-label="Hide" onClick={() => setSavedTest(null)}><X size={13} /></button></span></div> : null}
       {body}
       {foot}
+      {saveOver ? <SaveOver onCancel={() => setSaveOver(false)} onSave={() => { setSaveOver(false); setSavedTest("test/captain-halberd.yaml"); }} /> : null}
       {saveTest ? <SaveTest total={total} errors={issues.length} onCancel={() => setSaveTest(false)} onSave={(file) => { setSaveTest(false); setSavedTest(file); }} /> : null}
     </div>
   );
@@ -438,7 +452,7 @@ function KeptReview({ onAddAgain, onRemove }: { onAddAgain: () => void; onRemove
 }
 
 /* ---------- Empty: pick a force ---------- */
-function StartForm({ onStart }: { onStart: () => void }) {
+function StartForm({ onStart, scenarios, onScenario }: { onStart: () => void; scenarios?: boolean; onScenario?: () => void }) {
   const [catalogue, setCatalogue] = useState("iron-wardens");
   return (
     <div className="cg-rn-start">
@@ -456,12 +470,22 @@ function StartForm({ onStart }: { onStart: () => void }) {
         <div className="cg-set-row"><span className="cg-set-label">Points limit</span><span className="cg-set-control"><label className="cg-rn-limit"><input defaultValue={500} aria-label="Points limit" /><span className="d-muted">pts</span></label></span></div>
         <div className="cg-set-row"><span className="cg-set-label" /><span className="cg-set-control"><button type="button" className="d-btn primary" onClick={onStart}><Play size={13} />Start roster<kbd>↵</kbd></button></span></div>
       </div>
-      <p className="cg-rn-h2">Or open</p>
-      <div className="cg-rn-recent">
+      {scenarios ? (
+        <>
+          <ScenarioStartList onOpen={onScenario} />
+          <p className="cg-rn-h2">Or open</p>
+          <div className="cg-rn-recent">
+            <button type="button" className="cg-rn-addrow"><FolderOpen size={14} /><span className="cg-rn-name">Open saved roster…</span><kbd>⌥⌘O</kbd></button>
+            <button type="button" className="cg-rn-addrow"><FileText size={14} /><span className="cg-rn-name">warband-252.json<small>Iron Wardens · 252 pts · today 11:40</small></span></button>
+          </div>
+        </>
+      ) : null}
+      {scenarios ? null : <p className="cg-rn-h2">Or open</p>}
+      {scenarios ? null : <div className="cg-rn-recent">
         <button type="button" className="cg-rn-addrow"><FolderOpen size={14} /><span className="cg-rn-name">Open saved roster…</span><kbd>⌥⌘O</kbd></button>
         <button type="button" className="cg-rn-addrow"><FileText size={14} /><span className="cg-rn-name">warband-252.json<small>Iron Wardens · 252 pts · today 11:40</small></span></button>
         <button type="button" className="cg-rn-addrow"><FlaskConical size={14} /><span className="cg-rn-name">test/squad-points.yaml<small>a test scenario: opens its roster</small></span></button>
-      </div>
+      </div>}
     </div>
   );
 }

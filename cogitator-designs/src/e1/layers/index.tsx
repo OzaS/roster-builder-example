@@ -71,6 +71,10 @@ export const layerScreens: E1Screen[] = [
       { id: "save-test", title: "Save as test scenario" },
       { id: "detached", title: "Detached window, live menu open" },
       { id: "narrow", title: "960 px window" },
+      { id: "scenarios", title: "SG2b-D: the start lists the scenarios, Open scenario…" },
+      { id: "scenario", title: "SG2b-D: a scenario open, its expectations against now" },
+      { id: "save-over", title: "SG2b-D: Save over scenario, what changes" },
+      { id: "scenario-file", title: "SG2b-D: the scenario file, read-only in the text view" },
     ],
     tryIt: [
       { what: "Build", how: "click a row in Add; select an item in the tree; change counts with − +, pick a weapon, take the Banner; the costs, the total and the errors follow. Fewer than 5 Wardens is an error with its item." },

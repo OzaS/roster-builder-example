@@ -1,0 +1,43 @@
+/* SG2b-D Proposal (J5, J7, Q3): scenarios in the runner. Values from tokens.css; open rows, no cards. */
+.fc-cg .cg-sc-strip { flex-shrink: 0; margin: var(--cg-space-4) var(--cg-space-6) 0; padding: var(--cg-space-3) var(--cg-space-5) var(--cg-space-4); border-radius: var(--cg-radius-group); background: var(--cg-hover); box-shadow: inset 2px 0 0 var(--cg-accent); font-size: var(--cg-text-small); }
+.fc-cg .cg-sc-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cg-space-2) var(--cg-space-4); }
+.fc-cg .cg-sc-head .d-btn { display: inline-flex; gap: var(--cg-space-3); }
+.fc-cg .cg-sc-mark { color: var(--cg-accent-text); }
+.fc-cg .cg-sc-file { padding: 0; color: var(--cg-accent-text); font: 600 var(--cg-text-mono-kw)/var(--cg-leading) var(--cg-mono); }
+.fc-cg .cg-sc-file:hover { text-decoration: underline; }
+.fc-cg .cg-sc-table { display: grid; margin-top: var(--cg-space-3); }
+.fc-cg .cg-sc-row { display: grid; grid-template-columns: 16px minmax(0, 1fr) calc(var(--cg-text) * 5) calc(var(--cg-text) * 5); align-items: center; gap: var(--cg-space-4); min-height: calc(var(--cg-row) - 6px); padding: 0 var(--cg-space-3); border-radius: var(--cg-radius-control); text-align: left; }
+.fc-cg button.cg-sc-row:hover { background: var(--cg-hover); }
+.fc-cg .cg-sc-row.head { min-height: 0; padding-bottom: var(--cg-space-1); color: var(--cg-muted); font-size: var(--cg-text-caption); }
+.fc-cg .cg-sc-row > :nth-child(n + 3) { text-align: right; }
+.fc-cg .cg-sc-what { display: flex; align-items: baseline; gap: var(--cg-space-4); min-width: 0; }
+.fc-cg .cg-sc-what .mono { color: var(--cg-muted); font: var(--cg-text-mono-kw) var(--cg-mono); }
+.fc-cg .cg-sc-exp { color: var(--cg-muted); }
+.fc-cg .cg-sc-now.bad { color: var(--cg-status-error); font-weight: 600; }
+.fc-cg .cg-sc-ok { color: var(--cg-status-ok); }
+.fc-cg .cg-sc-x { color: var(--cg-status-error); }
+.fc-cg .cg-sc-foot { display: grid; grid-template-columns: 16px minmax(0, 1fr); align-items: start; gap: var(--cg-space-4); margin-top: var(--cg-space-2); padding-left: var(--cg-space-3); }
+.fc-cg .cg-sc-foot > svg { margin-top: 3px; }
+
+/* The start: the dataset's scenarios with their last result */
+.fc-cg .cg-sc-h2note { margin-left: var(--cg-space-4); font-weight: 400; }
+.fc-cg .cg-sc-list { max-width: 520px; }
+.fc-cg .cg-sc-startrow .mono { font: var(--cg-text-mono)/var(--cg-leading) var(--cg-mono); }
+.fc-cg .cg-sc-open { display: inline-flex; align-items: center; gap: var(--cg-space-2); color: var(--cg-accent-text); font-size: var(--cg-text-small); }
+
+/* Save over: old → new */
+.fc-cg .cg-sc-save .cg-dialog-body { display: grid; gap: var(--cg-space-4); }
+.fc-cg .cg-sc-changes { display: grid; gap: var(--cg-space-1); padding: var(--cg-space-3) var(--cg-space-5); border-radius: var(--cg-radius-control); background: var(--cg-hover); }
+.fc-cg .cg-sc-change { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--cg-text) * 4) 14px calc(var(--cg-text) * 4); align-items: center; gap: var(--cg-space-4); }
+.fc-cg .cg-sc-old { color: var(--cg-muted); text-align: right; text-decoration: line-through; }
+.fc-cg .cg-sc-arrow { color: var(--cg-muted); }
+.fc-cg .cg-sc-new { font-weight: 600; text-align: right; }
+
+/* The scenario file in the text view: read-only */
+.fc-cg .cg-sc-filenote { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: var(--cg-space-4); margin: 0; padding: var(--cg-space-4) var(--cg-space-6); border-bottom: 1px solid var(--cg-line); background: var(--cg-surface); color: var(--cg-ink); font-size: var(--cg-text-small); }
+.fc-cg .cg-sc-filenote > svg { color: var(--cg-muted); }
+.fc-cg .cg-sc-filenote strong { font-weight: 600; }
+.fc-cg .cg-sc-filenote .d-btn { display: inline-flex; gap: var(--cg-space-3); }
+.fc-cg .cg-sc-ro { color: var(--cg-muted); }
+.fc-cg .cg-rn-addrow.cg-sc-startrow > svg.cg-sc-ok { color: var(--cg-status-ok); }
+.fc-cg .cg-rn-addrow.cg-sc-startrow > svg.cg-sc-x { color: var(--cg-status-error); }
