@@ -752,4 +752,39 @@
   .ux-lookup-row small { font-size: 12px; line-height: 16px }
   .ux-lookup-row b { color: var(--ux-accent); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums }
   .ux-source-filters { gap: 6px; margin-block: 4px 8px }
+
+  /* ---------- Roster Organizer (library-v2): the organizer is open groups on the page, its rows are the Lists rows ---------- */
+  .ux-wb-home-body.ux-lists-body.is-v2 { padding: 0; gap: 0 }
+  .ux-roster-organizer { gap: 14px; padding: 4px var(--nxp-text) 12px; border: 0; background: transparent }
+  .ux-roster-organizer > header { min-height: 40px }
+  .ux-roster-organizer > header small { color: var(--ux-muted); font-size: 12px; line-height: 16px; font-weight: 400; letter-spacing: 0; text-transform: none }
+  .ux-roster-organizer > header strong { margin-top: 0; font-size: 17px; line-height: 22px; font-weight: 700 }
+  .ux-roster-organizer > header button { width: 40px; height: 40px; margin-right: -10px; border-radius: 12px; color: var(--ux-ink) }
+  .ux-roster-organizer > header button:hover { background: var(--nxp-hover) }
+  .ux-lists-search { min-height: 40px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--nxp-hover) }
+  .ux-lists-search input { font-size: 14px }
+  .ux-lists-search kbd { border: 0; color: var(--ux-muted); font-size: 11px }
+  .ux-organizer-group, .ux-organizer-tags { gap: 2px }
+  .ux-organizer-group > small, .ux-organizer-tags > small { margin: 0 0 4px; color: var(--ux-muted); font-size: var(--nxp-label); line-height: 18px; font-weight: 600; letter-spacing: 0; text-transform: none }
+  .ux-organizer-group button { grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: 14px; min-height: 44px; margin-inline: calc(-1 * var(--nxp-pad)); padding: 0 var(--nxp-pad); border-radius: var(--nxp-radius); color: var(--ux-ink) }
+  .ux-organizer-group button > svg { justify-self: center; color: var(--ux-muted) }
+  .ux-organizer-group button:hover { background: var(--nxp-hover) }
+  .ux-organizer-group button.active { background: var(--nxp-selected); color: var(--ux-ink) }
+  .ux-organizer-group button.active > svg { color: var(--ux-accent) }
+  .ux-organizer-group button span { font-size: 14px; font-weight: 600 }
+  .ux-organizer-group button b { color: var(--ux-muted); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums }
+  .ux-organizer-group button.ux-organizer-add { display: grid; margin-top: 0; color: var(--ux-accent) }
+  .ux-organizer-group button.ux-organizer-add > svg { color: var(--ux-accent) }
+  .ux-organizer-tags > div { gap: 6px }
+  .ux-organizer-tags button { min-height: var(--nx-chip-height, 34px); padding: 0 12px; border: 0; background: var(--nxp-tonal); color: var(--ux-ink); font-size: 13px; font-weight: 600 }
+  .ux-organizer-tags button > svg { color: var(--ux-accent) }
+  .ux-lists-body.is-v2 .ux-lists-main { gap: 4px; padding: 8px var(--nxp-inset) 28px }
+  .ux-lists-body.is-v2 .ux-lists-actions { min-height: 48px; padding: 0 0 0 var(--nxp-pad) }
+  .ux-lists-body.is-v2 .ux-lists-actions > div > strong { font-size: 17px; line-height: 22px; font-weight: 700; letter-spacing: 0 }
+  .ux-lists-body.is-v2 .ux-lists-actions > div > small { margin-top: 0; font-size: 12px; line-height: 16px }
+  .ux-lists-body.is-v2 .ux-organizer-toggle { min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--nxp-tonal); color: var(--ux-accent); font-size: 13px; font-weight: 600 }
+  .ux-lists-body.is-v2 .ux-new-roster.ux-new-roster-compact { min-height: 36px; padding: 0 14px 0 10px; border-radius: 999px; background: var(--ux-accent) }
+  .ux-lists-body.is-v2 .ux-new-roster-compact strong { font-size: 13px; font-weight: 700 }
+  .ux-lists-body.is-v2 .ux-all-rosters { gap: 6px }
+  .ux-lists-body.is-v2 .ux-all-rosters > .ux-result-label { margin-top: 8px }
 }
