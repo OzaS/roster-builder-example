@@ -489,3 +489,267 @@
   .ux-force-summary-main { grid-template-columns: 16px 30px minmax(0, 1fr) auto; padding-left: var(--nxp-pad) }
   .ux-nx-force-glyph { display: inline-grid; flex: none; place-items: center; width: 30px; height: 30px; margin-right: 2px; border-radius: 999px; background: var(--nxp-tonal); color: var(--ux-accent) }
 }
+
+/*
+ * ==== Remaining phone screens (Proposal "open-look-phone-sweep", 2026-12-02) ====
+ * The approved open lists look carried to the phone screens it did not reach yet. Same rules as above: rows inset 8 and
+ * padded 12 (text 20 from the edge), no boxes around content, sentence-case 13/18 labels, weights 400/600/700, notices as a
+ * soft tint without a border, floating surfaces (sheets, dialogs, menus) keep their box and are open inside.
+ */
+:root[data-look="next"] :is(.device-frame.phone, .design-elements-panel.phone) {
+  /* ---------- Sources family (Add game data, source detail, update report, collection): groups lose their box ---------- */
+  .ux-wb-home-body.ux-src-body { gap: 8px }
+  .ux-src-body > .ux-result-label { margin: 12px 0 0; padding: 0 }
+  .ux-src-group { gap: 2px; border: 0; border-radius: 0; background: transparent; overflow: visible }
+  .ux-src-group > * + *, .ux-src-group > .ux-dev-row + *, .ux-src-group > * + .ux-dev-row, .ux-col-none + .ux-col-nav { border-top: 0 }
+  /* Key-value rows: the label on the text column, the value on the right; no hairlines. */
+  .ux-src-kv { min-height: 40px; box-sizing: border-box; margin-inline: calc(-1 * var(--nxp-pad)); padding: 8px var(--nxp-pad); border-radius: var(--nxp-radius); font-size: 14px; line-height: 19px }
+  .ux-src-kv b { color: var(--ux-muted); font-size: 13px; font-weight: 600 }
+  .ux-src-kv .ux-job-link { font-size: 13px; font-weight: 600 }
+  .ux-src-version.kept { padding: 8px var(--nxp-pad) }
+  .ux-src-version.kept strong { font-size: 14px }
+  /* Navigation rows (collections, listings, Search GitHub, Need a link?): the same open row as App and Sources. */
+  .ux-col-nav, .ux-col-nav.listing { box-sizing: border-box; width: auto; min-height: 56px; margin-inline: calc(-1 * var(--nxp-pad)); padding: 8px var(--nxp-pad); column-gap: 14px; grid-template-columns: 24px minmax(0, 1fr) auto; border-radius: var(--nxp-radius) }
+  .ux-col-nav.listing { grid-template-columns: 24px minmax(0, 1fr) auto auto }
+  .ux-col-nav:hover { background: var(--nxp-hover) }
+  .ux-col-nav:active { background: var(--nxp-press) }
+  .ux-col-nav > svg:first-child { justify-self: center; color: var(--ux-accent) }
+  .ux-col-nav > svg:last-child { color: var(--ux-muted) }
+  .ux-col-nav strong { font-size: 14px; line-height: 19px; font-weight: 600 }
+  .ux-col-nav small { margin-top: 1px; font-size: 12px; line-height: 16px }
+  .ux-col-nav.add strong { color: var(--ux-accent) }
+  .ux-col-none { padding: 4px 0; font-size: 12px; line-height: 16px }
+  /* Cards become open sections: header line (icon, title, meta), then their content on the text column. */
+  .ux-src-card { gap: 8px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none }
+  .ux-src-card > header { grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: 14px; align-items: center }
+  .ux-src-card > header > svg:first-child { justify-self: center; margin-top: 0 }
+  .ux-src-card > header strong { font-size: 15px; line-height: 20px; font-weight: 700 }
+  .ux-src-card > header small { margin-top: 1px; font-size: 12px; line-height: 16px }
+  .ux-src-card > :not(header):not(.ux-job-notice):not(.ux-job-footer):not(.ux-source-list):not(.ux-job-btn.block) { margin-left: 38px }
+  .ux-src-changes { gap: 4px; font-size: 13px; line-height: 18px }
+  .ux-src-changes li { grid-template-columns: 96px minmax(0, 1fr) }
+  .ux-src-changes b { font-weight: 600 }
+  /* A card that is a button (Using an older version, Updating) is an open row. */
+  button.ux-src-card { box-sizing: border-box; width: auto; margin-inline: calc(-1 * var(--nxp-pad)); padding: 8px var(--nxp-pad); border-radius: var(--nxp-radius) }
+  button.ux-src-card:hover { background: var(--nxp-hover) }
+  button.ux-src-card:active { background: var(--nxp-press) }
+  /* Open roster and View report: a text action on the text column, not a full-width boxed button. */
+  .ux-src-card > .ux-job-btn.secondary.block { justify-self: start; width: auto; min-height: 36px; margin-left: 26px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--ux-accent); font-size: 13px; font-weight: 600 }
+  .ux-src-card > .ux-job-btn.secondary.block:hover { background: var(--nxp-hover) }
+  .ux-src-card > .ux-job-btn.primary.block { justify-self: start; width: auto; margin-left: 38px; padding: 0 16px; border-radius: 999px }
+  .ux-src-card + .ux-result-label, .ux-src-card + .ux-src-card { margin-top: 12px }
+  /* Notices: a soft tint without a border; icon on the leading column. */
+  .ux-job-notice { padding: 10px var(--nxp-pad); border: 0; border-radius: var(--nxp-radius); background: color-mix(in srgb, var(--ux-ink) 5%, transparent); grid-template-columns: 20px minmax(0, 1fr); column-gap: 12px }
+  .ux-job-notice.ok:not(.ux-src-updates) { background: color-mix(in srgb, var(--ux-ok) 10%, transparent) }
+  .ux-job-notice.warning:not(.ux-src-updates) { background: color-mix(in srgb, var(--ux-warn) 11%, transparent) }
+  .ux-job-notice.error:not(.ux-src-updates) { background: color-mix(in srgb, var(--ux-err) 10%, transparent) }
+  .ux-job-notice.info:not(.ux-src-updates) { background: color-mix(in srgb, var(--ux-accent) 9%, transparent) }
+  .ux-job-notice strong { font-size: 14px; line-height: 19px; font-weight: 600 }
+  .ux-job-notice small { margin-top: 1px; font-size: 12px; line-height: 16px }
+  .ux-src-card > .ux-job-notice { margin: 0 0 0 26px }
+  /* A row's status is words with an icon, not a pill (as on App and Add unit). */
+  .ux-src-chips .ux-chip, .ux-col-card > header > .ux-chip, .ux-col-nav > .ux-chip, .ux-src-card > header > .ux-chip { min-height: 0; padding: 0; border: 0; background: transparent; box-shadow: none; font-size: 12px; font-weight: 600 }
+  .ux-src-chips { gap: 4px 12px }
+  .ux-col-row .ux-src-chips { margin-top: 3px }
+  .ux-src-chips .ux-chip.neutral, .ux-col-card > header > .ux-chip.neutral, .ux-col-nav > .ux-chip.neutral { color: var(--ux-muted) }
+  /* Row actions (Update, Install, Waiting) keep their shape; the plain ones lose the outline. */
+  .ux-src-action { border: 0; background: var(--nxp-tonal); color: var(--ux-accent); font-weight: 600 }
+  .ux-src-action.primary { background: var(--ux-accent); color: var(--ux-accent-ink); font-weight: 700 }
+  .ux-src-action.quiet { background: var(--nxp-hover); color: var(--ux-muted) }
+  .ux-src-action.done { background: transparent; color: var(--ux-ok) }
+  /* The collection card in Add game data: its rows are the source rows, its header is the group heading. */
+  .ux-col-card { gap: 2px }
+  .ux-col-card > header { min-height: 40px }
+  .ux-col-card > .ux-source-list { padding: 0; gap: 2px }
+  .ux-col-card .ux-col-more { justify-self: start; min-height: 36px; margin-left: 0; font-size: 13px; font-weight: 600 }
+  /* Have a link?: an open block, the field and Continue on the text column. */
+  .ux-source-method { gap: 8px; padding: 0; border: 0; border-radius: 0; background: transparent }
+  .ux-source-method-heading { gap: 14px }
+  .ux-source-method-heading > .ux-setting-icon { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: transparent; color: var(--ux-accent) }
+  .ux-source-method-heading strong { font-size: 14px; line-height: 19px; font-weight: 600 }
+  .ux-source-method-heading small { margin-top: 1px; font-size: 12px; line-height: 16px }
+  .ux-source-method > .ux-source-url { margin-left: 38px }
+  .ux-source-url input { border: 0; border-radius: 12px; background: var(--nxp-hover) }
+  .ux-source-url button { border: 0; border-radius: 999px; background: var(--nxp-tonal); color: var(--ux-accent); font-weight: 600 }
+  .ux-col-search { border: 0; border-radius: 12px; background: var(--nxp-hover) }
+  .ux-col-desc { font-size: 13px; line-height: 18px }
+  .ux-src-footer { font-size: 12px; line-height: 16px }
+  /* Remove this data: a destructive text action at the foot, not a block. */
+  .ux-src-body > .ux-job-btn.destructive.block { justify-self: start; align-self: flex-start; width: auto; margin-left: calc(-1 * var(--nxp-pad)); border-radius: 999px; font-weight: 600 }
+  .ux-src-body > .ux-job-btn.destructive.block:hover { background: color-mix(in srgb, var(--ux-err) 9%, transparent) }
+  .ux-src-sev { min-height: 0; padding: 0; background: transparent; font-size: 12px; font-weight: 600 }
+
+  /* ---------- Job sheet (install progress): steps are open rows inside the floating sheet ---------- */
+  .ux-job-steps { gap: 0; border: 0; border-radius: 0; background: transparent; overflow: visible }
+  .ux-job-step { grid-template-columns: 24px minmax(0, 1fr); column-gap: 12px; padding: 8px 0 }
+  .ux-job-step + .ux-job-step { border-top: 0 }
+  .ux-job-step strong { font-size: 14px; line-height: 19px; font-weight: 600 }
+  .ux-job-step small { font-size: 12px; line-height: 16px }
+  .ux-job-step.needs { margin-inline: -8px; padding-inline: 8px; border-radius: var(--nxp-radius) }
+  .ux-job-notify { min-height: 44px; padding: 0 var(--nxp-pad); margin-inline: calc(-1 * var(--nxp-pad)); border: 0; border-radius: var(--nxp-radius); color: var(--ux-accent); font-size: 14px; font-weight: 600 }
+  .ux-job-notify:hover { background: var(--nxp-hover) }
+  .ux-job-hide { border: 0; background: var(--nxp-hover); font-weight: 600 }
+  .ux-job-head strong { font-weight: 700 }
+  .ux-job-other { border: 0; background: transparent; margin-inline: -8px; padding-inline: 8px; border-radius: var(--nxp-radius) }
+  .ux-job-card { border: 0; border-radius: var(--nxp-radius); background: color-mix(in srgb, var(--ux-accent) 7%, transparent) }
+  .ux-job-queue-row { border: 0; background: var(--nxp-hover); border-radius: var(--nxp-radius) }
+
+  /* ---------- Read-only roster: banner as a notice, totals and outline as open rows ---------- */
+  .ux-src-card.ux-ro-banner { gap: 10px; margin-inline: calc(-1 * var(--nxp-pad)); padding: 12px var(--nxp-pad); border-radius: var(--nxp-radius); background: color-mix(in srgb, var(--ux-warn) 11%, transparent) }
+  .ux-src-card.ux-ro-banner.changed { background: color-mix(in srgb, var(--ux-accent) 9%, transparent) }
+  .ux-src-card.ux-ro-banner > header { grid-template-columns: 20px minmax(0, 1fr); column-gap: 12px; align-items: start }
+  .ux-src-card.ux-ro-banner > header > svg:first-child { margin-top: 1px }
+  .ux-src-card.ux-ro-banner > header strong { font-size: 14px; line-height: 19px; font-weight: 600 }
+  .ux-src-card.ux-ro-banner > :not(header) { margin-left: 32px }
+  .ux-ro-chips .ux-chip { min-height: 0; padding: 0; border: 0; background: transparent; font-size: 12px; font-weight: 600 }
+  .ux-ro-chips { gap: 4px 12px }
+  .ux-ro-force-row { min-height: 48px; margin-top: 14px; padding: 4px 0 0; border-left: 0; border-top: 1px solid color-mix(in srgb, var(--ux-ink) 14%, transparent); border-radius: 0; background: transparent }
+  .ux-ro-force-row strong { font-size: 16px; line-height: 21px; font-weight: 800 }
+  .ux-ro-force-row small { font-size: 12px; line-height: 16px }
+  .ux-ro-selection { min-height: 44px; margin-inline: calc(-1 * var(--nxp-pad)); padding: 6px var(--nxp-pad); border-bottom: 0; border-radius: var(--nxp-radius) }
+  .ux-ro-selection strong { font-size: 14px; line-height: 19px; font-weight: 600 }
+  .ux-ro-selection strong small, .ux-ro-selection > span > small { font-size: 12px; font-weight: 400 }
+  .ux-ro-selection b { color: var(--ux-ink); font-size: 13px; font-weight: 700 }
+  .ux-ro-selection.live { margin-top: 2px; border-left: 0; background: transparent }
+
+  /* ---------- Sheets: the sheet floats, what is inside is open ---------- */
+  /* Choice lists (links: several collections, faction picker): open rows, selection as the tinted shape. */
+  .ux-job-sheet .ux-fp-list { gap: 2px; overflow: visible; border: 0; border-radius: 0; background: transparent }
+  .ux-job-sheet .ux-fp-list .ux-fp-row, .ux-job-sheet .ux-fp-all { border: 0; border-radius: var(--nxp-radius); background: transparent }
+  .ux-job-sheet .ux-fp-list .ux-fp-row + .ux-fp-row { border-top: 0 }
+  .ux-job-sheet .ux-fp-list .ux-fp-row:hover, .ux-job-sheet .ux-fp-all:hover { background: var(--nxp-hover) }
+  .ux-job-sheet .ux-fp-row.selected { background: var(--nxp-selected) !important }
+  .ux-job-sheet .ux-fp-row strong { font-size: 14px; font-weight: 600 }
+  .ux-job-sheet .ux-fp-row small { font-size: 12px }
+  /* Export · PDF: Include is a group of setting rows under its label, no box. */
+  .ux-xp-card { padding: 0; border: 0; border-radius: 0; background: transparent }
+  .ux-xp-card .ux-setting-row { margin-inline: 0; padding: 8px 0; min-height: 52px }
+  .ux-xp-card .ux-setting-text strong { font-size: 14px; font-weight: 600 }
+  .ux-xp-card .ux-setting-text small { font-size: 12px }
+  .ux-xp-paper-row { min-height: 48px; padding: 4px 0; border-top: 0; font-size: 14px; font-weight: 600 }
+  .ux-xp-label { color: var(--ux-muted); font-size: var(--nxp-label); line-height: 18px; font-weight: 600; letter-spacing: 0; text-transform: none }
+  /* Choose faction (and the other bottom selectors): rows without boxes, the star on the leading column. */
+  .ux-loadout-selector > header { border-bottom: 0; background: transparent }
+  .ux-loadout-selector > header strong { font-size: 16px; font-weight: 700 }
+  .ux-loadout-selector > header small { font-size: 12px }
+  .ux-loadout-selector > header button { border: 0; border-radius: 12px; background: transparent }
+  .ux-loadout-selector > header button:hover { background: var(--nxp-hover) }
+  .ux-loadout-selector-search { border: 0; border-radius: 12px; background: var(--nxp-hover) }
+  .ux-loadout-choice-list { gap: 2px }
+  .ux-loadout-choice { min-height: 52px; border: 0; border-radius: var(--nxp-radius); background: transparent }
+  .ux-loadout-choice:hover { background: var(--nxp-hover) }
+  .ux-loadout-choice.selected { background: var(--nxp-selected) }
+  .ux-loadout-choice strong { font-size: 14px; line-height: 19px; font-weight: 600 }
+  .ux-loadout-choice small { font-size: 12px; line-height: 16px }
+  .ws-star-divider { height: 0; margin: 6px 0 }
+  /* Add force: detachments and factions as open rows in the floating sheet. */
+  .ux-force-selector-body { gap: 4px; padding-inline: 12px }
+  .ux-force-choice-list, .ux-force-detachments { gap: 2px }
+  :is(.ux-force-choice-list, .ux-force-detachments) > button, :is(.ux-force-choice-list, .ux-force-detachments) > .ws-star-row > button:not(.ws-star) { min-height: 48px; padding-block: 8px; padding-right: 12px; border: 0; border-radius: var(--nxp-radius); background: transparent }
+  :is(.ux-force-choice-list, .ux-force-detachments) > button { padding-left: 12px }
+  :is(.ux-force-choice-list, .ux-force-detachments) > button:hover, :is(.ux-force-choice-list, .ux-force-detachments) > .ws-star-row > button:not(.ws-star):hover { background: var(--nxp-hover) }
+  :is(.ux-force-choice-list, .ux-force-detachments) > button.selected, :is(.ux-force-choice-list, .ux-force-detachments) > .ws-star-row > button:not(.ws-star).selected { background: var(--nxp-selected) }
+  .ux-force-choice-list strong, .ux-force-detachments b { font-size: 14px; line-height: 19px; font-weight: 600 }
+  .ux-force-choice-list small, .ux-force-detachments small { font-size: 12px; line-height: 16px }
+  .ux-force-detachments > strong, .ux-force-selector-body .ux-force-section-title { padding: 8px 12px 2px; color: var(--ux-muted); font-size: var(--nxp-label); line-height: 18px; font-weight: 600 }
+  .ux-force-faction-select { min-height: 52px; padding: 8px 12px; border: 0; border-radius: var(--nxp-radius); background: transparent }
+  .ux-force-faction-select:hover { background: var(--nxp-hover) }
+  .ux-force-faction-select strong { font-size: 15px; font-weight: 700 }
+  .ux-force-selector > header { padding: 10px 12px 4px 20px; border-bottom: 0; background: transparent }
+  .ux-force-selector > header strong { font-size: 16px; font-weight: 700 }
+  .ux-force-selector > header small { font-size: 12px }
+  .ux-force-selector > header button { width: 40px; height: 40px; border: 0; border-radius: 12px; background: transparent }
+  .ux-force-selector > header button:hover { background: var(--nxp-hover) }
+  .ux-force-selector > footer { border-top: 0 }
+  .ux-force-selector > footer button { border: 0; border-radius: 999px; background: var(--nxp-hover); font-weight: 600 }
+
+  /* ---------- Lookup: the failure is a notice, the layout key a list without hairlines ---------- */
+  .ux-5a-notice.ux-lk-failure { padding: 12px var(--nxp-pad); border: 0; border-radius: var(--nxp-radius); background: color-mix(in srgb, var(--ux-warn) 11%, transparent) }
+  .ux-lk-failure .ux-job-btn { min-height: 36px; border: 0; border-radius: 999px; background: var(--nxp-tonal); color: var(--ux-accent); font-weight: 600 }
+  .ux-fl-krow, .ux-fl-key > .col2 { border-top: 0 }
+
+  /* ---------- Links sheet: no hairlines inside the sheet ---------- */
+  .ux-links-need { padding-top: 0; border-top: 0 }
+  .ux-links-from { padding-top: 0; border-top: 0; font-size: 12px }
+
+  /* ---------- Tool pages (Roster analytics, Comparison, Game tracker, Dice simulator) ---------- */
+  .ux-wb-home-body.ux-tool-page { gap: 4px }
+  /* The roster or game system the page works on: a row with its value and a chevron, no field box. */
+  .ux-tool-page > .ux-select-field, .ux-tool-page > .ux-select-field-wrap > .ux-select-field { box-sizing: border-box; width: auto; min-height: 56px; margin-inline: calc(-1 * var(--nxp-pad)); padding: 8px var(--nxp-pad); border: 0; border-radius: var(--nxp-radius); background: transparent }
+  .ux-tool-page .ux-select-field:hover { background: var(--nxp-hover) }
+  .ux-tool-page .ux-select-field.open { background: var(--nxp-selected) }
+  .ux-tool-page .ux-select-field strong { font-size: 15px; line-height: 20px; font-weight: 700 }
+  .ux-tool-page .ux-select-field small { margin-top: 1px; font-size: 12px; line-height: 16px }
+  .ux-tool-page .ux-select-field > svg { color: var(--ux-muted) }
+  /* Panels and cards are open groups: the panel title is the section label. */
+  .ux-tools-panel, .ux-analytics-card { gap: 2px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none }
+  .ux-tool-page > :is(.ux-tools-panel, .ux-stat-grid, .ux-note-composer, .ux-compare-table) { margin-top: 12px }
+  .ux-tools-panel > .ux-lookup-title { min-height: 18px; margin: 4px 0 4px; color: var(--ux-muted) }
+  .ux-tools-panel > .ux-lookup-title > svg { display: none }
+  .ux-tools-panel > .ux-lookup-title strong { color: var(--ux-muted); font-size: var(--nxp-label); line-height: 18px; font-weight: 600; letter-spacing: 0; text-transform: none }
+  /* A row without a check mark is text and its status; the 22 pt leading column is only for the check. */
+  .ux-tools-panel .ux-source-row { grid-template-columns: 22px minmax(0, 1fr); column-gap: 14px; min-height: 52px }
+  .ux-tools-panel .ux-source-row:not(:has(> .ux-opt-check)) { grid-template-columns: minmax(0, 1fr) auto }
+  .ux-tools-panel .ux-source-row strong, .ux-tracker-unit strong { font-size: 14px; line-height: 19px; font-weight: 600 }
+  .ux-tools-panel .ux-source-row small, .ux-tracker-unit small { font-size: 12px; line-height: 16px }
+  .ux-tools-panel .ux-chip, .ux-lookup-group .ux-chip { min-height: 0; padding: 0; border: 0; background: transparent; box-shadow: none; font-size: 12px; font-weight: 600 }
+  /* Figures: the number over its label, four in a row, no tiles. */
+  .ux-stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px }
+  .ux-radar-legend { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 8px }
+  .ux-radar-legend span, .ux-tool-stat { gap: 2px; padding: 4px 0; border: 0; border-radius: 0; background: transparent }
+  .ux-tool-stat strong { font-size: 20px; line-height: 24px; font-weight: 700; font-variant-numeric: tabular-nums }
+  .ux-tool-stat small { font-size: 12px; line-height: 16px }
+  .ux-radar-legend strong { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ux-muted) }
+  .ux-radar-legend small { color: var(--ux-ink); font-size: 15px; line-height: 20px; font-weight: 700; font-variant-numeric: tabular-nums }
+  /* Game tracker: units and plan steps are open rows; a unit out of the game is muted with its red mark. */
+  .ux-tracker-unit { grid-template-columns: 22px minmax(0, 1fr) auto; column-gap: 14px; min-height: 52px; margin-inline: calc(-1 * var(--nxp-pad)); padding: 8px var(--nxp-pad); border: 0; border-radius: var(--nxp-radius); background: transparent }
+  .ux-tracker-unit:hover { background: var(--nxp-hover) }
+  .ux-tracker-unit.kia { border: 0 }
+  .ux-tracker-unit b { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums }
+  .ux-tools-panel .ux-source-row.on { background: transparent }
+  .ux-note-composer { min-height: 56px; margin-inline: calc(-1 * var(--nxp-pad)); padding: 8px var(--nxp-pad); border: 0; border-radius: var(--nxp-radius); background: transparent }
+  .ux-note-composer strong { font-size: 14px; line-height: 19px; font-weight: 600 }
+  .ux-note-composer small { font-size: 12px; line-height: 16px }
+  .ux-note-composer button { border: 0; background: var(--nxp-tonal); color: var(--ux-accent) }
+  .ux-tool-launch { margin-top: 4px; font-weight: 700 }
+  /* Comparison: the table stays a table, without its outer box; filters are the tonal chips. */
+  .ux-compare-table { margin-inline: 0; overflow: visible; border: 0; border-radius: 0; background: transparent }
+  .ux-compare-head { padding: 4px 0; font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none }
+  .ux-compare-row { padding: 10px 0 }
+  .ux-compare-row strong { font-size: 14px; font-weight: 600 }
+  .ux-compare-row small { font-size: 12px }
+  .ux-compare-row b { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums }
+  :is(.ux-compare-selector, .ux-source-filters) .ux-filter-pill { min-height: var(--nx-chip-height, 34px); padding: 0 13px; border: 0; background: var(--nxp-tonal); color: var(--ux-ink); font-size: 13px; font-weight: 600 }
+  :is(.ux-compare-selector, .ux-source-filters) .ux-filter-pill.on { background: var(--ux-accent); color: var(--ux-accent-ink) }
+  /* Dice simulator: the controls sit on the page; the dice keep their shape (they are the objects being thrown). */
+  .ux-dice-controls { gap: 8px 12px; padding: 0; border: 0; border-radius: 0; background: transparent }
+  .ux-dice-controls label span { font-size: var(--nxp-label); line-height: 18px; font-weight: 600; letter-spacing: 0; text-transform: none }
+  .ux-dice-controls :is(input, select) { border: 0; border-radius: 12px; background: var(--nxp-hover); font-weight: 600 }
+  .ux-dice-stage { min-height: 140px; padding: 16px 0; border: 0; border-radius: 0; background: transparent }
+
+  /* ---------- Developer options and Debug: open setting rows, measurement rows on the text column ---------- */
+  .ux-dev-body > .ux-src-group, .ux-dev-body > .ux-setting-block { margin-top: 0 }
+  .ux-src-group > .ux-dev-row { border: 0 }
+  .ux-src-group > .ux-dev-row.on { background: transparent }
+  .ux-dev-kv { min-height: 36px; padding-left: calc(var(--nxp-pad) + 16px); font-size: 13px }
+  .ux-dev-kv.flush { padding-left: var(--nxp-pad) }
+  .ux-dev-kv > span { font-size: 13px }
+  .ux-dev-actions { padding: 4px 0 8px; border-top: 0 }
+  .ux-dev-actions .ux-job-btn.sm { border: 0; border-radius: 999px; background: var(--nxp-tonal); color: var(--ux-accent); font-weight: 600 }
+  .ux-dev-actions .ux-job-btn.sm.ux-src-ghost { background: transparent }
+  .ux-dev-body .ux-col-nav { min-height: 44px }
+
+  /* ---------- Earlier Lookup (source-legacy): groups are open, rows are open rows, the group title is the section label ---------- */
+  .ux-lookup-group { gap: 2px; padding: 0; border: 0; border-radius: 0; background: transparent }
+  .ux-lookup-group + .ux-lookup-group { margin-top: 16px }
+  .ux-lookup-group > .ux-lookup-title { margin: 4px 0; color: var(--ux-muted) }
+  .ux-lookup-group > .ux-lookup-title > svg { display: none }
+  .ux-lookup-group > .ux-lookup-title strong { color: var(--ux-muted); font-size: var(--nxp-label); line-height: 18px; font-weight: 600; letter-spacing: 0; text-transform: none }
+  .ux-lookup-row { min-height: 52px; margin-inline: calc(-1 * var(--nxp-pad)); padding: 8px var(--nxp-pad); border: 0; border-radius: var(--nxp-radius); background: transparent }
+  .ux-lookup-row:hover { background: var(--nxp-hover) }
+  .ux-lookup-row:active { background: var(--nxp-press) }
+  .ux-lookup-row strong { font-size: 14px; line-height: 19px; font-weight: 600 }
+  .ux-lookup-row small { font-size: 12px; line-height: 16px }
+  .ux-lookup-row b { color: var(--ux-accent); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums }
+  .ux-source-filters { gap: 6px; margin-block: 4px 8px }
+}
