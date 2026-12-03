@@ -5,7 +5,7 @@
       "id": "open-lists-look",
       "title": "Open lists look",
       "kind": "look",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "phone",
         "tablet",
@@ -23,7 +23,7 @@
       "id": "roster-organizer",
       "title": "Roster Organizer",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "phone"
       ],
@@ -39,7 +39,7 @@
       "id": "desktop-unit-panel",
       "title": "Desktop unit panel",
       "kind": "look",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "desktop"
       ],
@@ -53,7 +53,7 @@
       "id": "a3-phone-sources",
       "title": "A3 · Sources · layers listed under their base",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "phone"
       ],
@@ -66,7 +66,7 @@
       "id": "a3-phone-base",
       "title": "A3 · Sources · Open Field with its variants and add-ons",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "phone"
       ],
@@ -79,7 +79,7 @@
       "id": "a3-phone-problems",
       "title": "A3 · Sources · Problems in words, each with its fix",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "phone"
       ],
@@ -92,7 +92,7 @@
       "id": "a3-phone-order",
       "title": "A3 · Edit variant order",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "phone"
       ],
@@ -105,7 +105,7 @@
       "id": "a3-phone-order-conflict",
       "title": "A3 · Edit variant order · conflict, Done unavailable",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "phone"
       ],
@@ -118,7 +118,7 @@
       "id": "a3-phone-install",
       "title": "A3 · Add an add-on or variant · a file first, a link second",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "phone"
       ],
@@ -131,7 +131,7 @@
       "id": "a3-phone-check-fits",
       "title": "A3 · Requirement check · fits",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "phone"
       ],
@@ -144,7 +144,7 @@
       "id": "a3-phone-check-needs",
       "title": "A3 · Requirement check · needs a newer base",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "phone"
       ],
@@ -157,7 +157,7 @@
       "id": "a3-phone-check-rules",
       "title": "A3 · Requirement check · refused, an add-on that changes rules",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "phone"
       ],
@@ -170,7 +170,7 @@
       "id": "a3-phone-review",
       "title": "A3 · Roster open · saved with different data",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "phone"
       ],
@@ -183,7 +183,7 @@
       "id": "a3-phone-review-missing",
       "title": "A3 · Roster open · a missing variant",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "phone"
       ],
@@ -196,7 +196,7 @@
       "id": "a3-phone-base-update",
       "title": "A3 · Base update · a layer no longer fits, keys moved",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "phone"
       ],
@@ -209,7 +209,7 @@
       "id": "a3-phone-after-update",
       "title": "A3 · Base updated · turned off and moved, in the list",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "phone"
       ],
@@ -222,7 +222,7 @@
       "id": "a3-phone-roster-info",
       "title": "A3 · Roster info · the recorded layers",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "phone"
       ],
@@ -235,7 +235,7 @@
       "id": "a3-tablet-base",
       "title": "A3 · Sources · Open Field with its variants and add-ons",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "tablet"
       ],
@@ -248,7 +248,7 @@
       "id": "a3-tablet-problems",
       "title": "A3 · Sources · Problems in words, each with its fix",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "tablet"
       ],
@@ -261,7 +261,7 @@
       "id": "a3-tablet-order",
       "title": "A3 · Edit variant order",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "tablet"
       ],
@@ -274,7 +274,7 @@
       "id": "a3-tablet-order-conflict",
       "title": "A3 · Edit variant order · conflict, Done unavailable",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "tablet"
       ],
@@ -287,7 +287,7 @@
       "id": "a3-tablet-install",
       "title": "A3 · Add an add-on or variant · a file first, a link second",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "tablet"
       ],
@@ -300,7 +300,7 @@
       "id": "a3-tablet-check-fits",
       "title": "A3 · Requirement check · fits",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "tablet"
       ],
@@ -313,7 +313,7 @@
       "id": "a3-tablet-check-needs",
       "title": "A3 · Requirement check · needs a newer base",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "tablet"
       ],
@@ -326,7 +326,7 @@
       "id": "a3-tablet-check-rules",
       "title": "A3 · Requirement check · refused, an add-on that changes rules",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "tablet"
       ],
@@ -339,7 +339,7 @@
       "id": "a3-tablet-review",
       "title": "A3 · Roster open · saved with different data",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "tablet"
       ],
@@ -352,7 +352,7 @@
       "id": "a3-tablet-review-missing",
       "title": "A3 · Roster open · a missing variant",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "tablet"
       ],
@@ -365,7 +365,7 @@
       "id": "a3-tablet-base-update",
       "title": "A3 · Base update · a layer no longer fits, keys moved",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "tablet"
       ],
@@ -378,7 +378,7 @@
       "id": "a3-tablet-after-update",
       "title": "A3 · Base updated · turned off and moved, in the list",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "tablet"
       ],
@@ -391,7 +391,7 @@
       "id": "a3-tablet-roster-info",
       "title": "A3 · Roster info · the recorded layers",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "tablet"
       ],
@@ -404,7 +404,7 @@
       "id": "a3-desktop-base",
       "title": "A3 · Sources · Open Field with its variants and add-ons",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "desktop"
       ],
@@ -417,7 +417,7 @@
       "id": "a3-desktop-problems",
       "title": "A3 · Sources · Problems in words, each with its fix",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "desktop"
       ],
@@ -430,7 +430,7 @@
       "id": "a3-desktop-order",
       "title": "A3 · Edit variant order",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "desktop"
       ],
@@ -443,7 +443,7 @@
       "id": "a3-desktop-order-conflict",
       "title": "A3 · Edit variant order · conflict, Done unavailable",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "desktop"
       ],
@@ -456,7 +456,7 @@
       "id": "a3-desktop-install",
       "title": "A3 · Add an add-on or variant · a file first, a link second",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "desktop"
       ],
@@ -469,7 +469,7 @@
       "id": "a3-desktop-check-fits",
       "title": "A3 · Requirement check · fits",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "desktop"
       ],
@@ -482,7 +482,7 @@
       "id": "a3-desktop-check-needs",
       "title": "A3 · Requirement check · needs a newer base",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "desktop"
       ],
@@ -495,7 +495,7 @@
       "id": "a3-desktop-check-rules",
       "title": "A3 · Requirement check · refused, an add-on that changes rules",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "desktop"
       ],
@@ -508,7 +508,7 @@
       "id": "a3-desktop-review",
       "title": "A3 · Roster open · saved with different data",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "desktop"
       ],
@@ -521,7 +521,7 @@
       "id": "a3-desktop-review-missing",
       "title": "A3 · Roster open · a missing variant",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "desktop"
       ],
@@ -534,7 +534,7 @@
       "id": "a3-desktop-base-update",
       "title": "A3 · Base update · a layer no longer fits, keys moved",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "desktop"
       ],
@@ -547,7 +547,7 @@
       "id": "a3-desktop-after-update",
       "title": "A3 · Base updated · turned off and moved, in the list",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "desktop"
       ],
@@ -560,7 +560,7 @@
       "id": "a3-desktop-roster-info",
       "title": "A3 · Roster info · the recorded layers",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "desktop"
       ],
@@ -574,7 +574,7 @@
     {
       "id": "a3-layers",
       "title": "Add-ons and variants",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "phone",
         "tablet",
