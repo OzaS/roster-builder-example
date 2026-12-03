@@ -451,3 +451,82 @@
   .ux-tree-section strong { font-weight: 600 }
   .ux-tree-unit { padding-left: 29px }
 }
+
+/* ============================== remaining screens (Proposal "open-look-tablet-sweep", 2026-12-02) ============================== */
+/* Narrow and large-text widths: the note that the detail opens over the list is plain text; the detail that opens over the
+   list sits on the page background (the list under it is hidden) instead of a lighter box. */
+:root[data-look="next"] .tb-app:not(.duo-app) .tb-split-note { padding: 4px 0; border-radius: 0; background: transparent; font-size: 13px }
+:root[data-look="next"] .tb-app:not(.duo-app) .tb-detail.over { background: transparent }
+:root[data-look="next"] .tb-app:not(.duo-app) .tb-panes:has(> .tb-detail.over) > .tb-pane:not(.tb-detail) { visibility: hidden }
+
+/* Sheets: titles 700, counts 400. */
+:root[data-look="next"] .tb-app:not(.duo-app) .tbs-title strong { font-weight: 700 }
+:root[data-look="next"] .tb-app:not(.duo-app) .tbs-count, :root[data-look="next"] .tb-app:not(.duo-app) .tbs-field > small { font-weight: 400 }
+
+/* Export: the Include switches are open rows like the format choices; the roster file is an icon and its name, no panel.
+   The text and paper previews keep their box (they show the output). */
+:root[data-look="next"] .tb-app:not(.duo-app) .tbs-choices:has(> button.tbs-switch) { gap: var(--nx-row-gap) }
+:root[data-look="next"] .tb-app:not(.duo-app) button.tbs-switch { min-height: 56px; border-color: transparent; border-radius: var(--nx-row-radius); background: transparent }
+:root[data-look="next"] .tb-app:not(.duo-app).tb-pointer button.tbs-switch:not(:disabled):hover { background: var(--nx-hover) }
+:root[data-look="next"] .tb-app:not(.duo-app) button.tbs-switch:not(:disabled):active { background: var(--nx-press) }
+:root[data-look="next"] .tb-app:not(.duo-app) .tbs-switch strong { font-weight: 600 }
+:root[data-look="next"] .tb-app:not(.duo-app) .tbs-file { padding: 4px 0; border: 0; border-radius: 0; background: transparent }
+:root[data-look="next"] .tb-app:not(.duo-app) .tbs-file strong { font-weight: 600 }
+
+/* Import result and the delete confirmation: the roster is its name (no monogram tile repeating its first letters); the
+   counts are open figures, no boxes; "Not found" is text in the warning colour, no pill. */
+:root[data-look="next"] .tb-app:not(.duo-app) .tbs-import-roster > .tb-mark:not(:has(*)) { display: none }
+:root[data-look="next"] .tb-app:not(.duo-app) .tbs-import-roster strong { font-weight: 700 }
+:root[data-look="next"] .tb-app:not(.duo-app) .tbs-stats { gap: 4px 24px }
+:root[data-look="next"] .tb-app:not(.duo-app) .tbs-stats > div { padding: 0; border: 0; border-radius: 0; background: transparent }
+:root[data-look="next"] .tb-app:not(.duo-app) .tbs-stats dt { font-size: 13px; font-weight: 600 }
+:root[data-look="next"] .tb-app:not(.duo-app) .tbs-stats dd { font-weight: 700 }
+:root[data-look="next"] .tb-app:not(.duo-app) .tbs-stats dd small { font-weight: 400 }
+:root[data-look="next"] .tb-app:not(.duo-app) .tbs-rows strong { font-weight: 600 }
+:root[data-look="next"] .tb-app:not(.duo-app) .tbs-rows em { padding: 0; border-radius: 0; background: transparent; font-size: 13px; font-weight: 600 }
+
+/* Lookup: the failure is a tinted line for its state, the loading rows are bars without boxes, the entry's lists (rules,
+   used by, taken by, part of) and the layout key are rows without dividers, and the folded groups have sentence-case labels. */
+:root[data-look="next"] .tb-app:not(.duo-app) .ux-lk-failure { border: 0; border-radius: var(--nx-row-radius); background: color-mix(in srgb, var(--ux-warn) 10%, transparent) }
+:root[data-look="next"] .tb-app:not(.duo-app) .ux-lk-skeleton .ux-skeleton-row { border-color: transparent; background: transparent; box-shadow: none }
+:root[data-look="next"] .tb-app:not(.duo-app) .ux-lk-progress { font-weight: 600 }
+:root[data-look="next"] .tb-app:not(.duo-app) .ux-lk-head-title strong { font-weight: inherit }
+:root[data-look="next"] .tb-app:not(.duo-app) .ux-lk-detail .ux-5a-choice { border-top-color: transparent !important }
+:root[data-look="next"] .tb-app:not(.duo-app) .ux-lk-detail button.ux-5a-choice { width: calc(100% + 16px); margin-inline: -8px; padding-inline: 8px; border-radius: var(--nx-row-radius) }
+:root[data-look="next"] .tb-app:not(.duo-app).tb-pointer .ux-lk-detail button.ux-5a-choice:hover { background: var(--nx-hover) }
+:root[data-look="next"] .tb-app:not(.duo-app) .ux-lk-detail button.ux-5a-choice:active { background: var(--nx-press) }
+:root[data-look="next"] .tb-app:not(.duo-app) .ux-lk-detail .ux-5a-choice strong { font-weight: 600 }
+:root[data-look="next"] .tb-app:not(.duo-app) .ux-lk-link-row .ux-lf-tag { padding: 0; border: 0; background: transparent; font-size: 13px; font-weight: 600; letter-spacing: 0 }
+:root[data-look="next"] .tb-app:not(.duo-app) .ux-lk-model-row dd { font-weight: 600 }
+:root[data-look="next"] .tb-app:not(.duo-app) .tb-detail .ux-fold-head strong { color: var(--ux-muted); font-size: var(--nx-heading-size); font-weight: var(--nx-heading-weight); letter-spacing: 0; text-transform: none }
+:root[data-look="next"] .tb-app:not(.duo-app) .ux-fl-keyhead { border-bottom-color: transparent !important }
+:root[data-look="next"] .tb-app:not(.duo-app) .ux-fl-keyhead strong { font-weight: 600 }
+:root[data-look="next"] .tb-app:not(.duo-app) .ux-lk-legend { border-top: 0 }
+:root[data-look="next"] .tb-app:not(.duo-app) .ux-fl-krow { border-top-color: transparent }
+:root[data-look="next"] .tb-app:not(.duo-app) .ux-fl-zero { border-top-color: transparent !important }
+:root[data-look="next"] .tb-app:not(.duo-app) .ux-fl-name { font-weight: 600 }
+:root[data-look="next"] .tb-app:not(.duo-app) :is(.ux-fl-range, .ux-lk-more) { font-weight: 700 }
+:root[data-look="next"] .tb-app:not(.duo-app) .ux-fl-badge { padding: 0; background: transparent; font-size: 13px; font-weight: 600 }
+
+/* Tools and Library (coming soon): the plan is a line of text with its icon, no pill. */
+:root[data-look="next"] .tb-app:not(.duo-app) .ux-cs-chips .ux-chip { min-height: 0; padding: 0; border: 0; background: transparent; font-size: 13px; font-weight: 600; letter-spacing: 0 }
+
+/* Sources: status and tags on report and collection rows are text in the tone's colour, no pill; the collection's icon tile has
+   no outline; inside the floating Installs and updates panel the job is open (the panel keeps its box). */
+:root[data-look="next"] .tb-app:not(.duo-app) .tb-flow .dtp-chip:not(.add) { height: auto; padding: 0; border: 0; background: transparent; font-size: 13px; font-weight: 600 }
+:root[data-look="next"] .tb-app:not(.duo-app) .tb-flow .dtp-chip.neutral { color: var(--ux-muted) }
+:root[data-look="next"] .tb-app:not(.duo-app) .tb-flow .dts-chips { gap: 2px 14px }
+:root[data-look="next"] .tb-app:not(.duo-app) .tb-flow .dts-changed-card header { gap: 8px 14px }
+:root[data-look="next"] .tb-app:not(.duo-app) .tb-flow .dts-tile { border-color: transparent }
+:root[data-look="next"] .tb-app:not(.duo-app) .tb-flow .dts-versions { font-weight: 400 }
+:root[data-look="next"] .tb-app:not(.duo-app) .dt-jobs .dt-job { margin: 4px 0; padding: 8px 14px 4px; border-radius: 0; background: transparent }
+:root[data-look="next"] .tb-app:not(.duo-app) .dt-job-title strong { font-weight: 700 }
+
+/* Collection links: no rules inside the sheet (space and a label separate the parts); the query reads as a filled field. */
+:root[data-look="next"] .tb-app:not(.duo-app) .tbs-label.tbl-need { margin-top: 8px; padding-top: 0; border-top: 0 }
+:root[data-look="next"] .tb-app:not(.duo-app) .tbs-note small.tbl-from { margin-top: 6px; padding-top: 0; border-top: 0 }
+:root[data-look="next"] .tb-app:not(.duo-app) .tbl-kinds { gap: 4px }
+:root[data-look="next"] .tb-app:not(.duo-app) .tbl-kinds > div, :root[data-look="next"] .tb-app:not(.duo-app) .tbl-kinds > div:last-child { padding: 6px 0; border: 0 }
+:root[data-look="next"] .tb-app:not(.duo-app) .tbl-query { border-color: transparent; background: var(--nx-field) }
+:root[data-look="next"] .tb-app:not(.duo-app) :is(.tbl-steps b, .tbl-step-n, .tb-step-n, .tbc-mark, .ux-settings-mark) { font-weight: 700 }
+:root[data-look="next"] .tb-app:not(.duo-app) .tbc-step b { font-weight: 600 }
