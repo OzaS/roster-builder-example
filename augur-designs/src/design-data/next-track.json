@@ -64,6 +64,20 @@
       }
     },
     {
+      "id": "open-look-tablet-sweep",
+      "title": "Open look · tablet, remaining screens",
+      "kind": "look",
+      "status": "proposal",
+      "platforms": [
+        "tablet"
+      ],
+      "summary": "The open lists look on the tablet screens the first sweeps left partial: Export and Import result sheets, Lookup loading, failure, entry lists and layout key, Tools and Library, Sources update report, collection and jobs panel, collection link sheets and the large-text over-list detail lose their boxes, dividers and pills (Next styles in next-tablet.css; floating sheets keep their box).",
+      "source": "User 2026-12-02: make the remaining screens nicer",
+      "open": {
+        "tablet": "tablet-editor-import-result"
+      }
+    },
+    {
       "id": "a3-phone-sources",
       "title": "A3 · Sources · layers listed under their base",
       "kind": "screen",
