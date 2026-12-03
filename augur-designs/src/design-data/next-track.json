@@ -20,6 +20,20 @@
       }
     },
     {
+      "id": "open-look-phone-sweep",
+      "title": "Open look · phone, remaining screens",
+      "kind": "look",
+      "status": "proposal",
+      "platforms": [
+        "phone"
+      ],
+      "summary": "The approved open lists look carried to the phone screens it had not reached (sources and collections, source detail and update report, the install and picker sheets, read-only rosters, tool pages, Debug and Developer options, the earlier Lookup and the Roster Organizer); styles in the last blocks of src/styles/next/next-phone.css.",
+      "source": "User 2026-12-02: make the remaining screens nicer",
+      "open": {
+        "phone": "source-detail"
+      }
+    },
+    {
       "id": "roster-organizer",
       "title": "Roster Organizer",
       "kind": "screen",
