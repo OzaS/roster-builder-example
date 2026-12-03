@@ -504,7 +504,8 @@
   .ux-src-group > * + *, .ux-src-group > .ux-dev-row + *, .ux-src-group > * + .ux-dev-row, .ux-col-none + .ux-col-nav { border-top: 0 }
   /* Key-value rows: the label on the text column, the value on the right; no hairlines. */
   .ux-src-kv { min-height: 40px; box-sizing: border-box; margin-inline: calc(-1 * var(--nxp-pad)); padding: 8px var(--nxp-pad); border-radius: var(--nxp-radius); font-size: 14px; line-height: 19px }
-  .ux-src-kv b { color: var(--ux-muted); font-size: 13px; font-weight: 600 }
+  .ux-src-kv { grid-template-columns: auto minmax(0, 1fr) }
+  .ux-src-kv b { min-width: 0; justify-self: end; color: var(--ux-muted); font-size: 13px; font-weight: 600; text-align: right; overflow-wrap: anywhere }
   .ux-src-kv .ux-job-link { font-size: 13px; font-weight: 600 }
   .ux-src-version.kept { padding: 8px var(--nxp-pad) }
   .ux-src-version.kept strong { font-size: 14px }
@@ -694,7 +695,7 @@
   .ux-tools-panel .ux-source-row small, .ux-tracker-unit small { font-size: 12px; line-height: 16px }
   .ux-tools-panel .ux-chip, .ux-lookup-group .ux-chip { min-height: 0; padding: 0; border: 0; background: transparent; box-shadow: none; font-size: 12px; font-weight: 600 }
   /* Figures: the number over its label, four in a row, no tiles. */
-  .ux-stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px }
+  .ux-stat-grid { grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 8px }
   .ux-radar-legend { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 8px }
   .ux-radar-legend span, .ux-tool-stat { gap: 2px; padding: 4px 0; border: 0; border-radius: 0; background: transparent }
   .ux-tool-stat strong { font-size: 20px; line-height: 24px; font-weight: 700; font-variant-numeric: tabular-nums }
@@ -778,8 +779,10 @@
   .ux-organizer-tags > div { gap: 6px }
   .ux-organizer-tags button { min-height: var(--nx-chip-height, 34px); padding: 0 12px; border: 0; background: var(--nxp-tonal); color: var(--ux-ink); font-size: 13px; font-weight: 600 }
   .ux-organizer-tags button > svg { color: var(--ux-accent) }
-  .ux-lists-body.is-v2 .ux-lists-main { gap: 4px; padding: 8px var(--nxp-inset) 28px }
-  .ux-lists-body.is-v2 .ux-lists-actions { min-height: 48px; padding: 0 0 0 var(--nxp-pad) }
+  .ux-lists-body.is-v2 .ux-lists-main { display: flex; flex-direction: column; gap: 4px; padding: 8px var(--nxp-inset) 28px }
+  .ux-lists-body.is-v2 .ux-lists-main > * { flex: none }
+  .ux-lists-body.is-v2 .ux-lists-actions { flex-wrap: wrap; row-gap: 6px; min-height: 48px; padding: 0 0 0 var(--nxp-pad) }
+  .ux-lists-body.is-v2 .ux-lists-actions > button { flex: none; white-space: nowrap }
   .ux-lists-body.is-v2 .ux-lists-actions > div > strong { font-size: 17px; line-height: 22px; font-weight: 700; letter-spacing: 0 }
   .ux-lists-body.is-v2 .ux-lists-actions > div > small { margin-top: 0; font-size: 12px; line-height: 16px }
   .ux-lists-body.is-v2 .ux-organizer-toggle { min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--nxp-tonal); color: var(--ux-accent); font-size: 13px; font-weight: 600 }
