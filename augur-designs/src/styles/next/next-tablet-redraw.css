@@ -140,5 +140,16 @@
   .ws-star.touch svg { width: 16px; height: 16px; stroke-width: 1.7 }
   .ws-starred-head { color: var(--ux-muted) !important }
   .ws-starred-label svg { color: var(--nx-accent-text) }
+
+  /* ---------- An icon or a text, never both: the Rosters detail and the unit pane actions are icons (44 pt, the action as their
+     accessible name and hint); Open roster, Continue roster and Update to … are words only ---------- */
+  .tb-nx-actions { gap: 4px }
+  .tb-nx-actions .tb-primary { margin-right: 12px }
+  .tb-nx-actions .ux-job-btn.tbr-icon-act, .tbe .tbe-nx-detail .tbe-unit-actions .ux-job-btn.tbr-icon-act { display: inline-grid; place-items: center; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--nx-accent-text) }
+  .tb-nx-actions .ux-job-btn.tbr-icon-act.destructive, .tbe .tbe-nx-detail .tbe-unit-actions .ux-job-btn.tbr-icon-act.destructive { color: var(--ux-err) }
+  .tbe .tbe-nx-detail .tbe-unit-actions .ux-job-btn.tbr-icon-act:disabled { color: var(--ux-muted) }
+  &.tb-pointer :is(.tb-nx-actions, .tbe-unit-actions) .ux-job-btn.tbr-icon-act:not(:disabled):hover { background: var(--nx-hover) }
+  :is(.tb-nx-actions, .tbe-unit-actions) .ux-job-btn.tbr-icon-act:not(:disabled):active { background: var(--nx-press) }
+  .tbe-nx-detail .tbe-unit-actions.tbr-icon-acts { gap: 4px; margin-left: -10px }
 }
 :root[data-look="next"] .tb-app:not(.duo-app) .tb-select-foot .ux-job-btn > svg { display: none }
