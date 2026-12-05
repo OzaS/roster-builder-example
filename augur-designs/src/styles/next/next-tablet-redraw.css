@@ -133,5 +133,12 @@
   .lyr-tablet .lyr-review-line > .lyr-btn { min-height: 36px; height: auto; padding: 0 14px; border: 0; border-radius: 999px; background: var(--tbr-tonal); box-shadow: none; color: var(--nx-accent-text); font-size: 13.5px; font-weight: 600 }
   .lyr-tablet .lyr-review-line > .lyr-btn.primary { background: var(--ux-accent); color: var(--ux-accent-ink); font-weight: 700 }
   &.tb-pointer .lyr-tablet :is(.lyr-review-actions, .lyr-review-line) > .lyr-btn:not(.primary):hover { background: var(--nx-hover) }
+
+  /* ---------- A quieter favourite mark (R2-03 stars): a smaller, faint outline; the starred star small and filled; the Starred
+     heading is muted like the other group headings, its glyph in the accent ---------- */
+  .ws-star.touch:not(.on) { color: color-mix(in srgb, var(--ux-muted) 55%, transparent) }
+  .ws-star.touch svg { width: 16px; height: 16px; stroke-width: 1.7 }
+  .ws-starred-head { color: var(--ux-muted) !important }
+  .ws-starred-label svg { color: var(--nx-accent-text) }
 }
 :root[data-look="next"] .tb-app:not(.duo-app) .tb-select-foot .ux-job-btn > svg { display: none }
