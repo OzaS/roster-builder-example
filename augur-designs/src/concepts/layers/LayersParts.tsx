@@ -1,6 +1,7 @@
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { AlertTriangle, ArrowDown, ArrowRightLeft, ArrowUp, ArrowUpCircle, Check, ChevronRight, FileArchive, FlaskConical, GripVertical, Info, Languages, Link2, OctagonAlert, Plus, RotateCcw, Shuffle, Type, Wrench } from 'lucide-react';
 import { BASE, GROUP_NOTE, INSTALL_SAMPLE, MISSING_ONLY, NEEDS_SAMPLE, ORDER_NOTE, REVIEW_ACTIONS, REVIEW_ADDONS, REVIEW_DATA, REVIEW_MISSING, REVIEW_ROSTER, REVIEW_SELECTIONS, ROSTER_LAYERS, RULES_SAMPLE, layerMeta, type CheckState, type Layer, type ReviewLine } from './layersData';
+import { useNextLook } from '../../look';
 import './layers.css';
 
 // A3 host UI (Next track, Proposal): the pieces phone, tablet and desktop share. Each platform puts them in its own chrome
@@ -87,6 +88,8 @@ const conflictOf = (ids: string[]) => ids.indexOf('house') >= 0 && ids.indexOf('
  * conflict live and Done says why it is unavailable.
  */
 export function OrderEditor({ platform, layers, initial, dragging, onDone, onCancel }: { platform: LayerPlatform; layers: Layer[]; initial?: string[]; dragging?: string; onDone?: () => void; onCancel?: () => void }) {
+  // Next on phone (icon rule B4, user 2026-12-05): a button shows an icon or a text, never both.
+  const textOnly = useNextLook() && platform === 'phone';
   const [ids, setIds] = useState<string[]>(initial ?? layers.map(l => l.id));
   const [dragId, setDragId] = useState<string | null>(dragging ?? null);
   const [over, setOver] = useState<number | null>(dragging ? 1 : null);
@@ -132,7 +135,7 @@ export function OrderEditor({ platform, layers, initial, dragging, onDone, onCan
     </div>
     <p className="lyr-live" aria-live="polite">{said}</p>
     <div className="lyr-order-foot">
-      <button type="button" className={btnClass(platform, 'ghost')} disabled={automatic} onClick={() => setIds(layers.map(l => l.id))} title={automatic ? 'Already in the automatic order' : 'Go back to the order the data asks for'}><RotateCcw size={15} />Automatic order</button>
+      <button type="button" className={btnClass(platform, 'ghost')} disabled={automatic} onClick={() => setIds(layers.map(l => l.id))} title={automatic ? 'Already in the automatic order' : 'Go back to the order the data asks for'}>{textOnly ? null : <RotateCcw size={15} />}Automatic order</button>
       <span className="lyr-spacer" />
       <button type="button" className={btnClass(platform)} onClick={onCancel}>Cancel</button>
       <button type="button" className={btnClass(platform, 'primary')} disabled={!!conflict} onClick={onDone} title={conflict ? 'Fix the order first' : undefined}>Done</button>
@@ -172,6 +175,8 @@ const Facts = ({ s, fit }: { s: Sample; fit: ReactNode }) => <dl className="lyr-
 export const checkAction = (state: CheckState) => state === 'fits' ? 'Add variant' : state === 'needs' ? `Update ${BASE.title}, then add` : undefined;
 
 export function InstallCheck({ platform, state, onCancel, onAdd, hideActions = false }: { platform: LayerPlatform; state: CheckState; onCancel?: () => void; onAdd?: () => void; hideActions?: boolean }) {
+  // Next on phone (icon rule B4, user 2026-12-05): a button shows an icon or a text, never both.
+  const textOnly = useNextLook() && platform === 'phone';
   if (state === 'fits') {
     const s = INSTALL_SAMPLE;
     return <div className={`lyr lyr-${platform} lyr-check`}>
@@ -190,7 +195,7 @@ export function InstallCheck({ platform, state, onCancel, onAdd, hideActions = f
       <div className="lyr-verdict warn" role="status"><AlertTriangle size={18} aria-hidden /><span><strong>Needs {BASE.title} 1.5 or later</strong><small>You have {BASE.version}. {BASE.title} {BASE.next} is available; update it first and this variant is added after.</small></span></div>
       <h3 className="lyr-check-title">{s.title}</h3>
       <Facts s={s} fit={<span className="lyr-fit warn"><AlertTriangle size={13} aria-hidden />you have {BASE.version}</span>} />
-      {hideActions ? null : <div className="lyr-actions"><button type="button" className={btnClass(platform)} onClick={onCancel}>Cancel</button><button type="button" className={btnClass(platform, 'primary')} onClick={onAdd}><ArrowUpCircle size={15} />Update {BASE.title}, then add</button></div>}
+      {hideActions ? null : <div className="lyr-actions"><button type="button" className={btnClass(platform)} onClick={onCancel}>Cancel</button><button type="button" className={btnClass(platform, 'primary')} onClick={onAdd}>{textOnly ? null : <ArrowUpCircle size={15} />}Update {BASE.title}, then add</button></div>}
     </div>;
   }
   const s = RULES_SAMPLE;
