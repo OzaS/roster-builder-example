@@ -93,4 +93,8 @@
   .ux-dxc-totals { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 10px 0 0; color: var(--ux-muted); font-size: 13px }
   .ux-dxc-totals b { color: var(--ux-ink); font-size: 15px }
   .ux-dxc-log { color: var(--ux-ink); font-size: 13px; line-height: 22px; font-variant-numeric: tabular-nums }
+
+  /* ---------- Roster analytics: the figures sit on one lightly raised surface in light (dark is unchanged) ---------- */
+  .ux-screen.light .ux-tool-page > :is(.ux-analytics-card, .ux-stat-grid), &.ux-screen.light .ux-tool-page > :is(.ux-analytics-card, .ux-stat-grid) { margin-inline: calc(-1 * var(--nxp-pad)); padding: 12px var(--nxp-pad); border-radius: 16px; background: color-mix(in srgb, var(--ux-surface) 80%, transparent); box-shadow: 0 1px 2px rgba(20, 26, 38, 0.05), 0 4px 14px rgba(20, 26, 38, 0.05) }
+  .ux-screen.light .ux-tool-page > .ux-stat-grid { margin-top: 12px }
 }
