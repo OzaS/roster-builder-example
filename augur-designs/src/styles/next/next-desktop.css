@@ -606,4 +606,53 @@
   .lyr-desktop .lyr-problem > .lyr-btn { height: 26px; padding: 0 10px; font-size: var(--nxd-meta) }
   .lyr-dt-body + .dte-foot > .dtp-btn.primary:only-of-type { background: var(--nxd-tonal); color: var(--dt-accent); filter: none }
 
+  /* ---- Dice simulator (Proposal desktop-dice-simulator): pool | result | recent, side by side. ---- */
+  .dtp-page.nxd-dice { display: grid; grid-template-columns: 300px minmax(0, 1fr) 280px; gap: 0; padding: 0; outline: none }
+  .nxd-dice-pool { display: flex; flex-direction: column; gap: 18px; padding: 22px 24px; border-right: 1px solid var(--dt-border); overflow: auto }
+  .nxd-dice-head { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.2px }
+  .nxd-dice-field { display: grid; gap: 6px }
+  .nxd-dice-field > span { display: flex; align-items: center; justify-content: space-between; color: var(--dt-muted); font-size: var(--nxd-meta); font-weight: 600 }
+  .nxd-dice-sides { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; padding: 2px; border-radius: var(--nxd-r-row); background: var(--nxd-hover) }
+  .nxd-dice-sides button { height: 30px; padding: 0; border-radius: var(--nxd-r-control); font-size: var(--nxd-body); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--dt-muted) }
+  .nxd-dice-sides button.on, .nxd-dice-sides button.on:hover { background: var(--dt-pane); color: var(--dt-text); box-shadow: 0 1px 2px rgba(0, 0, 0, .18) }
+  .nxd-dice-stepper { display: grid; grid-template-columns: 36px minmax(0, 1fr) 36px; align-items: center; height: 36px; border-radius: var(--nxd-r-row); background: var(--nxd-hover) }
+  .nxd-dice-stepper button { width: 36px; height: 36px; padding: 0; border-radius: var(--nxd-r-row); color: var(--dt-accent) }
+  .nxd-dice-stepper output { text-align: center; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums }
+  .nxd-dice-chance { margin: -6px 0 0; color: var(--dt-muted); font-size: var(--nxd-meta); line-height: 17px; font-variant-numeric: tabular-nums }
+  .nxd-dice-actions { display: grid; gap: 8px; margin-top: 4px }
+  .nxd-dice-actions .dtp-btn { height: 36px; justify-content: space-between; padding: 0 12px; margin: 0 }
+  .nxd-dice-actions .dtp-btn.nxd-dice-roll { height: 40px; font-size: 14px; font-weight: 700 }
+  .nxd-dice-actions kbd { color: inherit; opacity: .7; border-color: currentColor }
+  .nxd-dice-pool .dts-preview { margin-top: auto }
+  .nxd-dice-result { display: flex; flex-direction: column; justify-content: center; gap: 24px; min-width: 0; padding: 32px 48px; overflow: auto }
+  .nxd-dice-headline { display: flex; align-items: center; gap: 18px; min-height: 72px }
+  .nxd-dice-headline > strong { color: var(--dt-accent); font-size: 72px; line-height: 1; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums }
+  .nxd-dice-headline > span { display: grid; gap: 4px }
+  .nxd-dice-headline b { font-size: 22px; line-height: 28px; font-weight: 700 }
+  .nxd-dice-headline small { color: var(--dt-muted); font-size: var(--nxd-body); font-variant-numeric: tabular-nums }
+  .nxd-dice-dice { display: flex; flex-wrap: wrap; gap: 10px }
+  .nxd-die { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 12px; background: var(--nxd-hover); color: var(--dt-muted); font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums }
+  .nxd-die.hit { background: var(--dt-fill); color: var(--ux-accent-ink) }
+  .nxd-die.slot { border: 1.5px dashed color-mix(in srgb, var(--dt-muted) 45%, transparent); background: transparent }
+  .nxd-dice-dice.many { gap: 8px }
+  .nxd-dice-dice.many .nxd-die { width: 44px; height: 44px; border-radius: 10px; font-size: 17px }
+  .nxd-dice-faces { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 56px); align-items: end; gap: 10px; min-height: 160px }
+  .nxd-dice-faces > span { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0 }
+  .nxd-dice-faces small, .nxd-dice-faces b { font-size: var(--nxd-meta); font-weight: 600; font-variant-numeric: tabular-nums; min-height: 16px }
+  .nxd-dice-faces small { color: var(--dt-text) }
+  .nxd-dice-faces b { color: var(--dt-muted) }
+  .nxd-dice-faces i { width: 100%; min-height: 2px; border-radius: 4px 4px 2px 2px; background: color-mix(in srgb, var(--dt-muted) 30%, transparent) }
+  .nxd-dice-faces > span.hit i { background: var(--dt-fill) }
+  .nxd-dice-note { margin: 0; color: var(--dt-muted); font-size: var(--nxd-body); font-variant-numeric: tabular-nums }
+  .nxd-dice-recent { display: flex; flex-direction: column; min-height: 0; padding: 22px 12px 16px; border-left: 1px solid var(--dt-border); overflow: auto }
+  .nxd-dice-recent > h3 { margin: 0 10px 6px; color: var(--dt-muted); font-size: var(--nxd-meta); font-weight: 600 }
+  .nxd-dice-history { display: grid; gap: var(--nx-row-gap) }
+  .nxd-dice-hist { display: flex; align-items: center; justify-content: space-between; width: 100%; text-align: left }
+  .nxd-dice-hist > span { display: grid; gap: 1px }
+  .nxd-dice-hist strong { font-variant-numeric: tabular-nums }
+  .nxd-dice-hist small { color: var(--dt-muted); font-size: var(--nxd-meta); white-space: normal }
+  .nxd-dice-hist > svg { color: var(--dt-muted); opacity: 0 }
+  .nxd-dice-hist:hover > svg, .nxd-dice-hist:focus-visible > svg { opacity: 1 }
+  .nxd-dice-empty { margin: 0 10px; color: var(--dt-muted); font-size: var(--nxd-body); line-height: 19px }
+  @container (max-width: 900px) { .dtp-page.nxd-dice { grid-template-columns: 280px minmax(0, 1fr) } .nxd-dice-recent { display: none } }
 }

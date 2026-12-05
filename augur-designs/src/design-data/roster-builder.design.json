@@ -1834,6 +1834,10 @@
           "label": "Tools · Coming soon"
         },
         {
+          "id": "desktop-dice-simulator",
+          "label": "Tools · Dice simulator (Next, Proposal)"
+        },
+        {
           "id": "desktop-library",
           "label": "Library · Coming soon"
         },
@@ -1984,6 +1988,7 @@
             "desktop-lookup-1-0-narrow",
             "desktop-lookup-1-0-narrow-entry",
             "desktop-tools",
+            "desktop-dice-simulator",
             "desktop-library",
             "desktop-sources",
             "desktop-settings",
@@ -2593,6 +2598,7 @@
                 "screens": ["desktop-sources"]
               },
               {"id": "desktop.raised-section", "title": "Raised Section · Action Row (desktop redraw, Next, Proposal)", "level": "composite", "status": "needs-review", "platforms": ["desktop"], "states": ["Next track, Proposal open-look-desktop-sweep (desktop redraw, user 2026-12-03 carried to the desktop 2026-12-05)", "raised section with lines and an action row (primary last, at the right end)", "one-line section: the action on the title line", "pressable section (update in progress)", "quiet secondary, filled primary, tonal only action", "icon or text, never both; list row actions as icons"], "screens": ["desktop-sources"]},
+              {"id": "desktop.dice-simulator", "title": "Dice Simulator · Pool, Result, Recent (Next, Proposal)", "level": "screen-composition", "status": "needs-review", "platforms": ["desktop"], "states": ["Next track, Proposal desktop-dice-simulator (variant of Tools)", "before a roll (empty slots)", "after a roll (successes headline, dice highest first, count per face)", "20 dice", "pool changed", "Reroll n misses unavailable before a roll or with no misses", "keys: Space rolls, R rerolls, arrow keys change the dice"], "screens": ["desktop-dice-simulator"]},
               {
                 "id": "desktop.sources.report",
                 "title": "Update Report",

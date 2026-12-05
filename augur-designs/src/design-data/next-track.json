@@ -92,6 +92,22 @@
       }
     },
     {
+      "id": "desktop-dice-simulator",
+      "title": "Dice simulator · desktop",
+      "kind": "screen",
+      "status": "proposal",
+      "platforms": [
+        "desktop"
+      ],
+      "screen": "desktop-dice-simulator",
+      "variantOf": "desktop-tools",
+      "summary": "The Dice simulator redesign on the desktop, in the phone redesign's structure (pool of three controls, a roll as the successes headline with the dice highest first and a count per face, Reroll n misses as its own action, recent rolls roll again) laid out side by side: the pool on the left with Roll at its foot (Space; R rerolls, arrow keys change the dice), the result in the middle at full size, recent rolls on the right. Shown beside Tools (still Coming soon on the desktop).",
+      "source": "User phone review 2026-12-03 (a real redesign) and 2026-12-05 (horizontal space is cheap on the desktop)",
+      "open": {
+        "desktop": "desktop-dice-simulator"
+      }
+    },
+    {
       "id": "a3-phone-sources",
       "title": "A3 · Sources · layers listed under their base",
       "kind": "screen",

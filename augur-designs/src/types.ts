@@ -132,6 +132,7 @@ export type WorkflowScreen =
   | "desktop-lookup"
   | "desktop-lookup-legacy"
   | "desktop-tools"
+  | "desktop-dice-simulator"
   | "desktop-library"
   | "desktop-sources"
   | "desktop-settings"
