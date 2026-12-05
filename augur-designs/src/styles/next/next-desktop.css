@@ -371,3 +371,288 @@
   .dt-group-heading > span { font-weight: 500 }
   .dte-unit-row { margin-left: 14px }
 }
+
+/* ============================== remaining screens (Proposal "open-look-desktop-sweep", 2026-12-05) ============================== */
+/* The open look carried to the desktop screens the approved open lists look and unit panel had not reached, as the phone and
+   tablet sweeps did (gallery PR #73): groups lose boxes, dividers and pills; notices are a soft tint; tables keep their row lines
+   without an outer box or header band; weights 400 / 600 / 700; no uppercase micro-labels; nothing under 12 px. The docked unit
+   panel, the page panel's smaller corner, the title bar, the catalogue limit chip and the tree's force rule stay as approved. */
+:root[data-look="next"] .dt-app:not(.tb-shim) {
+  /* Buttons: a secondary is a quiet filled shape, no outline (the primary keeps its fill); labels 600. */
+  .dtp-btn { font-weight: 600 }
+  .dtp-btn:not(.primary):not(.confirm):not(.dts-link) { border-color: transparent; background: var(--nxd-hover) }
+  .dtp-btn:not(.primary):not(.confirm):not(.dts-link):hover:not(:disabled) { background: var(--nxd-press) }
+  .dtp-btn:not(.primary):not(.confirm):disabled { background: transparent }
+  .dtp-btn.danger:not(.confirm) { color: var(--ux-err) }
+  .dtp-btn.dts-quiet, .dtp-btn.dts-quiet:hover { background: transparent }
+  .dts-text-btn, .dts-field-label { font-weight: 600 }
+  /* Gallery preview-state buttons keep their own look (they are not part of the design). */
+  .dts-preview .dtp-btn, .dts-preview button { font-weight: inherit }
+
+  /* Weights and sizes: 400 / 600 / 700, nothing under 12 px. */
+  .dt-catalogue-unit strong { font-weight: 400 }
+  .dt-checkbox-row strong, .dtu-drill strong, .dt-stepper b { font-weight: 600 }
+  .dt-eyebrow, .dt-inspector-title .dt-eyebrow, .dt-eyebrow > span { font-weight: 400 }
+  .nxd-status-words { font-weight: 600 }
+  .dtc-limit-bubble { font-weight: 600 }
+  .dtc-limit-bubble small, .dt-catalogue-unit small { font-weight: 400 }
+  .dtp-count { font-size: 12px }
+  .lyr-test { font-size: 12px }
+  .ux-fl-tip small { font-size: 12px }
+
+  /* Welcome: recent rosters are open rows (no dividers, no monogram tiles); the tip has no rule above it; headings 600. */
+  .dt-recent-row { padding: 10px 12px; margin-inline: -12px; width: calc(100% + 24px) !important; border-bottom: 0 !important; border-radius: var(--nxd-r-row) }
+  .dt-recent-row:hover { background: var(--nxd-hover) }
+  .dt-recent-row:active { background: var(--nxd-press) }
+  .dt-recent-row + .dt-recent-row { margin-top: 2px }
+  .dt-recent-row .dt-monogram { display: none }
+  .dt-recents h2, .dt-intro h1 { font-weight: 600 }
+  .dt-intro .dt-eyebrow { letter-spacing: 0 }
+  .dt-tip { border-top: 0; margin-top: 32px; padding-top: 0 }
+
+  /* Dialogs keep their box (they float); inside, space separates header, body and footer instead of rules. */
+  .dte-head { border-bottom-color: transparent }
+  .dte-foot { border-top-color: transparent }
+  .dte-head h2, .dt-modal h2 { font-weight: 700 }
+  /* Export: the roster file is its icon and name, no panel; the text and paper previews keep their box (they show the output). */
+  .dte-file { padding: 4px 0; border: 0; border-radius: 0; background: transparent }
+  /* Collection links: no rules (space and a label separate the parts); choices are open rows, the chosen one filled; the found
+     collection is a soft tint; the query is a filled field; the guide's labels are sentence case. */
+  .dtl-from { padding-top: 0; border-top: 0 }
+  .dtl-radios { gap: var(--nx-row-gap) }
+  .dtl-radios > button { border-color: transparent; border-radius: var(--nxd-r-row) }
+  .dtl-radios > button.on { border-color: transparent; background: var(--nxd-select) }
+  .dtl-radios strong { font-weight: 600 }
+  .dts-found { border-color: transparent; border-radius: var(--nxd-r-row) }
+  .dtl-query { border-color: transparent; background: var(--nxd-hover) }
+  .dtl-kinds-title { font-size: var(--nxd-meta); font-weight: 600; letter-spacing: 0; text-transform: none }
+  .dtl-kinds > div, .dtl-kinds > div:last-child { border: 0 }
+
+  /* Choice lists in dialogs: a blocked choice is an open row too (its reason says why); starred rows (wrapped for their star)
+     are open rows like the rest; the wizard's step names 600. */
+  .dt-choice-list > button.blocked { border-color: transparent }
+  .dt-choice-list > .ws-star-row > button:not(.ws-star) { border-color: transparent; border-radius: var(--nxd-r-row) }
+  .dt-choice-list > .ws-star-row > button.active:not(.ws-star) { background: var(--nxd-select) }
+  .dt-choice-list > .ws-star-row > button:not(.ws-star) strong { font-size: var(--nxd-body); font-weight: 600 }
+  .dt-wizard-steps b { font-weight: 600 }
+  .dt-wizard-modal footer { border-top-color: transparent }
+
+  /* Rows and settings: names 600 (the phone and tablet setting rows), points in the unit panel 600. */
+  .dtp-link-row strong, .dtp-setting-row strong, .dtp-setting-line strong, .dtp-setting-block > strong, .dtp-setting-block strong { font-weight: 600 }
+  .dt-inspector-title strong { font-weight: 600 }
+  .dtl-kinds dt, .dts-dialog dt { font-weight: 600 }
+
+  /* Lookup: group heads at the label weight, the result tag as text, loading rows as bars, the entry's lists without dividers,
+     tables with row lines but no header band, the layout key open. */
+  .dtp-lookup10 .ux-lk-head-title strong { font-weight: 600 }
+  .dtp-lookup10 .ux-lk-head-title > span { font-weight: 400 }
+  .dtp-lookup10 .ux-lk-section.folded { border-top: 0 }
+  .dtp-lookup10 .ux-lf-tag { padding: 0; border: 0; background: transparent; font-size: var(--nxd-meta); font-weight: 600; letter-spacing: 0 }
+  .dtl-skeleton-row { border-top: 0 }
+  .lookup-detail .ux-5b-table { border-radius: 0; overflow: visible }
+  .lookup-detail .ux-5b-table thead th, .lookup-detail .ux-5b-table th { background: transparent; font-weight: 600 }
+  .lookup-detail .ux-5a-choice, .lookup-detail .ux-lk-model-row { border-top-color: transparent !important }
+  .lookup-detail .ux-lk-model-row dd { font-weight: 600 }
+  .lookup-detail .ux-5a-choice strong { font-weight: 600 }
+  .lookup-detail .ux-lk-link-row .ux-lf-tag { padding: 0; border: 0; background: transparent; font-size: var(--nxd-meta); font-weight: 600; letter-spacing: 0 }
+  .dtp-lookup10 .ux-lk-results small { font-weight: 400 }
+  .lookup-detail .ux-fold-head strong { color: var(--dt-muted); font-size: var(--nxd-meta); font-weight: 600; letter-spacing: 0; text-transform: none }
+  .lookup-detail dt { font-weight: 600 }
+  .lookup-detail dt > span, .lookup-detail h4 > span, .lookup-detail .ux-lk-layout > span { font-weight: 400 }
+  .lookup-detail .ux-5a-chips > span { border-color: transparent }
+  .ux-fl-zlist li { border-top-color: transparent !important }
+  .ux-fl-keyhead { border-bottom-color: transparent !important }
+  .ux-fl-keyhead strong { font-weight: 700 }
+  .ux-lk-legend { border-top: 0 }
+  .ux-fl-krow, .ux-fl-zero, .ux-fl-zero-list li { border-top-color: transparent !important }
+  .ux-fl-name { font-weight: 600 }
+  :is(.ux-fl-range, .ux-lk-more, .ux-fl-letter) { font-weight: 700 }
+  .ux-fl-badge { padding: 0; background: transparent; font-size: var(--nxd-meta); font-weight: 600 }
+
+  /* Sources: the source status icon is a tinted shape without an outline. */
+  .dts-status { border-color: transparent }
+
+  /* Tools and Library (coming soon): open on the page, the plan as a line of text with its icon, no pill, no note box. */
+  .ux-cs-card { border: 0; background: transparent }
+  .ux-cs-card > strong { font-weight: 700 }
+  .ux-cs-overline { font-size: var(--nxd-meta); font-weight: 600; letter-spacing: 0; text-transform: none }
+  .ux-cs-chips .ux-chip { min-height: 0; padding: 0; border: 0; background: transparent; font-size: var(--nxd-body); font-weight: 600; letter-spacing: 0 }
+  .ux-cs-note { padding: 0; background: transparent; font-size: var(--nxd-meta) }
+}
+
+/* ============================== desktop redraw (user feedback 2026-12-03, carried to the desktop 2026-12-05) ============================== */
+/* The phone run's direction (next-phone-redraw-a/-b.css) at desktop width. Markup: DesktopNext.tsx (NxdSection), the Next
+   branches in DesktopPages.tsx (source detail, update banner) and DesktopSourceFlows.tsx (last update, update report, collection
+   row actions), DesktopDice.tsx (Dice simulator). Proposals: open-look-desktop-sweep, desktop-dice-simulator. */
+:root[data-look="next"] .dt-app:not(.tb-shim) {
+  --nxd-raised: color-mix(in srgb, var(--ux-surface-2) 70%, var(--dt-pane));
+  --nxd-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 22px -6px rgba(0, 0, 0, .45);
+  --nxd-tonal: color-mix(in srgb, var(--dt-accent) 14%, transparent);
+  &.light { --nxd-raised: var(--ux-surface); --nxd-shadow: 0 0 0 1px rgba(20, 28, 46, .04), 0 1px 3px rgba(20, 28, 46, .08), 0 8px 24px -8px rgba(20, 28, 46, .14) }
+
+  /* ---- The raised section (an exception to the no-card rule, user 2026-12-03): a status that asks for an action. ---- */
+  .nxd-sec { display: grid; gap: 10px; box-sizing: border-box; width: 100%; margin: 12px 0 0; padding: 14px 16px 14px; border: 0; border-radius: 12px; background: var(--nxd-raised); box-shadow: var(--nxd-shadow); color: var(--dt-text); font: inherit; text-align: left }
+  &.dt-os-windows .nxd-sec { border-radius: 8px }
+  .nxd-sec + .nxd-sec { margin-top: 12px }
+  button.nxd-sec.pressable { cursor: pointer }
+  button.nxd-sec.pressable:hover { background: color-mix(in srgb, var(--dt-text) 3%, var(--nxd-raised)) }
+  button.nxd-sec.pressable:active { background: color-mix(in srgb, var(--dt-text) 7%, var(--nxd-raised)) }
+  .nxd-sec-head { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; column-gap: 12px; align-items: start }
+  .nxd-sec-icon { display: grid; place-items: center; height: 20px; color: var(--dt-accent) }
+  .nxd-sec-icon[data-tone="ok"] { color: var(--dt-ok) }
+  .nxd-sec-icon[data-tone="warn"] { color: var(--dt-warn) }
+  .nxd-sec-icon[data-tone="err"] { color: var(--ux-err) }
+  .nxd-sec-icon[data-tone="muted"] { color: var(--dt-muted) }
+  .nxd-sec-title { display: grid; gap: 2px; min-width: 0 }
+  .nxd-sec-title strong { font-size: 14px; line-height: 20px; font-weight: 700; overflow-wrap: anywhere }
+  .nxd-sec-title small { color: var(--dt-muted); font-size: var(--nxd-meta); line-height: 17px }
+  .nxd-sec-trail { align-self: center; display: inline-flex; gap: 8px }
+  .nxd-sec-body { display: grid; gap: 8px; margin-left: 34px; min-width: 0 }
+  .nxd-sec-text { margin: 0; color: var(--dt-text); font-size: var(--nxd-body); line-height: 19px; font-variant-numeric: tabular-nums }
+  .nxd-sec-text b { font-weight: 700 }
+  .nxd-sec-text.err { color: var(--ux-err) }
+  .nxd-sec-list { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; font-size: var(--nxd-body); line-height: 19px }
+  .nxd-sec-body .dtp-progress { margin: 2px 0 0; height: 4px }
+  .nxd-lines { display: grid; gap: 3px; margin: 0 }
+  .nxd-lines > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 12px }
+  .nxd-lines dt { color: var(--dt-muted); font-size: var(--nxd-meta) }
+  .nxd-lines dd { margin: 0 }
+  /* The action row: at the section's right end, the primary last; one filled primary; a secondary is the quiet filled shape;
+     a section's only, non-committing action (View report, Open roster) is tonal. */
+  .nxd-acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-left: 34px }
+  .dtp-btn.nxd-quiet { border-color: transparent; background: var(--nxd-hover); color: var(--dt-text) }
+  .dtp-btn.nxd-quiet:hover:not(:disabled) { background: var(--nxd-press) }
+  .dtp-btn.nxd-quiet.danger { background: transparent; color: var(--ux-err) }
+  .dtp-btn.nxd-quiet.danger:hover { background: color-mix(in srgb, var(--ux-err) 9%, transparent) }
+  .dtp-btn.nxd-tonal, .dtp-btn.nxd-tonal:hover:not(:disabled) { border-color: transparent; background: var(--nxd-tonal); color: var(--dt-accent) }
+  .dtp-btn.nxd-tonal:hover:not(:disabled) { background: color-mix(in srgb, var(--dt-accent) 22%, transparent) }
+  .nxd-link { display: inline; height: auto; padding: 0; border: 0; border-radius: 3px; background: none !important; color: var(--dt-accent); font: inherit; font-weight: 600; cursor: pointer }
+  .nxd-link:hover { text-decoration: underline }
+  .dtp-icon.nxd-row-icon { display: grid; place-items: center; flex: none; width: 30px; height: 30px; padding: 0; border: 0; border-radius: var(--nxd-r-control); background: transparent; color: var(--dt-muted) }
+  .dtp-icon.nxd-row-icon:hover { background: var(--nxd-hover) }
+  .dtp-icon.nxd-row-icon.accent { color: var(--dt-accent) }
+  .dtp-icon.nxd-row-icon.ok { color: var(--dt-ok) }
+  .dtp-icon.nxd-row-icon.danger { color: var(--ux-err) }
+  /* A status without an action: a quiet line with its icon, no box. */
+  .nxd-state { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 12px; align-items: start; margin: 14px 0 0; color: var(--dt-muted); font-size: var(--nxd-body); line-height: 19px }
+  .nxd-state > svg { justify-self: center; margin-top: 1px; color: var(--dt-muted) }
+  .nxd-state strong { color: var(--dt-text); font-weight: 600 }
+  .nxd-state.ok > svg { color: var(--dt-ok) }
+  .nxd-state.warn > svg { color: var(--dt-warn) }
+  .nxd-summary { margin: 10px 0 0; color: var(--dt-text); font-size: var(--nxd-body); line-height: 19px; font-variant-numeric: tabular-nums }
+  .nxd-summary b { font-weight: 600 }
+  .nxd-summary b.warn { color: var(--dt-warn) }
+  .nxd-summary b.err { color: var(--ux-err) }
+  &.light .nxd-summary b.warn { color: color-mix(in srgb, var(--dt-warn) 62%, var(--dt-text)) }
+
+  /* Sources: the update banner is one raised line with its action on the title line. */
+  .nxd-banner { margin: 0 0 4px }
+  .nxd-banner .nxd-sec { margin-top: 4px; padding-block: 12px }
+
+  /* Source detail: facts as plain lines; groups separated by space and a label; one row per version; factions one line. */
+  .nxd-source { max-width: 880px }
+  .nxd-source > h2 { margin: 2px 0 4px }
+  .nxd-facts-lines { display: grid; gap: 2px }
+  .nxd-facts-lines p { margin: 0; color: var(--dt-muted); font-size: var(--nxd-body); line-height: 19px; font-variant-numeric: tabular-nums }
+  .nxd-facts-lines p:first-child { color: var(--dt-text) }
+  .nxd-links { display: flex; gap: 18px; margin: 8px 0 4px; font-size: var(--nxd-body) }
+  .nxd-group { margin-top: 22px }
+  .nxd-group > h3 { display: flex; align-items: baseline; gap: 6px; margin: 0 0 4px; color: var(--dt-muted); font-size: var(--nxd-meta); font-weight: 600; letter-spacing: 0; text-transform: none }
+  .nxd-group > h3 > span { font-weight: 400 }
+  .nxd-group > .nxd-sec:first-of-type { margin-top: 8px }
+  .nxd-version { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto auto; column-gap: 12px; align-items: center; min-height: 44px }
+  .nxd-version.in-use { grid-template-columns: 22px minmax(0, 1fr) }
+  .nxd-version > svg { justify-self: center; color: var(--dt-muted) }
+  .nxd-version.in-use > svg { color: var(--dt-ok) }
+  .nxd-version > span { display: grid; gap: 1px; min-width: 0 }
+  .nxd-version strong { font-size: var(--nxd-body); font-weight: 600; font-variant-numeric: tabular-nums }
+  .nxd-version small { color: var(--dt-muted); font-size: var(--nxd-meta) }
+  .nxd-line-row { display: flex; align-items: center; gap: 16px; min-height: 36px }
+  .nxd-line-row > p { flex: 1; margin: 0; font-size: var(--nxd-body); line-height: 19px }
+  .nxd-remove { display: flex; align-items: center; gap: 12px; margin-top: 26px }
+  .nxd-remove > .dtp-btn { margin-left: -12px }
+  .nxd-remove > .dtp-btn.nxd-quiet.danger { border-color: transparent; background: transparent }
+  .nxd-remove > .dtp-btn.nxd-quiet.danger:hover { background: color-mix(in srgb, var(--ux-err) 9%, transparent) }
+  .nxd-remove small { color: var(--dt-muted); font-size: var(--nxd-meta) }
+
+  /* Update report: two columns on a wide pane; data changes as plain lists. */
+  .nxd-report > h2 { margin: 2px 0 2px }
+  .nxd-report-grid { margin-top: 6px; gap: 32px }
+  .nxd-changes .nxd-summary { margin-top: 4px }
+  .nxd-change-group { margin-top: 10px }
+  .nxd-change-group h4 { margin: 0 0 2px; color: var(--dt-muted); font-size: var(--nxd-meta); font-weight: 600; letter-spacing: 0; text-transform: none }
+  .nxd-change-group ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; font-size: var(--nxd-body); line-height: 19px }
+  .nxd-changes .nxd-link { margin-top: 8px }
+
+  /* ---- Icons and text (user 2026-12-03): a button shows an icon or a text, never both. Text buttons drop their icon; row
+     actions in lists are icons (DesktopSourceFlows ListingAction), with the full action as name and tooltip. ---- */
+  .dtp-btn:not(.nxd-icon-btn) > svg, .dt-unit-actions button > svg, .dt-add-force > svg, .dts-text-btn > svg, .dt-start-actions > .dt-primary > svg:first-child { display: none }
+
+  /* ---- A quieter favourite mark (R2-03 stars): smaller; the outline faint; the starred star small and filled; the Starred heading
+     muted like the other group headings, its glyph in the accent. ---- */
+  .ws-star svg { width: 13px; height: 13px; stroke-width: 1.7 }
+  .ws-star:not(.on) { color: color-mix(in srgb, var(--dt-muted) 60%, transparent) }
+  .ws-star.on svg { width: 12px; height: 12px }
+  .ws-starred-head { color: var(--dt-muted) !important }
+  .ws-starred-label svg { color: var(--dt-accent) }
+
+  /* ---- A3 action rows (Requirement check, Roster open; user 2026-12-03: "buttons look odd"): a line's button sits on the
+     line's text column, compact, under its words (the missing variant's Install filled, the others tonal); the dialog's foot
+     keeps one filled primary at its right end beside the quiet secondary; a lone action that only closes is tonal. ---- */
+  .lyr-desktop .lyr-review-line { flex-wrap: wrap; align-items: flex-start }
+  .lyr-desktop .lyr-review-line > .lyr-text { flex: 1 1 calc(100% - 40px) }
+  .lyr-desktop .lyr-review-line > .lyr-btn { height: 26px; margin: -4px 0 8px 26px; padding: 0 10px; font-size: var(--nxd-meta) }
+  .lyr-desktop .lyr-review-line > .lyr-btn:not(.primary), .lyr-desktop .lyr-problem > .lyr-btn:not(.primary) { background: var(--nxd-tonal); color: var(--dt-accent) }
+  .lyr-desktop .lyr-problem > .lyr-btn { height: 26px; padding: 0 10px; font-size: var(--nxd-meta) }
+  .lyr-dt-body + .dte-foot > .dtp-btn.primary:only-of-type { background: var(--nxd-tonal); color: var(--dt-accent); filter: none }
+
+  /* ---- Dice simulator (Proposal desktop-dice-simulator): pool | result | recent, side by side. ---- */
+  .dtp-page.nxd-dice { display: grid; grid-template-columns: 300px minmax(0, 1fr) 280px; gap: 0; padding: 0; outline: none }
+  .nxd-dice-pool { display: flex; flex-direction: column; gap: 18px; padding: 22px 24px; border-right: 1px solid var(--dt-border); overflow: auto }
+  .nxd-dice-head { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.2px }
+  .nxd-dice-field { display: grid; gap: 6px }
+  .nxd-dice-field > span { display: flex; align-items: center; justify-content: space-between; color: var(--dt-muted); font-size: var(--nxd-meta); font-weight: 600 }
+  .nxd-dice-sides { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; padding: 2px; border-radius: var(--nxd-r-row); background: var(--nxd-hover) }
+  .nxd-dice-sides button { height: 30px; padding: 0; border-radius: var(--nxd-r-control); font-size: var(--nxd-body); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--dt-muted) }
+  .nxd-dice-sides button.on, .nxd-dice-sides button.on:hover { background: var(--dt-pane); color: var(--dt-text); box-shadow: 0 1px 2px rgba(0, 0, 0, .18) }
+  .nxd-dice-stepper { display: grid; grid-template-columns: 36px minmax(0, 1fr) 36px; align-items: center; height: 36px; border-radius: var(--nxd-r-row); background: var(--nxd-hover) }
+  .nxd-dice-stepper button { width: 36px; height: 36px; padding: 0; border-radius: var(--nxd-r-row); color: var(--dt-accent) }
+  .nxd-dice-stepper output { text-align: center; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums }
+  .nxd-dice-chance { margin: -6px 0 0; color: var(--dt-muted); font-size: var(--nxd-meta); line-height: 17px; font-variant-numeric: tabular-nums }
+  .nxd-dice-actions { display: grid; gap: 8px; margin-top: 4px }
+  .nxd-dice-actions .dtp-btn { height: 36px; justify-content: space-between; padding: 0 12px; margin: 0 }
+  .nxd-dice-actions .dtp-btn.nxd-dice-roll { height: 40px; font-size: 14px; font-weight: 700 }
+  .nxd-dice-actions kbd { color: inherit; opacity: .7; border-color: currentColor }
+  .nxd-dice-pool .dts-preview { margin-top: auto }
+  .nxd-dice-result { display: flex; flex-direction: column; justify-content: center; gap: 24px; min-width: 0; padding: 32px 48px; overflow: auto }
+  .nxd-dice-headline { display: flex; align-items: center; gap: 18px; min-height: 72px }
+  .nxd-dice-headline > strong { color: var(--dt-accent); font-size: 72px; line-height: 1; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums }
+  .nxd-dice-headline > span { display: grid; gap: 4px }
+  .nxd-dice-headline b { font-size: 22px; line-height: 28px; font-weight: 700 }
+  .nxd-dice-headline small { color: var(--dt-muted); font-size: var(--nxd-body); font-variant-numeric: tabular-nums }
+  .nxd-dice-dice { display: flex; flex-wrap: wrap; gap: 10px }
+  .nxd-die { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 12px; background: var(--nxd-hover); color: var(--dt-muted); font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums }
+  .nxd-die.hit { background: var(--dt-fill); color: var(--ux-accent-ink) }
+  .nxd-die.slot { border: 1.5px dashed color-mix(in srgb, var(--dt-muted) 45%, transparent); background: transparent }
+  .nxd-dice-dice.many { gap: 8px }
+  .nxd-dice-dice.many .nxd-die { width: 44px; height: 44px; border-radius: 10px; font-size: 17px }
+  .nxd-dice-faces { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 56px); align-items: end; gap: 10px; min-height: 160px }
+  .nxd-dice-faces > span { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0 }
+  .nxd-dice-faces small, .nxd-dice-faces b { font-size: var(--nxd-meta); font-weight: 600; font-variant-numeric: tabular-nums; min-height: 16px }
+  .nxd-dice-faces small { color: var(--dt-text) }
+  .nxd-dice-faces b { color: var(--dt-muted) }
+  .nxd-dice-faces i { width: 100%; min-height: 2px; border-radius: 4px 4px 2px 2px; background: color-mix(in srgb, var(--dt-muted) 30%, transparent) }
+  .nxd-dice-faces > span.hit i { background: var(--dt-fill) }
+  .nxd-dice-note { margin: 0; color: var(--dt-muted); font-size: var(--nxd-body); font-variant-numeric: tabular-nums }
+  .nxd-dice-recent { display: flex; flex-direction: column; min-height: 0; padding: 22px 12px 16px; border-left: 1px solid var(--dt-border); overflow: auto }
+  .nxd-dice-recent > h3 { margin: 0 10px 6px; color: var(--dt-muted); font-size: var(--nxd-meta); font-weight: 600 }
+  .nxd-dice-history { display: grid; gap: var(--nx-row-gap) }
+  .nxd-dice-hist { display: flex; align-items: center; justify-content: space-between; width: 100%; text-align: left }
+  .nxd-dice-hist > span { display: grid; gap: 1px }
+  .nxd-dice-hist strong { font-variant-numeric: tabular-nums }
+  .nxd-dice-hist small { color: var(--dt-muted); font-size: var(--nxd-meta); white-space: normal }
+  .nxd-dice-hist > svg { color: var(--dt-muted); opacity: 0 }
+  .nxd-dice-hist:hover > svg, .nxd-dice-hist:focus-visible > svg { opacity: 1 }
+  .nxd-dice-empty { margin: 0 10px; color: var(--dt-muted); font-size: var(--nxd-body); line-height: 19px }
+  @container (max-width: 900px) { .dtp-page.nxd-dice { grid-template-columns: 280px minmax(0, 1fr) } .nxd-dice-recent { display: none } }
+}

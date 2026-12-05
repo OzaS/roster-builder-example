@@ -6,6 +6,7 @@ import { comboFromEvent, defaultBindings, formatCombo, hasCommandModifier, keyAc
 import { jobPercent, type WorkspaceJobs } from '../workspace/Jobs';
 import { ADD_DATA_SUB, ADD_FROM_LINK, INSTALL_FILE, NO_DATA } from '../workspace/CollectionLinks';
 import { Chip, Segmented, Switch } from '../workspace/Primitives';
+import { NxdFacts, NxdSection, useDesktopNext } from './DesktopNext';
 
 /** DEC-050: desktop pages have no title row (the rail and the hub tab show where you are); screen readers keep a heading. */
 export const PageTitle = ({ children }: { children: ReactNode }) => <h1 className="dt-visually-hidden">{children}</h1>;
@@ -214,6 +215,8 @@ export function DesktopSources({ notify, jobs, selectedId, onSelect, onOpenJobs,
   const [query, setQuery] = useState('');
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [addingCollection, setAddingCollection] = useState(initialCollection !== undefined);
+  // Next (desktop redraw, user 2026-12-03 / 2026-12-05): the source detail and the update banner as raised sections.
+  const nx = useDesktopNext();
   useEffect(() => { setConfirmRemove(false); }, [selectedId]);
   useRosterChecks(jobs, notify, setSelectedId);
   const update = (ids: string[]) => { jobs.startUpdate(ids); onOpenJobs(); };
@@ -235,7 +238,8 @@ export function DesktopSources({ notify, jobs, selectedId, onSelect, onOpenJobs,
       <button className="dtp-btn" onClick={() => notify('Choose an archive, data files or a folder')} title="Install game data from an archive, data files or a folder"><FolderOpen size={15} />Install from a file</button>
       <button className="dtp-btn primary" onClick={() => setSelectedId('add')} title={ADD_DATA_SUB}><Plus size={15} />Add game data</button>
     </div>
-    {updates.length > 0 && <div className="dtp-banner"><ArrowUpCircle size={17} /><span><strong>{updates.length} {updates.length === 1 ? 'update' : 'updates'} available</strong><small>New data for {updates.map(s => s.name).join(', ')}. Last checked 8 minutes ago.</small></span><button className="dtp-btn primary small" onClick={() => update(updates.map(s => s.id))}>Update all</button></div>}
+    {updates.length > 0 && nx && <div className="nxd-banner"><NxdSection icon={<ArrowUpCircle size={18} />} title={`${updates.length} ${updates.length === 1 ? 'update' : 'updates'} available`} sub={`New data for ${updates.map(s => s.name).join(', ')}. Last checked 8 minutes ago.`} trailing={<button className="dtp-btn primary" onClick={() => update(updates.map(s => s.id))}>Update all</button>} /></div>}
+    {updates.length > 0 && !nx && <div className="dtp-banner"><ArrowUpCircle size={17} /><span><strong>{updates.length} {updates.length === 1 ? 'update' : 'updates'} available</strong><small>New data for {updates.map(s => s.name).join(', ')}. Last checked 8 minutes ago.</small></span><button className="dtp-btn primary small" onClick={() => update(updates.map(s => s.id))}>Update all</button></div>}
     <div className="dtp-split sources">
       <section className="dtp-card dtp-list" aria-label="Installed sources"><div className="dtp-scroll">
         <div className="dtp-group"><h3><Database size={14} />Installed<span>{q ? `${shown.length} of ${sources.length}` : sources.length}</span></h3>
@@ -264,6 +268,7 @@ export function DesktopSources({ notify, jobs, selectedId, onSelect, onOpenJobs,
       </section> : selectedId === 'github' ? <GitHubSearchView {...flow} />
         : selectedId.startsWith('collection:') ? <CollectionView key={selectedId} pageId={selectedId.slice(11)} {...flow} />
           : selectedId.startsWith('report:') ? <UpdateReportView key={selectedId} sourceId={flowSourceId(selectedId)} onOpenRoster={onOpenRoster} {...flow} />
+            : selected && nx ? <SourceDetailNx key={selected.id} source={selected} percent={progress[selected.id]} flow={flow} onUpdate={() => update([selected.id])} onOpenRoster={onOpenRoster} onRemove={() => { setSources(list => list.filter(s => s.id !== selected.id)); setSelectedId(sources.find(s => s.id !== selected.id)?.id ?? 'add'); notify(`${selected.name} removed`); }} />
             : selected ? <section className="dtp-card dtp-detail" aria-label={`${selected.name} details`}>
         <span className="dtp-eyebrow">{selected.fromFile ? 'Installed from a file' : selected.repo}</span>
         <div className="dtp-entry-title"><h2>{selected.name}</h2>{chip(selected)}</div>
@@ -285,6 +290,44 @@ export function DesktopSources({ notify, jobs, selectedId, onSelect, onOpenJobs,
     {addingCollection && <AddCollectionDialog {...flow} start={initialCollection} onClose={() => setAddingCollection(false)} />}
   </main>;
 }
+
+/**
+ * Source detail, Next (desktop redraw; user 2026-12-03: the open source detail was "overloaded, much visual noise"). The phone
+ * run's direction at desktop width: the source's facts are a few plain lines without labels; a status that asks for an action
+ * (an update, the last update's roster check) is one raised section with its action row at its right end; versions are one
+ * row each; factions are one line; removing is a quiet danger action at the end that asks once more.
+ */
+function SourceDetailNx({ source, percent, flow, onUpdate, onOpenRoster, onRemove }: { source: SourceInfo; percent?: number; flow: { jobs: WorkspaceJobs; notify: Notify; go: (id: string) => void; onOpenJobs: () => void }; onUpdate: () => void; onOpenRoster?: (name: string) => void; onRemove: () => void }) {
+  const { notify } = flow;
+  const [confirm, setConfirm] = useState(false);
+  const updating = percent !== undefined;
+  const facts: ReactNode[] = source.fromFile
+    ? [<>{plural(source.factions.length, 'faction')} · {source.documents} documents · {source.size}</>, <>From a file ({source.repo}) · imported {source.installed}</>, <>Files are not checked for updates. Import a newer file to replace it.</>]
+    : [<>{plural(source.factions.length, 'faction')} · {source.documents} documents · {source.size}</>, <>Version {source.version} · installed {source.installed} · changed upstream {source.upstream}</>, <>Checked {source.checked} · <button className="nxd-link" onClick={() => notify('Checked for updates. Nothing new.')}>Check now</button></>];
+  return <section className="dtp-card dtp-detail nxd-source" aria-label={`${source.name} details`}>
+    <span className="dtp-eyebrow">{source.fromFile ? 'Installed from a file' : source.repo}</span>
+    <h2>{source.name}</h2>
+    <NxdFacts lines={facts} />
+    {!source.fromFile && <div className="nxd-links" role="group" aria-label="Repository on GitHub"><button className="nxd-link" title="Open the repository in your browser" onClick={() => notify('Opens the repository in your browser')}>View on GitHub</button><button className="nxd-link" title="Open the repository's issues in your browser, to report a problem in the data" onClick={() => notify("Opens the repository's issues in your browser")}>Report a data issue</button></div>}
+    {source.next && !updating && <NxdSection icon={<ArrowUpCircle size={18} />} title={`Update available · ${source.version} → ${source.next}`} sub={`Changed upstream ${source.upstream}`}
+      actions={<><button className="dtp-btn nxd-quiet" title="Compare this version with the new one on GitHub" onClick={() => notify('Opens the comparison in your browser')}>View changes on GitHub</button><button className="dtp-btn primary" onClick={onUpdate}>Update</button></>}>
+      <p className="nxd-sec-text"><b>+2</b> units added · <b>~5</b> costs changed · <b>−1</b> rule removed</p>
+    </NxdSection>}
+    {updating && <NxdSection icon={<RefreshCcw size={18} />} title={`Updating to ${source.next} · ${percent}%`} sub="Downloading and checking data" onPress={flow.onOpenJobs} pressLabel={`Updating to ${source.next}, ${percent} percent. Shows installs and updates.`}><i className="dtp-progress"><em style={{ width: `${percent}%` }} /></i></NxdSection>}
+    <LastUpdateCard source={source} {...flow} />
+    {source.status === 'review' && <p className="nxd-state warn"><AlertTriangle size={16} aria-hidden="true" /><span><strong>3 import warnings</strong> · Some entries reference missing data. Rosters still open; affected entries are marked.</span></p>}
+    {!source.next && source.status === 'ready' && !updating && !source.fromFile && <p className="nxd-state ok"><Check size={16} aria-hidden="true" /><span><strong>Up to date</strong> · checked {source.checked}</span></p>}
+    {source.kept?.length ? <div className="nxd-group"><h3>Versions</h3>
+      <div className="nxd-version in-use"><Check size={16} aria-hidden="true" /><span><strong>{source.version}</strong><small>In use · {source.size}</small></span></div>
+      {source.kept.map(v => <div className="nxd-version" key={v}><RefreshCcw size={15} aria-hidden="true" /><span><strong>{v}</strong><small>Kept · 12.8 MB</small></span><button className="dtp-btn small nxd-tonal" onClick={() => notify(`Switched to ${v}`)}>Switch</button><button className="dtp-icon nxd-row-icon danger" aria-label={`Delete ${v}`} title={`Delete ${v}`} onClick={() => notify(`${v} deleted`)}><Trash2 size={14} /></button></div>)}
+    </div> : null}
+    <div className="nxd-group"><h3>Factions <span>{source.factions.length}</span></h3><div className="nxd-line-row"><p>{source.factions.join(', ')}</p><button className="dtp-btn small nxd-quiet" onClick={() => notify('Choose more factions to install')}>Install more…</button></div></div>
+    <div className="nxd-group"><h3>Rosters using it <span>{source.rosters.length || ''}</span></h3>{source.rosters.length ? <div className="dtp-links">{source.rosters.map(r => <button key={r} onClick={() => onOpenRoster ? onOpenRoster(r) : notify(`Opens “${r}” in a tab`)}><Layers3 size={14} />{r}<ChevronRight size={14} /></button>)}</div> : <p className="dtp-muted">No rosters use this source yet.</p>}</div>
+    <div className="nxd-remove"><button className={`dtp-btn ${confirm ? 'danger confirm' : 'nxd-quiet danger'}`} onClick={() => confirm ? onRemove() : setConfirm(true)}>{confirm ? 'Remove for good?' : `Remove ${source.name}…`}</button><small>{source.rosters.length ? `${plural(source.rosters.length, 'roster')} will open read-only.` : 'No rosters are affected.'} Frees {source.size}.</small></div>
+    <LastUpdateStates source={source} jobs={flow.jobs} />
+  </section>;
+}
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /* ------------------------------ Settings ------------------------------ */
 
