@@ -15,7 +15,7 @@ import { TrackSwitch } from "./TrackSwitch";
 import { AppearancePreferences } from "../concepts/ux/AppearanceSettings";
 import { SoftKeyboard } from "../concepts/ux/SoftKeyboard";
 import { MobileUnitOptions, ModelStackSamples, OptionFoldSamples } from "../concepts/ux/MobileUnitOptions";
-import { AlertTriangle, CircleArrowUp, History, TriangleAlert, Archive, ArrowLeft, ArrowUp, BarChart3, BookOpen, Check, ChevronDown, ChevronLeft, ChevronRight, Circle, CircleDot, Cog, Coins, Command, Copy, Database, Dice5, Download, Ellipsis, FileInput, Gamepad2, GripVertical, Hammer, Heart, ImagePlus, Languages, Layers, LibraryBig, Maximize2, MessageCircle, Minus, Moon, MoveRight, Palette, PanelsTopLeft, Pencil, Plus, RotateCcw, Rows3, Scale, Search, Smartphone, Sparkles, Split, Trash2, Upload, UserRound, Wand2, X, SquareCheck } from "lucide-react";
+import { AlertTriangle, CircleArrowUp, OctagonAlert, History, Archive, ArrowLeft, ArrowUp, BarChart3, BookOpen, Check, ChevronDown, ChevronLeft, ChevronRight, Circle, CircleDot, Cog, Coins, Command, Copy, Database, Dice5, Download, Ellipsis, FileInput, Gamepad2, GripVertical, Hammer, Heart, ImagePlus, Languages, Layers, LibraryBig, Maximize2, MessageCircle, Minus, Moon, MoveRight, Palette, PanelsTopLeft, Pencil, Plus, RotateCcw, Rows3, Scale, Search, Smartphone, Sparkles, Split, Trash2, Upload, UserRound, Wand2, X, SquareCheck } from "lucide-react";
 import { createContext, useContext, useState } from "react";
 import { PhoneStatusBar } from "../components/DeviceFrame";
 import { mockRosterReferences, referenceById } from "../data/mockRosterReferences";
@@ -813,20 +813,18 @@ function WorkbenchElements({
         <MigrationReportBody />
       </ElementSection>
 
-      {/* Phone redraw (Next track, Proposal open-look-phone-sweep, user 2026-12-03). Shown only on Next, so the Current Elements view stays as it was. */}
+      {/* Phone redraw (Next track, Proposal open-look-phone-sweep, user 2026-12-03; option B 2026-12-05). Shown only on Next, so the Current Elements view stays as it was. */}
       {nextLook ? (
-        <ElementSection title="Raised Section · Action Row">
-          <small className="ux-elements-note">Next · Proposal (phone redraw, user 2026-12-03): a status that asks for an action is one quietly raised section (soft surface and shadow, no border, radius 16; an exception to the no-card rule). Icon and title line, a few plain lines on the text column, one action row at its end. In the row: one filled primary; a secondary is quiet text; a section's only, non-committing action is tonal and full width. A section that opens something is one button with a chevron. At the foot of a sheet or page the buttons stack, primary on top. Around it, the quiet parts: facts as plain lines without labels, a long list as one summary row.</small>
+        <ElementSection title="Status Edge Section · Action Row">
+          <small className="ux-elements-note">Next · Proposal (phone redraw, user 2026-12-03; grouping option B chosen 2026-12-05): a status that asks for an action is one section with no surface, anchored by a 4 pt status edge down its left side as on the roster rows (accent changed by an update, green ok, amber needs something, red failed or faction removed, grey off). Icon and title line, a few plain lines on the text column, the actions right-aligned at its end: one filled primary; a secondary is quiet text; a section's only, non-committing action is tonal. A section that opens something is one button with a chevron. At the foot of a sheet or page the buttons stack, primary on top. Around it, the quiet parts: facts as plain lines without labels, a long list as one summary row.</small>
           <NxSection icon={<CircleArrowUp size={20} />} title="Update available" sub="Version 7d6c5b4 · 2026-10-14" actions={<><NxButton tone="quiet">View on GitHub</NxButton><NxButton tone="primary">Update</NxButton></>}>
             <NxLines lines={[["Changed", "Northern Realms, Glass Legion"], ["New", "Hollow Crown"]]} />
           </NxSection>
-          <NxSection icon={<TriangleAlert size={20} />} tone="warn" title="Spring league list" sub="Changed · Glass Legion" actions={<NxButton>Open roster</NxButton>} />
+          <NxSection icon={<CircleArrowUp size={20} />} title="Spring league list" sub="Changed · Glass Legion" actions={<NxButton>Open roster</NxButton>} />
+          <NxSection icon={<OctagonAlert size={20} />} tone="err" title="The last update failed" sub="The previous version is still in use." actions={<NxButton tone="primary">Try again</NxButton>} />
           <NxSection icon={<History size={20} />} tone="warn" title="Using an older version" sub="Switch to a1b2c3d, the newest kept version" pressLabel="Using an older version. Switch to a1b2c3d" trailing={<ChevronRight size={16} className="nxr-sec-trail" aria-hidden />} />
           <NxFacts lines={["example-org/example-system-one", "Version 1a2b3c4 · changed upstream 17 days ago", "Installed 12 days ago · 41 MB on this phone"]} />
           <NxSummaryRow title="Installed factions · 23" summary="Northern Realms, Ember Covenant, Glass Legion and 20 more" />
-          <div className="nxr-acts"><NxButton tone="primary">Primary</NxButton></div>
-          <div className="nxr-acts"><NxButton>Tonal, a section's only action</NxButton></div>
-          <div className="nxr-acts"><NxButton tone="quiet">Quiet secondary</NxButton><NxButton tone="primary">Primary</NxButton></div>
         </ElementSection>
       ) : null}
 
