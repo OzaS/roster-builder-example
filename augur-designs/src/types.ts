@@ -288,6 +288,7 @@ export type WorkflowScreen =
   | "names-points-limit"
   | "names-limit-warning"
   | "stars-add-unit"
+  | "stars-add-unit-menu"
   | "stars-faction"
   | "stars-add-force"
   | "links-add-idle"

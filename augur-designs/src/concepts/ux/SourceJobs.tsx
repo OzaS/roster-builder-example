@@ -1102,21 +1102,25 @@ function SourceDetailCurrent({ props }: { props: ConceptProps }) {
 }
 
 // ---------------------------------------------------------------- Next: phone redraw of source detail and update report (Proposal, open-look-phone-sweep)
-// User 2026-12-03: the open versions were noisy ("labels all over the page"). A status that asks for an action is one quietly
-// raised section (soft surface and shadow, no border; an exception to the no-card rule) with its few lines and one action row at
-// its end; everything else is quiet: the source's facts are a short block of plain lines, long lists are one summary row.
-// Styles: src/styles/next/next-phone-redraw-a.css.
+// User 2026-12-03: the open versions were noisy ("labels all over the page"). A status that asks for an action is one section
+// with no surface, anchored by a status edge as on the roster rows (option B, user 2026-12-05), with its few lines and its actions
+// right-aligned at its end; everything else is quiet: the source's facts are a short block of plain lines, long lists are one
+// summary row. Styles: src/styles/next/next-phone-redraw-a.css.
 
 type NxTone = "accent" | "ok" | "warn" | "err" | "muted";
 
-/** A raised section: icon and title line, optional lines on the text column, one action row at the end. */
+/**
+ * A status edge section: no surface; a 4 pt edge in the status colour (accent changed by an update, green ok, amber needs
+ * something, red failed, grey read-only or off) runs down its left side, as on the roster rows. Icon and title line, optional
+ * lines on the text column, the actions right-aligned at its end. A section that opens something is one button with a chevron.
+ */
 export function NxSection({ icon, tone = "accent", title, sub, children, actions, onPress, pressLabel, trailing }: { icon: ReactNode; tone?: NxTone; title: ReactNode; sub?: ReactNode; children?: ReactNode; actions?: ReactNode; /** The whole section opens something (progress, an older version): it is one button. */ onPress?: () => void; pressLabel?: string; trailing?: ReactNode }) {
   const head = <header className="nxr-sec-head"><span className="nxr-sec-icon" data-tone={tone}>{icon}</span><span className="nxr-sec-title"><strong>{title}</strong>{sub ? <small>{sub}</small> : null}</span>{trailing}</header>;
-  if (onPress || pressLabel) return <button type="button" className="nxr-sec pressable" aria-label={pressLabel} onClick={onPress}>{head}{children ? <div className="nxr-sec-body">{children}</div> : null}</button>;
-  return <section className="nxr-sec">{head}{children ? <div className="nxr-sec-body">{children}</div> : null}{actions ? <div className="nxr-acts">{actions}</div> : null}</section>;
+  if (onPress || pressLabel) return <button type="button" className="nxr-sec pressable" data-tone={tone} aria-label={pressLabel} onClick={onPress}><span className="nxr-edge" aria-hidden />{head}{children ? <div className="nxr-sec-body">{children}</div> : null}</button>;
+  return <section className="nxr-sec" data-tone={tone}><span className="nxr-edge" aria-hidden />{head}{children ? <div className="nxr-sec-body">{children}</div> : null}{actions ? <div className="nxr-acts">{actions}</div> : null}</section>;
 }
 
-/** The action row's buttons: one filled primary per row; a secondary is quiet text; a section's only, non-committing action is tonal. */
+/** The action row's buttons: one filled primary per row; a secondary is quiet text; a section's only, non-committing action is tonal. Right-aligned at the section's end. */
 export function NxButton({ tone = "tonal", children, onClick, disabled }: { tone?: "primary" | "tonal" | "quiet"; children: ReactNode; onClick?: () => void; disabled?: boolean }) {
   return <button type="button" className={`nxr-btn ${tone}`} onClick={onClick} disabled={disabled}>{children}</button>;
 }
@@ -1241,7 +1245,10 @@ function SourceDetailNext({ props }: { props: ConceptProps }) {
   );
 }
 
-/** Update report, Next: a one-line summary, each roster that needs a look as a raised section ending in Open roster, the rest open rows. */
+/**
+ * Update report, Next: a one-line summary, each roster that needs a look as a status edge section ending in Open roster, the rest
+ * open rows. The edges follow the Lists rows: changed by an update accent, faction removed red.
+ */
 function NxReportBody({ checked = true }: { checked?: boolean }) {
   const dataChanges = (
     <div className="nxr-group">
@@ -1262,11 +1269,11 @@ function NxReportBody({ checked = true }: { checked?: boolean }) {
   }
   return (
     <>
-      <p className="nxr-summary">3 rosters: <b className="warning">1 changed</b>, 1 faction removed, 1 unchanged</p>
-      <NxSection icon={<TriangleAlert size={20} />} tone="warn" title="Spring league list" sub="Changed · Glass Legion" actions={<NxButton>Open roster</NxButton>}>
+      <p className="nxr-summary">3 rosters: <b>1 changed</b>, <b>1 faction removed</b>, 1 unchanged</p>
+      <NxSection icon={<CircleArrowUp size={20} />} title="Spring league list" sub="Changed · Glass Legion" actions={<NxButton>Open roster</NxButton>}>
         <NxLines lines={[["Removed", "Lantern Bearers (no longer in the data)"], ["Total", "1,980 → 1,995 pts"], ["Errors", "1 new error"]]} />
       </NxSection>
-      <NxSection icon={<Lock size={20} />} tone="muted" title="Harbour raid" sub="Faction removed · Salt Kings" actions={<NxButton>Open roster</NxButton>}>
+      <NxSection icon={<Lock size={20} />} tone="err" title="Harbour raid" sub="Faction removed · Salt Kings" actions={<NxButton>Open roster</NxButton>}>
         <p className="nxr-text">The installed data no longer has Salt Kings. The roster opens read-only.</p>
       </NxSection>
       <div className="nxr-group">
