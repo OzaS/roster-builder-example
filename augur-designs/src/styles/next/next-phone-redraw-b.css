@@ -4,7 +4,7 @@
  * desktop keep their look.
  * - Dice simulator redesign (dice-simulator-redesign, approved 2026-12-05): PhoneDice.tsx.
  * - The icon-button rule: icon-only row actions on Add game data and Collection; text-only buttons app-wide (approved 2026-12-05).
- * - A quieter favourite (star) mark.
+ * - Favourite mark option C: stars only on starred rows; long press to star (approved 2026-12-05).
  */
 :root[data-look="next"] :is(.device-frame.phone, .design-elements-panel.phone) {
 
@@ -90,9 +90,28 @@
   .ux-force-add { padding-inline: 16px }
   .ux-organizer-tags button { padding-inline: 14px }
 
-  /* ---------- A quieter favourite mark (R2-03 stars): a smaller, faint outline; the starred star small and filled ---------- */
-  .ws-star.touch:not(.on) { color: color-mix(in srgb, var(--ux-muted) 55%, transparent) }
-  .ws-star.touch svg { width: 16px; height: 16px; stroke-width: 1.7 }
+  /* ---------- Favourite mark, option C (approved 2026-12-05): no star on rows that aren't starred; a starred row shows a small
+     filled star in a narrow leading column (tap to unstar). Starring is the row's long-press menu (Star / Unstar). ---------- */
+  .ws-star.touch:not(.on) { display: none }
+  .ws-star.touch.on { width: 32px; color: var(--ux-accent) }
+  .ws-star.touch.on svg { width: 14px; height: 14px }
+  .ux-pool-item.with-star > .ws-star.on { left: 6px }
+  .ux-pool-item.with-star > .ux-pool-row { padding-left: var(--nxp-pad) }
+  .ux-pool-item.with-star:has(> .ws-star.on) > .ux-pool-row { padding-left: 38px }
+  .ws-star-row.touch > .ws-star.on { left: 4px }
+  .ws-star-row.touch > button:not(.ws-star) { padding-left: 12px !important }
+  .ws-star-row.touch:has(> .ws-star.on) > button:not(.ws-star) { padding-left: 36px !important }
   .ws-starred-head, .ux-pool-group-head.ws-starred-head { color: var(--ux-muted) !important }
   .ws-starred-label svg { color: var(--ux-accent) }
+  /* The row's long-press menu: the row lifts above a dimmed page, the menu floats under it (a menu may be a box). */
+  .ux-wb-detail:has(> .ux-row-menu-scrim) { position: relative }
+  .ux-row-menu-scrim { position: absolute; inset: 0; z-index: 5; background: color-mix(in srgb, var(--ux-bg) 55%, transparent); backdrop-filter: blur(2px) }
+  .ux-pool-item { position: relative }
+  .ux-pool-item.menu-open { z-index: 6 }
+  .ux-pool-item.menu-open > .ux-pool-row { background: var(--ux-surface); box-shadow: 0 6px 20px rgba(10, 14, 30, 0.16) }
+  .ux-row-menu { position: absolute; top: calc(100% + 6px); left: var(--nxp-pad); z-index: 7; display: grid; min-width: 220px; padding: 6px; border-radius: 14px; background: var(--ux-surface); box-shadow: 0 10px 30px rgba(10, 14, 30, 0.22), 0 0 0 1px color-mix(in srgb, var(--ux-ink) 6%, transparent) }
+  .ux-row-menu button { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--ux-ink); font: inherit; font-size: 15px; font-weight: 500; text-align: left; cursor: pointer }
+  .ux-row-menu button:hover { background: var(--nxp-hover) }
+  .ux-row-menu button:disabled { color: var(--ux-muted); cursor: default }
+  .ux-row-menu button > svg { flex: none; color: var(--ux-accent) }
 }

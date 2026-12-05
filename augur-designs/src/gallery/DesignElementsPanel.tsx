@@ -15,7 +15,7 @@ import { TrackSwitch } from "./TrackSwitch";
 import { AppearancePreferences } from "../concepts/ux/AppearanceSettings";
 import { SoftKeyboard } from "../concepts/ux/SoftKeyboard";
 import { MobileUnitOptions, ModelStackSamples, OptionFoldSamples } from "../concepts/ux/MobileUnitOptions";
-import { AlertTriangle, CircleArrowUp, History, TriangleAlert, Archive, ArrowLeft, ArrowUp, BarChart3, BookOpen, Check, ChevronDown, ChevronLeft, ChevronRight, Circle, CircleDot, Cog, Coins, Command, Copy, Database, Dice5, Download, Ellipsis, FileInput, Gamepad2, GripVertical, Hammer, Heart, ImagePlus, Languages, Layers, LibraryBig, Maximize2, MessageCircle, Minus, Moon, MoveRight, Palette, PanelsTopLeft, Pencil, Plus, RotateCcw, Rows3, Scale, Search, Smartphone, Sparkles, Split, Trash2, Upload, UserRound, Wand2, X, SquareCheck } from "lucide-react";
+import { AlertTriangle, CircleArrowUp, History, TriangleAlert, Archive, ArrowLeft, ArrowUp, BarChart3, BookOpen, Check, ChevronDown, ChevronLeft, ChevronRight, Circle, CircleDot, Cog, Coins, Command, Copy, Database, Dice5, Download, Ellipsis, FileInput, Gamepad2, GripVertical, Hammer, Heart, ImagePlus, Languages, Layers, LibraryBig, Maximize2, MessageCircle, Minus, Moon, MoveRight, Palette, PanelsTopLeft, Pencil, Plus, RotateCcw, Rows3, Scale, Search, Smartphone, Sparkles, Split, Star, Trash2, Upload, UserRound, Wand2, X, SquareCheck } from "lucide-react";
 import { createContext, useContext, useState } from "react";
 import { PhoneStatusBar } from "../components/DeviceFrame";
 import { mockRosterReferences, referenceById } from "../data/mockRosterReferences";
@@ -574,6 +574,17 @@ function WorkbenchElements({
           <h4 className="ux-pool-group-head"><span>Command</span><span>2</span></h4>
         </section>
       </ElementSection>
+
+      {nextLook ? (
+        <ElementSection title="Row Long-press Menu">
+          <small className="ux-elements-note">Next (stars-long-press, phone): a long press on an Add unit, faction or force row lifts the row and opens its menu: Star or Unstar, Add one, Look up. With option C rows that aren't starred show no star, so this menu is how a row is starred; a starred row's small filled star still unstars it with a tap.</small>
+          <div className="ux-row-menu" role="menu" aria-label="Actions for Field Captain" style={{ position: "static", maxWidth: 240 }}>
+            <button type="button" role="menuitem"><Star size={16} fill="currentColor" aria-hidden />Star</button>
+            <button type="button" role="menuitem"><Plus size={16} aria-hidden />Add one</button>
+            <button type="button" role="menuitem"><BookOpen size={16} aria-hidden />Look up</button>
+          </div>
+        </ElementSection>
+      ) : null}
 
       <ElementSection title="Favorite Creation Sections">
         <section className="ux-favorite-creation"><div className="ux-result-label"><Heart size={13} />Favorite units</div><div><button type="button"><Heart size={14} /><span><strong>Veteran Spearhead</strong><small>{selectedUnit.points} pts · configured</small></span><Plus size={14} /></button></div></section>

@@ -238,6 +238,7 @@ export const workflowScreens: Array<{ id: WorkflowScreen; label: string }> = [
   { id: "names-points-limit", label: "R2-02 · Points limit sheet" },
   { id: "names-limit-warning", label: "R2-02 · Roster header · Configuration warning" },
   { id: "stars-add-unit", label: "R2-03 · Add unit · Starred group" },
+  { id: "stars-add-unit-menu", label: "R2-03 · Add unit · Long press: Star (Next)" },
   { id: "stars-faction", label: "R2-03 · New roster · Faction picker with a starred faction" },
   { id: "stars-add-force", label: "R2-03 · Add force · Starred forces and faction" },
   { id: "links-add-idle", label: "R2-06 · Add collection · Repository link field, Need a link?" },
@@ -302,7 +303,7 @@ export function workflowToPrototypeScreen(screen: WorkflowScreen): PrototypeScre
   if (screen === "export-stored") return "roster-read-only";
   if (screen === "names-unit-menu" || screen === "names-unit-sheet") return "unit-options-mobile"; // R2-02: unit details with the ⋯ menu / the Rename unit sheet
   if (screen.startsWith("names-")) return "overview";
-  if (screen === "stars-add-unit") return "add-unit"; // R2-03: the Add unit sheet with the Starred group
+  if (screen === "stars-add-unit" || screen === "stars-add-unit-menu") return "add-unit"; // R2-03: the Add unit sheet with the Starred group
   if (screen === "stars-faction") return "system"; // R2-03: New roster with the faction picker open
   if (screen.startsWith("links-")) return "add-source"; // R2-06: Add game data with the Add collection sheet in a links state
   if (screen.startsWith("layers-")) return "sources"; // A3 (Next): the phone layer screens draw over the Sources route
