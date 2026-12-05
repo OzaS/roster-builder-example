@@ -18,6 +18,7 @@ import "./styles/gaps-mobile.css";
 import "./styles/next/next-shared.css";
 import "./styles/next/next-phone.css";
 import "./styles/next/next-phone-redraw-a.css";
+import "./styles/next/next-phone-redraw-b.css";
 import "./styles/next/next-tablet.css";
 import "./styles/next/next-desktop.css";
 

@@ -29,6 +29,7 @@ import { PhoneExportFlow, PhoneExportPreview, phoneExportRoster } from "../conce
 import { LimitWarning, PhonePointsLimitSheet, PhoneRenameSheet, PhoneUnitMenu } from "../concepts/ux/PhoneNames";
 import { StarButton, StarDivider, StarRow, StarredHeadingContent } from "../concepts/workspace/Stars";
 import "../concepts/ux/phone-stars.css";
+import { DiceDock, DieRow, FaceCounts } from "../concepts/ux/PhoneDice";
 import { ActionMenuDialog, ReopenRosterSetting, AddCollectionSheet, NeedLinkRows, LOCAL_ERRORS, LOCAL_FILE, LOCAL_SOURCE, LocalImportChoiceDialog, LocalImportError, LocalImportRow, NoDataSources, LocalInterruptedNotice, LocalRefusedNotice, LocalSourceNote, LocalSourceRows, localSteps, AdvancedInstallSetting, AppDialog, AutoUpdateChecksSetting, FocusCatalogueSearchSetting, SeparateAllSetting, AdvancedSettingsRows, ImportReportGroups, CollectionMenuDialog, CollectionSourceRow, DefaultListingRows, FactionPicker, DEFAULT_COLLECTION, DefaultCollectionCard, EXAMPLE_SOURCES, EXAMPLE_SYSTEM, installSteps, KeepVersionsSetting, UserCollectionRows, FirstRunDataCard, ReinstallSheet, ReinstallConfirmDialog, REINSTALL_DONE, REINSTALL_FAILED, JobModal, JobOutcomeNotice, NxButton, NxFacts, NxLines, NxSection, NxSummaryRow, JobPill, JobToast, LastUpdateCard, MigrationReportBody, MobileDataNotice, NotificationsSetting, OlderVersionRow, OpenedWithVersionNotice, OsJobNotifications, ReadOnlyBanner, ReadOnlyChips, ReadOnlyExportSheet, RememberSectionsSetting, RemoveSourceAlert, DeleteVersionAlert, StoredOutline, StoredTotals, RosterDataTag, SourceRow, SourceStatusChip, SourceStatusAction, SourceUpdateCard, SourceVersions, SourcesNavRow, TaggedRosterRows, UpdateAvatarButton, UpdatesNotice, WifiOnlySetting, WifiWaitNotice } from "../concepts/ux/SourceJobs";
 
 type Props = {
@@ -1128,6 +1129,16 @@ function WorkbenchElements({
           {[6, 2, 5].map((value, index) => <span key={`${value}-${index}`} className="ux-die">{value}</span>)}
         </div>
       </ElementSection>
+
+      {nextLook ? (
+        <ElementSection title="Dice Pool Composer and Result">
+          <small className="ux-elements-note">Next, Proposal (dice-simulator-redesign, user 2026-12-03): the dice highest first with hits filled, empty slots before a roll, the count per face, and the bottom dock (sides chips, Dice and Success on steppers, Reroll misses, Roll).</small>
+          <DieRow dice={[6, 2, 5, 4, 1, 6]} target={4} />
+          <DieRow dice={[0, 0, 0, 0, 0, 0]} target={4} />
+          <FaceCounts dice={[6, 2, 5, 4, 1, 6]} sides={6} target={4} />
+          <div className="ux-dx-el-dock"><DiceDock pool={{ count: 6, sides: 6, target: 4 }} misses={2} rolled /></div>
+        </ElementSection>
+      ) : null}
 
       <ElementSection title="Roster Import">
         <div className="ux-lists-actions"><div><strong>Your rosters</strong><small>Import a New Recruit JSON file</small></div><button type="button" className="ux-organizer-toggle" aria-label="Import a roster file"><Upload size={15} />Import</button><button type="button" className="ux-organizer-toggle" disabled aria-busy="true"><RotateCcw className="ux-spin" size={15} />Importing…</button></div>
