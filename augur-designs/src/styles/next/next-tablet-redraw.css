@@ -122,5 +122,16 @@
   .tb-flow .dts-listing > button.dtp-btn[aria-label^="Install "] { background: var(--ux-accent); color: var(--ux-accent-ink) }
   .tb-flow .dts-listing > button.dtp-btn.dts-quiet:has(> svg) { background: transparent; color: var(--ux-ok) }
   &.tb-pointer .tb-flow .dts-listing > button.dtp-btn:has(> svg):not([aria-label^="Install "]):hover { background: var(--nx-hover) }
+
+  /* ---------- A3 Requirement check and Roster open: the action row at the foot of the sheet, the filled primary last; a secondary
+     is quiet text; buttons on a review line are the same shapes, compact ---------- */
+  .tbs-body .tbr-foot { position: sticky; bottom: -24px; z-index: 2; display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin: 2px -20px -24px; padding: 12px 20px 20px; background: linear-gradient(to bottom, transparent, var(--ux-bg) 14px) }
+  .tbr-foot > .tbr-btn.primary, .lyr-tablet .lyr-review-actions > .lyr-btn.primary { min-height: 48px; padding: 0 22px }
+  .lyr-tablet .lyr-review-actions { gap: 8px }
+  .lyr-tablet .lyr-review-actions > .lyr-btn { min-height: 48px; height: auto; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; box-shadow: none; color: var(--nx-accent-text); font-size: 15px; font-weight: 600 }
+  .lyr-tablet .lyr-review-actions > .lyr-btn.primary { background: var(--ux-accent); color: var(--ux-accent-ink); font-weight: 700 }
+  .lyr-tablet .lyr-review-line > .lyr-btn { min-height: 36px; height: auto; padding: 0 14px; border: 0; border-radius: 999px; background: var(--tbr-tonal); box-shadow: none; color: var(--nx-accent-text); font-size: 13.5px; font-weight: 600 }
+  .lyr-tablet .lyr-review-line > .lyr-btn.primary { background: var(--ux-accent); color: var(--ux-accent-ink); font-weight: 700 }
+  &.tb-pointer .lyr-tablet :is(.lyr-review-actions, .lyr-review-line) > .lyr-btn:not(.primary):hover { background: var(--nx-hover) }
 }
 :root[data-look="next"] .tb-app:not(.duo-app) .tb-select-foot .ux-job-btn > svg { display: none }
