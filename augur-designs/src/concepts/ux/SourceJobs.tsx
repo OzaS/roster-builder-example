@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Archive, ArrowDownToLine, ArrowLeft, ArrowUpRight, Bell, Check, ChevronDown, ChevronRight, Circle, CircleArrowUp, CircleCheck, CircleHelp, ClipboardPaste, Link2, Clock, Copy, Database, Download, Ellipsis, FileArchive, FileInput, FileText, FolderGit2, FolderOpen, Globe, Hand, History, Info, Library, ListChecks, LoaderCircle, Lock, Minus, OctagonAlert, Plus, RefreshCw, Search, Star, Trash2, TextCursorInput, TriangleAlert, Ungroup, Upload, Wifi, X } from "lucide-react";
 import type { ConceptProps } from "../shared";
+import { useNextLook } from "../../look";
 import { Chip } from "./uxShared";
 import { ExportActions, STORED_PRINT_ROWS } from "./PhoneExport";
 import { ADD_DATA_SUB, ADD_FROM_LINK, DATA_REPO, DATA_SEARCH, EXAMPLE_SEARCH_SYSTEM, FINDING, FOUND_COLLECTION, GUIDE, GUIDE_KINDS_TITLE, GUIDE_NO_COLLECTION, GuideGroups, GuideKinds, INSTALL_FILE, LINK_HELPER, LINK_LABEL, LINK_SAMPLES, NEED_LINK, NO_DATA, NOTHING_FOUND, PASTE_LINK, SEVERAL, SEVERAL_COLLECTIONS, TOUCH_GUIDE_GROUPS, dataSearchQuery, foundIn, type RepoCollection } from "../workspace/CollectionLinks";
@@ -1145,7 +1146,17 @@ export const DEFAULT_COLLECTION: CollectionEntry[] = [
   { name: "Example System Five", description: "Fantasy regiments", repo: "another-org/example-system-five", action: "install" },
 ];
 
-function RowActionButton({ action, onInstall }: { action: RowAction; onInstall?: () => void }) {
+function RowActionButton({ action, name, onInstall }: { action: RowAction; name: string; onInstall?: () => void }) {
+  // Next (phone review 2026-12-03, icon-button rule): a row action is an icon or a text, never both; in a row the icon reads
+  // with the row's status beside it, so these are icons with the full action as their accessible name and tooltip.
+  const next = useNextLook();
+  if (next) {
+    if (action === "installed") return <button type="button" className="ux-src-action done icon" disabled aria-label={`${name} is installed`} title="Installed"><Check size={20} /></button>;
+    if (action === "update") return <button type="button" className="ux-src-action icon" aria-label={`Update ${name}`} title="Update"><CircleArrowUp size={20} /></button>;
+    if (action === "queued") return <button type="button" className="ux-src-action quiet icon" aria-label={`${name}: waiting to install`} title="Waiting"><Clock size={20} /></button>;
+    if (action === "running") return <button type="button" className="ux-src-action quiet icon ring" aria-label={`Installing ${name}: 46%`} title="Installing"><svg viewBox="0 0 36 36" aria-hidden><circle cx="18" cy="18" r="15" /><circle cx="18" cy="18" r="15" strokeDasharray={`${0.46 * 94.25} 94.25`} /></svg><b aria-hidden>46</b></button>;
+    return <button type="button" className="ux-src-action primary icon" onClick={onInstall} aria-label={`Install ${name}`} title="Install"><Download size={20} /></button>;
+  }
   if (action === "installed") return <button type="button" className="ux-src-action done" disabled><Check size={13} />Installed</button>;
   if (action === "update") return <button type="button" className="ux-src-action">Update</button>;
   if (action === "queued") return <button type="button" className="ux-src-action quiet"><Clock size={13} />Waiting</button>;
@@ -1166,7 +1177,7 @@ export function CollectionSourceRow({ entry, onInstall }: { entry: CollectionEnt
           {entry.archived ? <Chip tone="neutral">Archived</Chip> : null}
         </span>
       </span>
-      <RowActionButton action={entry.action} onInstall={onInstall} />
+      <RowActionButton action={entry.action} name={entry.name} onInstall={onInstall} />
     </article>
   );
 }
@@ -1426,6 +1437,7 @@ export function CollectionMenuDialog({ kind = "user", inline = false }: { kind?:
 type CollectionPreview = "collection" | "library" | "offline" | "loading" | "error" | "empty" | "menu-default" | "menu-user" | "remove";
 
 export function CollectionScreen({ props }: { props: ConceptProps }) {
+  const next = useNextLook();
   const [preview, setPreview] = useState<CollectionPreview>("collection");
   const library = preview === "library";
   const user = preview === "menu-user" || preview === "remove" || preview === "error" || preview === "empty";
@@ -1443,7 +1455,8 @@ export function CollectionScreen({ props }: { props: ConceptProps }) {
   ) : preview === "error" ? (
     <>
       <div className="ux-job-notice error"><OctagonAlert size={18} /><span><strong>This is not a collection</strong><small>The file at this link is not a collection file.</small></span><button type="button" className="ux-job-btn secondary">Try again</button></div>
-      <button type="button" className="ux-job-link ux-col-more"><Trash2 size={13} />Remove collection</button>
+      {/* Next (icon-button rule): a standalone action keeps its words and drops the icon. */}
+      <button type="button" className="ux-job-link ux-col-more">{next ? null : <Trash2 size={13} />}Remove collection</button>
       <small className="ux-src-footer">Other errors: "This collection is too new" (a newer format), the network copy, "There is no collection file at this link any more", "There is no GitHub organisation or user with this name".</small>
     </>
   ) : preview === "empty" ? (

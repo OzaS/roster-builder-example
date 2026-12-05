@@ -97,4 +97,14 @@
   /* ---------- Roster analytics: the figures sit on one lightly raised surface in light (dark is unchanged) ---------- */
   .ux-screen.light .ux-tool-page > :is(.ux-analytics-card, .ux-stat-grid), &.ux-screen.light .ux-tool-page > :is(.ux-analytics-card, .ux-stat-grid) { margin-inline: calc(-1 * var(--nxp-pad)); padding: 12px var(--nxp-pad); border-radius: 16px; background: color-mix(in srgb, var(--ux-surface) 80%, transparent); box-shadow: 0 1px 2px rgba(20, 26, 38, 0.05), 0 4px 14px rgba(20, 26, 38, 0.05) }
   .ux-screen.light .ux-tool-page > .ux-stat-grid { margin-top: 12px }
+
+  /* ---------- Icon-only row actions (Add game data, Collection, Search GitHub): an icon or a text, never both ---------- */
+  .ux-src-action.icon { justify-content: center; width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 999px }
+  .ux-src-action.icon.done, .ux-src-action.icon.quiet:not(.ring) { background: transparent }
+  .ux-src-action.ring { position: relative; background: transparent; color: var(--ux-accent) }
+  .ux-src-action.ring svg { position: absolute; inset: 4px; width: 36px; height: 36px; transform: rotate(-90deg) }
+  .ux-src-action.ring circle { fill: none; stroke-width: 3 }
+  .ux-src-action.ring circle:first-child { stroke: var(--nxp-hover) }
+  .ux-src-action.ring circle + circle { stroke: currentColor; stroke-linecap: round }
+  .ux-src-action.ring b { position: relative; color: var(--ux-ink); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums }
 }
