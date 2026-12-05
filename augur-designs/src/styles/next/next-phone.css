@@ -791,7 +791,5 @@
   .ux-lists-body.is-v2 .ux-all-rosters { gap: 6px }
   .ux-lists-body.is-v2 .ux-all-rosters > .ux-result-label { margin-top: 8px }
 
-  /* ---------- Add-ons and variants: a footer action whose label is longer than its half of the row wraps instead of spilling out ---------- */
-  .lyr-phone :is(.lyr-review-actions, .lyr-actions) > .lyr-btn { min-width: 0; height: auto; min-height: 44px; padding-block: 6px; white-space: normal; text-align: center; line-height: 18px }
-  .lyr-phone .lyr-actions > .lyr-btn { flex: 1 1 auto }
+  /* Add-ons and variants footer actions: see next-phone-redraw-a.css (the action row). */
 }

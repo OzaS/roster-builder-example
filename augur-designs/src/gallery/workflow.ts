@@ -204,6 +204,7 @@ export const workflowScreens: Array<{ id: WorkflowScreen; label: string }> = [
   { id: "comparison", label: "Comparison" },
   { id: "game-tracker", label: "Game Tracker" },
   { id: "dice-simulator", label: "Dice Simulator" },
+  { id: "dice-simulator-next", label: "Dice Simulator · redesign" },
   { id: "overview", label: "Overview" },
   { id: "subscription-edition", label: "Subscription · Edition" },
   { id: "smart-search", label: "Smart search" },
@@ -285,6 +286,7 @@ export function workflowToPrototypeScreen(screen: WorkflowScreen): PrototypeScre
   if (screen === "desktop-stars-catalogue" || screen === "desktop-stars-add-force") return "overview"; // R2-03: the roster editor
   if (screen === "desktop-stars-faction") return "library"; // R2-03: New roster over Welcome
   if (screen === "library-v2" || screen.startsWith("library-filters")) return "library";
+  if (screen === "dice-simulator-next") return "dice-simulator"; // Next: the redesigned Dice simulator (replaces dice-simulator)
   if (screen === "subscription-main") return "library";
   if (screen === "subscription-edition") return "overview";
   if (screen === "create-roster") return "system";
