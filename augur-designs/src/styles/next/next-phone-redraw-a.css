@@ -1,0 +1,123 @@
+/*
+ * ==== Phone redraw A (Proposal "open-look-phone-sweep", user feedback 2026-12-03) ====
+ * The user found the open source detail, update report and the buttons inside opened-up sections noisy ("labels all over the
+ * page, hard to read") and the A3 action rows odd. Redraw with less on the page:
+ *   - A status that asks for an action is one quietly raised section: soft surface and shadow, no border, radius 16 (an exception
+ *     to the no-card rule, user 2026-12-03). Its icon and title line, a few lines on the text column, one action row at its end.
+ *   - The action row: one filled primary; a secondary is quiet text (no box); a section's only, non-committing action (Open roster,
+ *     View report, Close) is tonal and full width. Inside a section the two sit on one line (primary on top if they ever don't fit);
+ *     at the foot of a sheet or page (A3 Requirement check, Roster open) they always stack: the primary full width, the secondary
+ *     under it, so the primary is in the same place whatever its label.
+ *   - The source's facts are a short block of plain lines without labels; long lists (installed factions, import report) are one
+ *     summary row each.
+ * Markup: SourceJobs.tsx (Nx* components, read with useNextLook()). Everything is scoped to the phone frame and phone Elements.
+ */
+:root[data-look="next"] :is(.device-frame.phone, .design-elements-panel.phone) {
+  /* Dark is the base of the --ux-* tokens; light overrides. The raised surface sits one step above the page in both. */
+  &.ux-screen, .ux-screen {
+    --nxr-raised: color-mix(in srgb, var(--ux-surface-2) 82%, var(--ux-bg));
+    --nxr-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px -4px rgba(0, 0, 0, 0.45);
+  }
+  &.ux-screen.light, .ux-screen.light {
+    --nxr-raised: var(--ux-surface);
+    --nxr-shadow: 0 1px 2px rgba(20, 28, 46, 0.06), 0 6px 18px -4px rgba(20, 28, 46, 0.1);
+  }
+
+  .ux-wb-home-body.nxr-body { gap: 12px }
+  .nxr-body > .ux-job-preview { margin-bottom: 0 }
+
+  /* ---------- The raised section ---------- */
+  .nxr-sec { display: grid; gap: 10px; box-sizing: border-box; width: auto; margin: 0 calc(-1 * var(--nxp-pad)); padding: 14px var(--nxp-pad) 12px; border: 0; border-radius: 16px; background: var(--nxr-raised); box-shadow: var(--nxr-shadow); color: var(--ux-ink); font: inherit; text-align: left }
+  .nxr-sec + .nxr-sec { margin-top: 4px }
+  .nxr-sec.pressable { cursor: pointer }
+  .nxr-sec.pressable:active { background: color-mix(in srgb, var(--ux-ink) 5%, var(--nxr-raised)) }
+  .nxr-sec-head { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: 14px; align-items: start }
+  .nxr-sec-icon { display: grid; place-items: center; height: 22px; color: var(--ux-accent) }
+  .nxr-sec-icon[data-tone="ok"] { color: var(--ux-ok) }
+  .nxr-sec-icon[data-tone="warn"] { color: var(--ux-warn) }
+  .nxr-sec-icon[data-tone="err"] { color: var(--ux-err) }
+  .nxr-sec-icon[data-tone="muted"] { color: var(--ux-muted) }
+  .nxr-sec-title { display: grid; gap: 2px; min-width: 0 }
+  .nxr-sec-title strong { font-size: 15px; line-height: 21px; font-weight: 700; overflow-wrap: anywhere }
+  .nxr-sec-title small { color: var(--ux-muted); font-size: 13px; line-height: 18px }
+  .nxr-sec-trail { align-self: center; color: var(--ux-muted) }
+  .nxr-sec-body { display: grid; gap: 8px; margin-left: 38px; min-width: 0 }
+  .nxr-sec-body .ux-job-bar { margin-top: 2px }
+
+  .nxr-lines { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 19px }
+  .nxr-lines li { display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: 10px }
+  .nxr-lines li > span { color: var(--ux-muted); font-size: 13px }
+  .nxr-text { margin: 0; color: var(--ux-ink); font-size: 14px; line-height: 19px }
+  .nxr-note { display: grid; grid-template-columns: 16px minmax(0, 1fr); column-gap: 8px; margin: 2px 0 0; color: var(--ux-ink); font-size: 13px; line-height: 18px }
+  .nxr-note > svg { margin-top: 1px; color: var(--ux-warn) }
+
+  /* ---------- The action row ---------- */
+  .nxr-acts { display: flex; flex-wrap: wrap-reverse; justify-content: center; gap: 4px 8px; margin-top: 2px }
+  .nxr-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--ux-accent); font: inherit; font-size: 14px; line-height: 18px; font-weight: 600; text-align: center; cursor: pointer }
+  .nxr-btn.primary { background: var(--ux-accent); color: var(--ux-accent-ink); font-weight: 700 }
+  .nxr-btn.tonal { background: var(--nxp-tonal) }
+  .nxr-btn.quiet:hover, .nxr-btn.tonal:hover { background: color-mix(in srgb, var(--ux-accent) 22%, transparent) }
+  .nxr-btn.quiet:hover { background: var(--nxp-hover) }
+  .nxr-btn:active { filter: brightness(0.94) }
+  .nxr-btn:disabled { opacity: 0.45; cursor: default }
+  .nxr-btn.sm { min-height: 36px; padding: 0 14px; font-size: 13px }
+  .nxr-acts > .nxr-btn { flex: 0 0 auto }
+  .nxr-acts > .nxr-btn.primary, .nxr-acts > .nxr-btn:only-child { flex: 1 1 auto }
+  .nxr-btn.danger { color: var(--ux-err) }
+  .nxr-btn.quiet.danger:hover { background: color-mix(in srgb, var(--ux-err) 9%, transparent) }
+  .nxr-icon-btn { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border: 0; border-radius: 12px; background: transparent; color: var(--ux-muted); cursor: pointer }
+  .nxr-icon-btn:hover { background: var(--nxp-hover) }
+  .nxr-icon-btn.danger { color: var(--ux-err) }
+
+  /* ---------- Quiet parts: facts, status line, summary rows, key-value rows ---------- */
+  .nxr-lede, .nxr-summary { margin: 0; color: var(--ux-muted); font-size: 13px; line-height: 18px }
+  .nxr-summary { color: var(--ux-ink); font-size: 14px; line-height: 19px }
+  .nxr-summary b, .nxr-sev b { font-weight: 600 }
+  :is(.nxr-summary, .nxr-sev) b.warning { color: var(--ux-warn) }
+  .nxr-sev b.error { color: var(--ux-err) }
+  .nxr-facts { display: grid; gap: 2px; margin: 4px 0 0 }
+  .nxr-facts p { margin: 0; color: var(--ux-muted); font-size: 13px; line-height: 19px; overflow-wrap: anywhere }
+  .nxr-facts p:first-child { color: var(--ux-ink); font-size: 14px; font-weight: 600 }
+  .nxr-link { display: inline; padding: 0; border: 0; background: none; color: var(--ux-accent); font: inherit; font-weight: 600; cursor: pointer }
+  .nxr-status { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: 14px; align-items: center; margin: 0; font-size: 14px; line-height: 19px; font-weight: 600 }
+  .nxr-status > svg { justify-self: center; color: var(--ux-ok) }
+  .nxr-status .nxr-link { font-size: 13px }
+  .nxr-group { display: grid; gap: 2px; margin-top: 8px }
+  .nxr-group > .ux-result-label { margin: 0 0 2px; padding: 0 }
+  .nxr-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; box-sizing: border-box; width: auto; min-height: 56px; margin-inline: calc(-1 * var(--nxp-pad)); padding: 8px var(--nxp-pad); border: 0; border-radius: var(--nxp-radius); background: transparent; color: var(--ux-ink); font: inherit; text-align: left; cursor: pointer }
+  .nxr-row:hover { background: var(--nxp-hover) }
+  .nxr-row:active { background: var(--nxp-press) }
+  .nxr-row > span { display: grid; gap: 2px; min-width: 0 }
+  .nxr-row strong { font-size: 14px; line-height: 19px; font-weight: 600 }
+  .nxr-row small { color: var(--ux-muted); font-size: 12px; line-height: 16px }
+  .nxr-row > svg { color: var(--ux-muted); transition: transform 120ms }
+  .nxr-row > svg.open { transform: rotate(180deg) }
+  .nxr-kv { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline; min-height: 40px; box-sizing: border-box; padding: 9px 0; font-size: 14px; line-height: 19px }
+  .nxr-kv b { color: var(--ux-muted); font-size: 13px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums }
+  .nxr-sub-rows { display: grid; padding-left: 0 }
+  .nxr-sub-rows .nxr-kv { min-height: 36px; padding: 7px 0; font-size: 13px }
+
+  /* Versions: one row each, Switch and a delete icon at the end. */
+  .nxr-version { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto auto; column-gap: 14px; align-items: center; min-height: 52px }
+  .nxr-version.in-use { grid-template-columns: 24px minmax(0, 1fr) }
+  .nxr-version > svg { justify-self: center; color: var(--ux-muted) }
+  .nxr-version.in-use > svg { color: var(--ux-ok) }
+  .nxr-version > span { display: grid; gap: 1px; min-width: 0 }
+  .nxr-version strong { font-size: 14px; line-height: 19px; font-weight: 600; font-variant-numeric: tabular-nums }
+  .nxr-version small { color: var(--ux-muted); font-size: 12px; line-height: 16px }
+  .nxr-version > .nxr-btn { margin-right: -4px }
+  .nxr-version > .nxr-icon-btn { margin-right: -10px }
+
+  .nxr-remove { align-self: flex-start; margin: 8px 0 0 -16px }
+
+  /* ---------- A3 action rows (Requirement check sheets, Roster open footer): the same buttons, stacked at the foot ---------- */
+  .lyr-phone :is(.lyr-actions, .lyr-review-actions) { flex-direction: column-reverse; flex-wrap: nowrap; justify-content: flex-start; align-items: stretch; gap: 2px }
+  .lyr-phone :is(.lyr-actions, .lyr-review-actions) > .lyr-btn { flex: none; min-width: 0; height: auto; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; box-shadow: none; color: var(--ux-accent); font-size: 14px; line-height: 18px; font-weight: 600; white-space: normal; text-align: center }
+  .lyr-phone :is(.lyr-actions, .lyr-review-actions) > .lyr-btn:hover { background: var(--nxp-hover) }
+  .lyr-phone :is(.lyr-actions, .lyr-review-actions) > .lyr-btn.primary { min-height: 48px; background: var(--ux-accent); color: var(--ux-accent-ink); font-weight: 700 }
+  /* A lone action that only closes (Can't add this file → Close) is tonal: nothing is committed. */
+  .lyr-phone .lyr-actions > .lyr-btn.primary:only-child { background: var(--nxp-tonal); color: var(--ux-accent); font-weight: 600 }
+  /* Buttons on a review line (Install from its link, Show in roster): the same shapes, compact, on the text column. */
+  .lyr-phone .lyr-review-line > .lyr-btn { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--nxp-tonal); box-shadow: none; color: var(--ux-accent); font-size: 13px; font-weight: 600 }
+  .lyr-phone .lyr-review-line > .lyr-btn.primary { background: var(--ux-accent); color: var(--ux-accent-ink); font-weight: 700 }
+}
