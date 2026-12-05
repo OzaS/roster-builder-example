@@ -1,0 +1,155 @@
+/*
+ * ==== Tablet redraw (Proposal "open-look-tablet-sweep", user feedback 2026-12-03 on the phone, carried to the tablet) ====
+ * The phone redraw's direction at tablet width (next-phone-redraw-a/-b.css):
+ *   - A status that asks for an action is one quietly raised section: soft surface and shadow, no border, radius 16 (an exception
+ *     to the no-card rule, user 2026-12-03). Its icon and title line, a few lines on the text column, one action row at its end.
+ *   - The action row: one filled primary at the trailing end (the same place whatever its label); a secondary is quiet text before
+ *     it; a section's only, non-committing action (View report, Open, Show progress) is tonal. At the foot of a sheet the row
+ *     ends the sheet the same way.
+ *   - The source's facts are a few plain lines without labels; the factions are one summary line.
+ *   - A button shows an icon or a text, never both (icon-only where the icon is clear, with the action as its accessible name).
+ *   - A quieter favourite (star) mark.
+ * Markup: TabletRaised.tsx (Tbr* pieces), TabletSources.tsx, TabletLayers.tsx, TabletPages.tsx, TabletEditor.tsx, read with
+ * useTabletNextLook(). Everything is scoped to the tablet app (the Foldable reuses the pieces under .duo-app and stays Current).
+ */
+:root[data-look="next"] .tb-app:not(.duo-app) {
+  /* Dark is the base of the --ux-* tokens; light overrides. The raised surface sits one step above the page in both. */
+  --tbr-raised: color-mix(in srgb, var(--ux-surface-2) 82%, var(--ux-bg));
+  --tbr-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px -4px rgba(0, 0, 0, 0.45);
+  --tbr-tonal: color-mix(in srgb, var(--ux-accent) 15%, transparent);
+  &.light {
+    --tbr-raised: var(--ux-surface);
+    --tbr-shadow: 0 1px 2px rgba(20, 28, 46, 0.06), 0 6px 18px -4px rgba(20, 28, 46, 0.1);
+    --tbr-tonal: color-mix(in srgb, var(--ux-accent) 11%, transparent);
+  }
+
+  /* ---------- The raised section ---------- */
+  .tbr-pane { display: grid; gap: 14px; align-content: start; min-width: 0 }
+  .tbr-pane > .tb-detail-title { margin-bottom: 2px }
+  .tbr-sec, .tb-flow .dts-last-update { display: grid; gap: 10px; box-sizing: border-box; margin: 0 4px 0 -16px; padding: 14px 16px 12px; border: 0; border-radius: 16px; background: var(--tbr-raised); box-shadow: var(--tbr-shadow); color: var(--ux-ink) }
+  .tbr-sec-head { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 14px; align-items: start }
+  .tbr-sec-icon { display: grid; place-items: center; height: 22px; color: var(--nx-accent-text) }
+  .tbr-sec-icon[data-tone="ok"] { color: var(--ux-ok) }
+  .tbr-sec-icon[data-tone="warn"] { color: var(--ux-warn) }
+  .tbr-sec-icon[data-tone="err"] { color: var(--ux-err) }
+  .tbr-sec-icon[data-tone="muted"] { color: var(--ux-muted) }
+  .tbr-sec-title { display: grid; gap: 2px; min-width: 0 }
+  .tbr-sec-title strong { font-size: 16px; line-height: 22px; font-weight: 700; overflow-wrap: anywhere }
+  .tbr-sec-title small { color: var(--ux-muted); font-size: 13px; line-height: 18px }
+  .tbr-sec-body { display: grid; gap: 8px; margin-left: 38px; min-width: 0 }
+  .tbr-text { margin: 0; color: var(--ux-ink); font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums }
+  .tbr-text b { font-weight: 700 }
+
+  /* ---------- The action row: text-only buttons, the filled primary last ---------- */
+  .tbr-acts { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px 8px }
+  .tbr-btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--nx-accent-text); font: inherit; font-size: 14.5px; line-height: 18px; font-weight: 600; white-space: nowrap; text-align: center; cursor: pointer }
+  .tbr-btn.primary { background: var(--ux-accent); color: var(--ux-accent-ink); font-weight: 700 }
+  .tbr-btn.tonal { background: var(--tbr-tonal) }
+  .tbr-btn.quiet { padding: 0 12px }
+  .tbr-btn.danger { color: var(--ux-err) }
+  .tbr-btn.sm { min-height: 36px; padding: 0 14px; font-size: 13.5px }
+  .tbr-btn:active { filter: brightness(0.94) }
+  .tbr-btn:disabled { opacity: 0.45; cursor: default }
+  &.tb-pointer .tbr-btn:is(.quiet, .tonal):not(:disabled):hover { background: var(--nx-hover) }
+  &.tb-pointer .tbr-btn.tonal:not(:disabled):hover { background: color-mix(in srgb, var(--ux-accent) 22%, transparent) }
+  .tbr-link { display: inline; padding: 0; border: 0; background: none; color: var(--nx-accent-text); font: inherit; font-weight: 600; cursor: pointer }
+  button.tbr-icon-btn { width: 44px; height: 44px }
+  button.tbr-icon-btn.danger { color: var(--ux-err) }
+
+  /* ---------- Quiet parts: facts, the status line, summary and plain rows, Remove ---------- */
+  .tbr-facts { display: grid; gap: 3px; margin: 0 }
+  .tbr-facts p { margin: 0; color: var(--ux-muted); font-size: 14px; line-height: 20px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
+  .tbr-status { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: 12px; align-items: center; margin: 0; font-size: 15px; line-height: 20px; font-weight: 600 }
+  .tbr-status > svg { justify-self: center; color: var(--ux-ok) }
+  .tbr-status .tbr-link { font-size: 14px }
+  .tbr-group { display: grid; gap: 2px; margin-top: 6px }
+  .tbr-group > .ux-result-label { margin: 0 0 4px }
+  .tbr-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; min-height: 52px }
+  .tbr-summary > span { display: grid; gap: 2px; min-width: 0 }
+  .tbr-summary strong { font-size: 15px; line-height: 20px; font-weight: 600 }
+  .tbr-summary small { color: var(--ux-muted); font-size: 13px; line-height: 18px }
+  .tbr-summary > .tbr-btn { margin-right: -8px }
+  .tbr-rows { display: grid; margin: 0 0 0 -12px }
+  .tbr-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--nx-row-radius); background: transparent; color: var(--ux-ink); font: inherit; font-size: 15px; text-align: left; cursor: pointer }
+  .tbr-row > svg { color: var(--ux-muted) }
+  &.tb-pointer .tbr-row:hover { background: var(--nx-hover) }
+  .tbr-row:active { background: var(--nx-press) }
+  .tbr-version { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto auto; column-gap: 12px; align-items: center; min-height: 52px }
+  .tbr-version.in-use { grid-template-columns: 24px minmax(0, 1fr) }
+  .tbr-version > svg { justify-self: center; color: var(--ux-muted) }
+  .tbr-version.in-use > svg { color: var(--ux-ok) }
+  .tbr-version > span { display: grid; gap: 1px; min-width: 0 }
+  .tbr-version strong { font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums }
+  .tbr-version small { color: var(--ux-muted); font-size: 13px; line-height: 18px }
+  .tbr-remove { display: grid; justify-items: start; gap: 0; margin-top: 8px }
+  .tbr-remove > small { margin-top: -6px }
+  .tbr-remove > .tbr-btn { margin-left: -12px }
+  .tbr-remove > small { color: var(--ux-muted); font-size: 13px; line-height: 18px }
+
+  /* ---------- The last update (shared workspace card): the same raised section; its buttons text only ---------- */
+  .tb-flow .dts-last-update.failed { box-shadow: var(--tbr-shadow), inset 3px 0 0 var(--ux-err) }
+  .tb-flow .dts-last-head { gap: 14px; align-items: flex-start }
+  .tb-flow .dts-last-head .dts-tile { width: 24px; height: 22px; border: 0; border-radius: 0; background: transparent; color: var(--nx-accent-text) }
+  .tb-flow .dts-last-head strong { font-size: 16px; line-height: 22px; font-weight: 700 }
+  .tb-flow .dts-last-head small { font-size: 13px; line-height: 18px }
+  .tb-flow .dts-last-head .dtp-chip { display: none }
+  .tb-flow .dts-last-update > .dtp-progress { margin: 2px 0 0 38px }
+  .tb-flow .dts-last-actions { justify-content: flex-end; gap: 6px 8px; margin: 0 }
+  .tb-flow .dts-last-actions > .dtp-btn > svg { display: none }
+  .tb-flow .dts-last-actions > .dtp-btn { height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--tbr-tonal); color: var(--nx-accent-text); font-size: 14.5px; font-weight: 600 }
+  .tb-flow .dts-last-actions > .dtp-btn.primary { background: var(--ux-accent); color: var(--ux-accent-ink); font-weight: 700 }
+
+  /* ---------- Update report (shared workspace view): each changed roster is a raised section ending in Open; the roster check
+     that waits for the user is one too; the summary is a line of text ---------- */
+  .tb-flow .dts-report .dts-chips.report { margin: 10px 0 2px; gap: 2px 14px }
+  .tb-flow .dts-changed { gap: 12px }
+  .tb-flow .dts-changed-card, .tb-flow .dts-report .dtp-notice.accent:has(> .dtp-btn) { margin: 0 4px 0 -16px; padding: 14px 16px 12px; border: 0; border-radius: 16px; background: var(--tbr-raised); box-shadow: var(--tbr-shadow) }
+  .tb-flow .dts-changed-card header { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto auto; column-gap: 14px; align-items: center }
+  .tb-flow .dts-changed-card header > svg { justify-self: center }
+  .tb-flow .dts-changed-card header strong { font-size: 16px; line-height: 22px; font-weight: 700 }
+  .tb-flow .dts-changed-card ul { margin: 6px 0 0 38px; gap: 2px; color: var(--ux-ink); font-size: 14px; line-height: 20px }
+  .tb-flow .dts-changed-card header > .dtp-btn, .tb-flow .dts-report .dtp-notice.accent > .dtp-btn { height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--tbr-tonal); color: var(--nx-accent-text); font-size: 14.5px; font-weight: 600 }
+  .tb-flow .dts-report .dtp-notice.accent:has(> .dtp-btn) { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: 14px; align-items: center; color: var(--ux-ink) }
+  .tb-flow .dts-report .dtp-notice.accent:has(> .dtp-btn) > svg { justify-self: center; color: var(--nx-accent-text) }
+  .tb-flow .dts-report .dtp-notice.accent > .dtp-btn.primary { background: var(--ux-accent); color: var(--ux-accent-ink); font-weight: 700 }
+  .tb-flow .dts-report .dtp-btn > svg { display: none }
+  .tb-flow .dts-report .dtp-notice.accent:has(> .dtp-btn) { margin-top: 12px }
+
+  /* ---------- Add game data, Collection, Search GitHub: a row's action is an icon (an icon or a text, never both). The full action
+     stays the accessible name (Install …, Update …, … is installed). Install is the filled one; a running job keeps its words. ---------- */
+  .tb-flow .dts-listing > button.dtp-btn:has(> svg) { width: 44px; min-width: 44px; height: 44px; padding: 0; gap: 0; border: 0; border-radius: 999px; background: var(--tbr-tonal); color: var(--nx-accent-text); font-size: 0 }
+  .tb-flow .dts-listing > button.dtp-btn:has(> svg) > svg { width: 20px; height: 20px }
+  .tb-flow .dts-listing > button.dtp-btn[aria-label^="Install "] { background: var(--ux-accent); color: var(--ux-accent-ink) }
+  .tb-flow .dts-listing > button.dtp-btn.dts-quiet:has(> svg) { background: transparent; color: var(--ux-ok) }
+  &.tb-pointer .tb-flow .dts-listing > button.dtp-btn:has(> svg):not([aria-label^="Install "]):hover { background: var(--nx-hover) }
+
+  /* ---------- A3 Requirement check and Roster open: the action row at the foot of the sheet, the filled primary last; a secondary
+     is quiet text; buttons on a review line are the same shapes, compact ---------- */
+  .tbs-body .tbr-foot { position: sticky; bottom: -24px; z-index: 2; display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin: 2px -20px -24px; padding: 12px 20px 20px; background: linear-gradient(to bottom, transparent, var(--ux-bg) 14px) }
+  .tbr-foot > .tbr-btn.primary, .lyr-tablet .lyr-review-actions > .lyr-btn.primary { min-height: 48px; padding: 0 22px }
+  .lyr-tablet .lyr-review-actions { gap: 8px }
+  .lyr-tablet .lyr-review-actions > .lyr-btn { min-height: 48px; height: auto; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; box-shadow: none; color: var(--nx-accent-text); font-size: 15px; font-weight: 600 }
+  .lyr-tablet .lyr-review-actions > .lyr-btn.primary { background: var(--ux-accent); color: var(--ux-accent-ink); font-weight: 700 }
+  .lyr-tablet .lyr-review-line > .lyr-btn { min-height: 36px; height: auto; padding: 0 14px; border: 0; border-radius: 999px; background: var(--tbr-tonal); box-shadow: none; color: var(--nx-accent-text); font-size: 13.5px; font-weight: 600 }
+  .lyr-tablet .lyr-review-line > .lyr-btn.primary { background: var(--ux-accent); color: var(--ux-accent-ink); font-weight: 700 }
+  &.tb-pointer .lyr-tablet :is(.lyr-review-actions, .lyr-review-line) > .lyr-btn:not(.primary):hover { background: var(--nx-hover) }
+
+  /* ---------- A quieter favourite mark (R2-03 stars): a smaller, faint outline; the starred star small and filled; the Starred
+     heading is muted like the other group headings, its glyph in the accent ---------- */
+  .ws-star.touch:not(.on) { color: color-mix(in srgb, var(--ux-muted) 55%, transparent) }
+  .ws-star.touch svg { width: 16px; height: 16px; stroke-width: 1.7 }
+  .ws-starred-head { color: var(--ux-muted) !important }
+  .ws-starred-label svg { color: var(--nx-accent-text) }
+
+  /* ---------- An icon or a text, never both: the Rosters detail and the unit pane actions are icons (44 pt, the action as their
+     accessible name and hint); Open roster, Continue roster and Update to … are words only ---------- */
+  .tb-nx-actions { gap: 4px }
+  .tb-nx-actions .tb-primary { margin-right: 12px }
+  .tb-nx-actions .ux-job-btn.tbr-icon-act, .tbe .tbe-nx-detail .tbe-unit-actions .ux-job-btn.tbr-icon-act { display: inline-grid; place-items: center; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--nx-accent-text) }
+  .tb-nx-actions .ux-job-btn.tbr-icon-act.destructive, .tbe .tbe-nx-detail .tbe-unit-actions .ux-job-btn.tbr-icon-act.destructive { color: var(--ux-err) }
+  .tbe .tbe-nx-detail .tbe-unit-actions .ux-job-btn.tbr-icon-act:disabled { color: var(--ux-muted) }
+  &.tb-pointer :is(.tb-nx-actions, .tbe-unit-actions) .ux-job-btn.tbr-icon-act:not(:disabled):hover { background: var(--nx-hover) }
+  :is(.tb-nx-actions, .tbe-unit-actions) .ux-job-btn.tbr-icon-act:not(:disabled):active { background: var(--nx-press) }
+  .tbe-nx-detail .tbe-unit-actions.tbr-icon-acts { gap: 4px; margin-left: -10px }
+}
+:root[data-look="next"] .tb-app:not(.duo-app) .tb-select-foot .ux-job-btn > svg { display: none }

@@ -102,6 +102,7 @@ export const workflowScreens: Array<{ id: WorkflowScreen; label: string }> = [
   { id: "desktop-lookup-1-0", label: "Desktop · Lookup 1.0" },
   { id: "desktop-lookup-1-0-force", label: "Desktop · Lookup 1.0 · Force" },
   { id: "desktop-tools", label: "Desktop · Tools" },
+  { id: "desktop-dice-simulator", label: "Desktop · Tools · Dice simulator (Next)" },
   { id: "desktop-library", label: "Desktop · Library" },
   { id: "desktop-sources", label: "Desktop · Sources" },
   { id: "desktop-settings", label: "Desktop · Settings" },
@@ -273,7 +274,7 @@ export function workflowToPrototypeScreen(screen: WorkflowScreen): PrototypeScre
   if (screen.startsWith("tablet-")) return "library"; // every other tablet screen is a page or a state of one
   if (screen.startsWith("duo-")) return "library"; // Foldable screens: a pose, a page and a state (DuoWorkbench)
   if (screen === "tablet-home" || screen === "tablet-rosters" || screen === "tablet-lookup" || screen === "tablet-tools" || screen === "tablet-library" || screen === "tablet-sources" || screen === "tablet-settings") return "library";
-  if (screen === "desktop-tools" || screen === "desktop-library") return "library";
+  if (screen === "desktop-tools" || screen === "desktop-library" || screen === "desktop-dice-simulator") return "library";
   if (screen === "desktop-welcome" || screen === "desktop-welcome-windows") return "library";
   if (screen === "desktop-editor" || screen.startsWith("desktop-editor-")) return "overview";
   if (screen === "desktop-rosters") return "library";

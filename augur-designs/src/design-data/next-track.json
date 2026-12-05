@@ -87,10 +87,40 @@
       "platforms": [
         "tablet"
       ],
-      "summary": "The open lists look on the tablet screens the first sweeps left partial: Export and Import result sheets, Lookup loading, failure, entry lists and layout key, Tools and Library, Sources update report, collection and jobs panel, collection link sheets and the large-text over-list detail lose their boxes, dividers and pills (Next styles in next-tablet.css; floating sheets keep their box).",
+      "summary": "The open lists look on the tablet screens the first sweeps left partial: Export and Import result sheets, Lookup loading, failure, entry lists and layout key, Tools and Library, Sources update report, collection and jobs panel, collection link sheets and the large-text over-list detail lose their boxes, dividers and pills (Next styles in next-tablet.css; floating sheets keep their box). Tablet redraw (user feedback 2026-12-03 on the phone, carried to the tablet; next-tablet-redraw.css, TabletRaised.tsx): source detail and update report with less on the page (a status that asks for an action is one quietly raised section with its action row, facts as plain lines); the A3 Requirement check and Roster open end with an action row at the foot; an icon or a text, never both (collection row actions, Rosters detail, unit pane); a quieter favourite star.",
       "source": "User 2026-12-02: make the remaining screens nicer",
       "open": {
         "tablet": "tablet-editor-import-result"
+      }
+    },
+    {
+      "id": "open-look-desktop-sweep",
+      "title": "Open look · desktop, remaining screens",
+      "kind": "look",
+      "status": "proposal",
+      "platforms": [
+        "desktop"
+      ],
+      "summary": "The open lists look on the desktop screens the approved open lists look and unit panel had not reached: Welcome's recent rosters as open rows, dialogs without inner rules (Export file panel open, collection link choices as open rows, the guide in sentence case), starred choice rows open, Lookup group heads, tags, loading rows, entry lists, tables and layout key without boxes, dividers, bands or pills, Tools and Library open, secondary buttons as quiet filled shapes, weights 400/600/700 (Next styles in the last block of next-desktop.css; dialogs keep their box; the docked unit panel, the page panel's corner and the title bar stay as approved). Desktop redraw (user feedback 2026-12-03, following the phone redraw): source detail, update report and the Sources update banner with less on the page (a status that asks for an action is one quietly raised section with its action row at its right end; facts as plain lines; versions one row each), buttons show an icon or a text but never both (collection row actions are icons), a quieter favourite star, and the A3 Roster open and Requirement check action rows redrawn; markup in DesktopNext.tsx and the Next branches of DesktopPages.tsx and DesktopSourceFlows.tsx, desktop-only through a DesktopFrame context.",
+      "source": "User 2026-12-05: carry the phone improvements to tablet and desktop",
+      "open": {
+        "desktop": "desktop-welcome"
+      }
+    },
+    {
+      "id": "desktop-dice-simulator",
+      "title": "Dice simulator · desktop",
+      "kind": "screen",
+      "status": "proposal",
+      "platforms": [
+        "desktop"
+      ],
+      "screen": "desktop-dice-simulator",
+      "variantOf": "desktop-tools",
+      "summary": "The Dice simulator redesign on the desktop, in the phone redesign's structure (pool of three controls, a roll as the successes headline with the dice highest first and a count per face, Reroll n misses as its own action, recent rolls roll again) laid out side by side: the pool on the left with Roll at its foot (Space; R rerolls, arrow keys change the dice), the result in the middle at full size, recent rolls on the right. Shown beside Tools (still Coming soon on the desktop).",
+      "source": "User phone review 2026-12-03 (a real redesign) and 2026-12-05 (horizontal space is cheap on the desktop)",
+      "open": {
+        "desktop": "desktop-dice-simulator"
       }
     },
     {

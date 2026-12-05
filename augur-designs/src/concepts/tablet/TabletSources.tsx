@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { AlertTriangle, ArrowUpCircle, Check, CheckSquare, ChevronRight, Database, ExternalLink, FileArchive, FolderOpen, Github, Layers3, Link2, Plus, RefreshCcw, Search, Trash2, X } from 'lucide-react';
+import { AlertTriangle, ArrowUpCircle, Check, CheckSquare, ChevronRight, CircleCheck, Database, History, ExternalLink, FileArchive, FolderOpen, Github, Layers3, Link2, Plus, RefreshCcw, Search, Trash2, X } from 'lucide-react';
 import { ADD_DATA_SUB, ADD_FROM_LINK, INSTALL_FILE, NO_DATA } from '../workspace/CollectionLinks';
 import { Chip as MobileChip } from '../ux/uxShared'; // the mobile chip; the workspace Chip (dtp-chip) is not used here, see MOBILE-PIECES.md
 import { jobPercent } from '../workspace/Jobs';
@@ -11,6 +11,8 @@ import { HintButton } from './TabletHint';
 import { EmptyState, Facts, ListDetail, Row, WorkspaceScope, plural, sourceStatus, Progress, type SessionProps } from './TabletPieces';
 import { TabletToolbar, type ToolbarAction } from './TabletToolbar';
 import type { TabletPage } from './TabletRail';
+import { useTabletNextLook } from './tabletEnv';
+import { TbrButton, TbrFacts, TbrSection } from './TabletRaised';
 
 // Sources (T2b): installed game data as list + detail, in-page progress controls and requested jobs details, and the add flows.
 // The update report, collection pages and GitHub search are the workspace flows of the desktop, drawn with touch-size
@@ -20,6 +22,7 @@ import type { TabletPage } from './TabletRail';
 export function TabletSources({ env, notify, session, onPage, onOpenRoster }: SessionProps & { onPage: (page: TabletPage) => void; onOpenRoster: (name: string) => void }) {
   const { jobs, sourceDetail, setSourceDetail, setJobsOpen, light, advancedInstall } = session;
   const { sources, setSources } = jobs;
+  const nextLook = useTabletNextLook(env);
   const [open, setOpen] = useState(sourceDetail !== undefined);
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [link, setLink] = useState('');
@@ -150,12 +153,54 @@ export function TabletSources({ env, notify, session, onPage, onOpenRoster }: Se
     </>;
   };
 
+  // Next (tablet redraw, user feedback 2026-12-03: the open source detail was noisy, labels and actions all over the page):
+  // a status that asks for an action is one raised section with its action row; the facts are a few plain lines; the
+  // factions are one summary line; versions and rosters are plain rows; Remove is a red text action. Text-only buttons.
+  const removeSource = (s: SourceInfo) => { if (!confirmRemove) return setConfirmRemove(true); setSources(l => l.filter(x => x.id !== s.id)); go(sources.find(x => x.id !== s.id)?.id ?? 'add'); notify(`${s.name} removed`); };
+  const sourcePaneNext = (s: SourceInfo) => {
+    const pct = progress[s.id];
+    const checkNow = <button type="button" className="tbr-link" onClick={() => notify('Checked for updates. Nothing new.')}>Check now</button>;
+    const upToDate = !s.next && s.status === 'ready' && pct === undefined && !s.fromFile;
+    const facts: ReactNode[] = s.fromFile
+      ? [<>Installed {s.installed} · {s.size} · {plural(s.documents, 'data file')}</>, <>Files are not checked for updates. Import a newer file to replace it.</>]
+      : [<>Version {s.version} · changed upstream {s.upstream}</>, <>Installed {s.installed} · {s.size} · {plural(s.documents, 'data file')}</>, upToDate ? null : <>Checked {s.checked} · {checkNow}</>].filter(Boolean);
+    return <div className="tbr-pane">
+      <div className="tb-detail-title"><span><h2>{s.name}</h2><small>{s.fromFile ? 'Installed from a file' : s.repo}</small></span></div>
+      {s.next && pct === undefined && <TbrSection label="Update available" icon={<ArrowUpCircle size={20} />} title={<>Update available · {s.version} → {s.next}</>} sub={`Changed upstream ${s.upstream}`}
+        actions={<><TbrButton tone="quiet" onClick={() => notify('Opens the repository in your browser')}>View on GitHub</TbrButton><TbrButton tone="primary" onClick={() => update([s.id])}>Update</TbrButton></>}>
+        <p className="tbr-text"><b>+2</b> units added · <b>~5</b> costs changed · <b>−1</b> rule removed</p>
+      </TbrSection>}
+      {pct !== undefined && <TbrSection label="Updating" icon={<RefreshCcw size={20} />} title={`Updating to ${s.next}`} sub={`Downloading and checking data · ${pct}%`} actions={<TbrButton onClick={openJobs}>Show progress</TbrButton>}><Progress percent={pct} /></TbrSection>}
+      <WorkspaceScope light={light}><div className="tb-flow"><LastUpdateCard source={s} {...flow} /></div></WorkspaceScope>
+      {s.status === 'review' && <p className="tb-note warn"><AlertTriangle size={15} /><span><strong>3 import warnings</strong>Some entries reference missing data. Rosters still open; affected entries are marked.</span></p>}
+      {upToDate && <p className="tbr-status"><CircleCheck size={18} aria-hidden="true" /><span>Up to date · checked {s.checked}</span>{checkNow}</p>}
+      <TbrFacts lines={facts} />
+      {s.kept?.length ? <div className="tbr-group"><span className="ux-result-label">Versions</span>
+        <div className="tbr-version in-use"><CircleCheck size={18} aria-hidden="true" /><span><strong>{s.version}</strong><small>In use</small></span></div>
+        {s.kept.map(v => <div className="tbr-version" key={v}><History size={18} aria-hidden="true" /><span><strong>{v}</strong><small>Kept · 12.8 MB</small></span>
+          <TbrButton small label={`Switch to ${v}`} onClick={() => notify(`Switched to ${v}`)}>Switch</TbrButton>
+          <HintButton hint={`Delete ${v}`} aria-label={`Delete ${v}`} input={env.input} side="top" className="tb-icon-btn tbr-icon-btn danger" onClick={() => notify(`${v} deleted`)}><Trash2 size={18} /></HintButton></div>)}
+      </div> : null}
+      <div className="tbr-group">
+        <div className="tbr-summary"><span><strong>Factions · {s.factions.length}</strong><small>{s.factions.join(', ')}</small></span><TbrButton tone="quiet" onClick={() => notify('Choose more factions to install')}>Install more</TbrButton></div>
+      </div>
+      <div className="tbr-group"><span className="ux-result-label">Rosters using it{s.rosters.length ? ` · ${s.rosters.length}` : ''}</span>
+        {s.rosters.length ? <div className="tbr-rows">{s.rosters.map(r => <button key={r} type="button" className="tbr-row" aria-label={`Open ${r}`} onClick={() => openRoster(r)}><span>{r}</span><ChevronRight size={16} aria-hidden="true" /></button>)}</div> : <p className="tb-muted">No rosters use this source yet.</p>}
+      </div>
+      <div className="tbr-remove">
+        <TbrButton tone="quiet" danger onClick={() => removeSource(s)}>{confirmRemove ? 'Remove for good?' : `Remove ${s.name}`}</TbrButton>
+        <small>{s.rosters.length ? `${plural(s.rosters.length, 'roster')} will open read-only.` : 'No rosters are affected.'} Frees {s.size}.</small>
+      </div>
+      <WorkspaceScope light={light}><div className="tb-flow"><LastUpdateStates source={s} jobs={jobs} /></div></WorkspaceScope>
+    </div>;
+  };
+
   const flowPane = (node: ReactNode) => <WorkspaceScope light={light}><div className="tb-flow">{node}</div></WorkspaceScope>;
   const pane = detail === 'add' ? addPane
     : detail === 'github' ? flowPane(<GitHubSearchView jobs={jobs} go={go} onOpenJobs={openJobs} />)
       : detail.startsWith('collection:') ? flowPane(<CollectionView key={detail} pageId={detail.slice(11)} {...flow} />)
         : detail.startsWith('report:') ? flowPane(<UpdateReportView key={detail} sourceId={flowSourceId(detail)} onOpenRoster={openRoster} {...flow} />)
-          : selected ? sourcePane(selected) : addPane;
+          : selected ? (nextLook ? sourcePaneNext(selected) : sourcePane(selected)) : addPane;
 
   // DEC-050: no title row, toolbar note or "Installed" heading; the count and "Everything works offline" sit in the list
   // foot (as Rosters'). TFB-008: both panes start right under the top row, so their tops align.

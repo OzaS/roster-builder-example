@@ -623,10 +623,11 @@ function UnitDetail({ unit, env, force, faction, total, issue, readOnly, separat
       <strong>{cost}<small> pts</small></strong>
     </div>
     <p className="tbe-nx-context">{unit.role} · {force.name} · {share}% of roster</p>
-    <div className="tbe-unit-actions">
-      <HintButton hint={readOnly ? 'Read-only roster' : 'Give this unit a name of its own (empty restores the entry name)'} input={env.input} side="bottom" wrapClassName="start" className="ux-job-btn" disabled={readOnly} onClick={onRename}><Pencil size={17} />Rename</HintButton>
-      <HintButton hint={readOnly ? 'Read-only roster' : 'Add a copy of this unit to the same force'} input={env.input} side="bottom" className="ux-job-btn" disabled={readOnly} onClick={onDuplicate}><Copy size={17} />Duplicate</HintButton>
-      <HintButton hint={readOnly ? 'Read-only roster' : 'Remove this unit (Undo brings it back)'} input={env.input} side="bottom" className="ux-job-btn destructive" disabled={readOnly} onClick={onRemove}><Trash2 size={17} />Remove</HintButton>
+    {/* Tablet redraw (user 2026-12-03): an icon or a text, never both; the unit actions are icons named by their action. */}
+    <div className="tbe-unit-actions tbr-icon-acts" role="toolbar" aria-label={`Actions for ${unitName(unit)}`}>
+      <HintButton hint={readOnly ? 'Read-only roster' : 'Rename: give this unit a name of its own (empty restores the entry name)'} aria-label="Rename" input={env.input} side="bottom" wrapClassName="start" className="ux-job-btn tbr-icon-act" disabled={readOnly} onClick={onRename}><Pencil size={20} /></HintButton>
+      <HintButton hint={readOnly ? 'Read-only roster' : 'Duplicate: add a copy of this unit to the same force'} aria-label="Duplicate" input={env.input} side="bottom" className="ux-job-btn tbr-icon-act" disabled={readOnly} onClick={onDuplicate}><Copy size={20} /></HintButton>
+      <HintButton hint={readOnly ? 'Read-only roster' : 'Remove this unit (Undo brings it back)'} aria-label="Remove" input={env.input} side="bottom" className="ux-job-btn destructive tbr-icon-act" disabled={readOnly} onClick={onRemove}><Trash2 size={20} /></HintButton>
     </div>
     {issue && <div className="ux-5a-notice tbe-unit-issue" role="status"><AlertTriangle size={18} /><span><strong>{issue.text}</strong><small>{issue.where}</small></span></div>}
     <div className="ux-5b-tabs" role="tablist" aria-label="Unit view">{(['options', 'profile'] as const).map(id => <button type="button" role="tab" key={id} aria-selected={tab === id} onClick={() => setTab(id)}>{id === 'options' ? 'Options' : 'Profile'}</button>)}</div>

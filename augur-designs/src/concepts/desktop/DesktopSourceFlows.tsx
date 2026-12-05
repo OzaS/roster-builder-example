@@ -5,6 +5,7 @@ import { jobPercent, type WorkspaceJobs } from '../workspace/Jobs';
 import type { Notify } from '../workspace/Toasts';
 import { Chip, type ChipTone } from '../workspace/Primitives';
 import { DATA_REPO, DATA_SEARCH, DESKTOP_GUIDE_GROUPS, EXAMPLE_SEARCH_SYSTEM, FINDING, FOUND_COLLECTION, GUIDE, GUIDE_KINDS_TITLE, DESKTOP_GUIDE_NO_COLLECTION, GuideKinds, GuideGroups, INSTALL_FILE, LINK_HELPER, LINK_LABEL, LINK_SAMPLES, NOTHING_FOUND, PASTE_LINK, SEVERAL, SEVERAL_COLLECTIONS, dataSearchQuery, foundIn, type FoundIn, type RepoCollection } from '../workspace/CollectionLinks';
+import { NxdSection, useDesktopNext } from './DesktopNext';
 import './desktop-sources.css';
 import './desktop-links.css';
 
@@ -62,6 +63,14 @@ const liveJob = (jobs: WorkspaceJobs, id: string) => jobs.jobs.find(j => j.sourc
 function ListingAction({ listing, jobs, go, onOpenJobs }: { listing: Listing; jobs: WorkspaceJobs; go: Go; onOpenJobs: () => void }) {
   const installed = jobs.sources.find(s => s.id === listing.id);
   const live = liveJob(jobs, listing.id);
+  const nx = useDesktopNext();
+  // Next, desktop (user 2026-12-03: a button shows an icon or a text, never both): the row's action is an icon with the full
+  // action as its accessible name and tooltip; a running job shows its percentage as text.
+  if (nx && !live) {
+    if (installed?.next) return <button className="dtp-icon nxd-row-icon accent" aria-label={`Update ${listing.name}`} title={`Update ${listing.name}`} onClick={() => { jobs.startUpdate([listing.id]); onOpenJobs(); }}><ArrowUpCircle size={16} /></button>;
+    if (installed) return <button className="dtp-icon nxd-row-icon ok" aria-label={`${listing.name} is installed. Show it`} title="Installed · show the installed source" onClick={() => go(listing.id)}><Check size={16} /></button>;
+    return <button className="dtp-icon nxd-row-icon accent" aria-label={`Install ${listing.name}`} title={`Install ${listing.name}`} onClick={() => { jobs.startInstall({ id: listing.id, name: listing.name, factions: listing.factions, size: listing.size }); onOpenJobs(); }}><ArrowDownToLine size={16} /></button>;
+  }
   if (live) return <button className={`dtp-btn small ${live.status === 'needs-you' ? 'primary' : ''}`} title="Show installs and updates" onClick={onOpenJobs}>{live.status === 'needs-you' ? 'Choose factions' : `${live.kind === 'update' ? 'Updating' : 'Installing'} ${jobPercent(live)}%`}</button>;
   if (installed?.next) return <button className="dtp-btn small" aria-label={`Update ${listing.name}`} onClick={() => { jobs.startUpdate([listing.id]); onOpenJobs(); }}><ArrowUpCircle size={13} />Update</button>;
   if (installed) return <button className="dtp-btn small dts-quiet" aria-label={`${listing.name} is installed. Show it`} title="Show the installed source" onClick={() => go(listing.id)}><Check size={13} />Installed</button>;
@@ -175,6 +184,8 @@ export function useRosterChecks(jobs: WorkspaceJobs, notify: Notify, go: Go) {
 /** Source detail: when the last update finished and where its roster check stands. */
 export function LastUpdateCard({ source, jobs, notify, go }: { source: SourceInfo; jobs: WorkspaceJobs; notify: Notify; go: Go }) {
   const u = source.lastUpdate;
+  const nx = useDesktopNext();
+  if (nx && u) return <LastUpdateSectionNx source={source} jobs={jobs} notify={notify} go={go} />;
   if (!u) return null;
   const total = source.rosters.length;
   const phase = phaseOf(source);
@@ -239,6 +250,8 @@ function DataChangesView({ changes }: { changes: DataChanges }) {
 /** Update report in the detail pane: roster check results and the data changes of the last update. */
 export function UpdateReportView({ sourceId, jobs, notify, go, onOpenRoster }: { sourceId: string; jobs: WorkspaceJobs; notify: Notify; go: Go; onOpenRoster?: (name: string) => void }) {
   const source = jobs.sources.find(s => s.id === sourceId);
+  const nx = useDesktopNext();
+  if (nx && source?.lastUpdate) return <UpdateReportNx source={source} jobs={jobs} notify={notify} go={go} onOpenRoster={onOpenRoster} />;
   if (!source?.lastUpdate) return <section className="dtp-card dtp-detail dts-flow" aria-label="Update report">
     <BackButton label={source?.name ?? 'Add game data'} onClick={() => go(source?.id ?? 'add')} />
     <div className="dtp-empty"><FileText size={22} /><strong>This update report is no longer available</strong><p>Reports are kept for the last update of each source.</p></div>
@@ -280,6 +293,79 @@ export function UpdateReportView({ sourceId, jobs, notify, go, onOpenRoster }: {
     </div>
     <LastUpdateStates source={source} jobs={jobs} />
   </section>;
+}
+
+/* ------------- Next, desktop redraw: the last update and the update report (user 2026-12-03) ------------- */
+// The phone run's direction: a status that asks for an action is one raised section with its action row; a section's only,
+// non-committing action (View report, Open roster) is tonal; the counts are one line of text; data changes are plain lists.
+
+/** The last update as a raised section: what was updated, where the roster check stands, its actions at the right end. */
+function LastUpdateSectionNx({ source, jobs, notify, go }: { source: SourceInfo; jobs: WorkspaceJobs; notify: Notify; go: Go }) {
+  const u = source.lastUpdate!;
+  const total = source.rosters.length;
+  const phase = phaseOf(source);
+  const changed = checkResults(source).filter(r => r.status !== 'unchanged').length;
+  const line = phase === 'none' ? 'No roster uses this data.'
+    : phase === 'checking' ? `Checking rosters · ${u.done} of ${total}`
+      : phase === 'done' ? `${plural(total, 'roster')} checked: ${total - changed} unchanged, ${changed} changed`
+        : `${plural(phase === 'cancelled' ? total - u.done : total, 'roster')} not checked yet`;
+  const check = phase === 'not-checked' || phase === 'failed' || phase === 'cancelled';
+  const report = <button className={`dtp-btn ${check || phase === 'checking' ? 'nxd-quiet' : 'nxd-tonal'}`} onClick={() => go(`report:${source.id}`)}>View report</button>;
+  return <NxdSection icon={<History size={18} />} tone={phase === 'failed' ? 'err' : phase === 'done' && changed > 0 ? 'warn' : 'accent'} title={`Updated ${u.when} from ${u.from} to ${u.to}`} sub={line} live={phase === 'checking'}
+    actions={<>{phase === 'checking' && <button className="dtp-btn nxd-quiet" onClick={() => cancelCheck(jobs, source, notify)}>Cancel</button>}{report}{check && <button className="dtp-btn primary" onClick={() => startCheck(jobs, source.id)}>Check rosters</button>}</>}>
+    {phase === 'checking' ? <i className="dtp-progress" role="progressbar" aria-label="Roster check" aria-valuemin={0} aria-valuemax={total} aria-valuenow={u.done}><em style={{ width: `${total ? u.done / total * 100 : 0}%` }} /></i> : null}
+    {phase === 'failed' ? <p className="nxd-sec-text err">The roster check stopped: a roster file could not be read.</p> : null}
+  </NxdSection>;
+}
+
+/** Update report, Next: one summary line, each changed roster as a raised section ending in Open roster, the rest open rows. */
+function UpdateReportNx({ source, jobs, notify, go, onOpenRoster }: { source: SourceInfo; jobs: WorkspaceJobs; notify: Notify; go: Go; onOpenRoster?: (name: string) => void }) {
+  const u = source.lastUpdate!;
+  const total = source.rosters.length;
+  const phase = phaseOf(source);
+  const results = checkResults(source);
+  const changed = results.filter(r => r.status !== 'unchanged');
+  const unchanged = results.filter(r => r.status === 'unchanged');
+  const removed = results.filter(r => r.status === 'faction-removed').length;
+  const open = (name: string) => onOpenRoster ? onOpenRoster(name) : notify(`Opens “${name}” in a tab`);
+  const changes = dataChanges[source.id] ?? { added: [], changed: [], removed: [] };
+  return <section className="dtp-card dtp-detail dts-flow dts-report nxd-report" aria-label={`Update report for ${source.name}`}>
+    <BackButton label={source.name} onClick={() => go(source.id)} />
+    <span className="dtp-eyebrow">Update report</span>
+    <h2>{source.name} <span className="dts-versions">{u.from} → {u.to}</span></h2>
+    <p className="dtp-muted">Updated {u.when} · {source.repo}</p>
+    {results.length > 0 && <p className="nxd-summary">{plural(results.length, 'roster')}: {changed.length - removed > 0 ? <b className="warn">{changed.length - removed} changed</b> : '0 changed'}{removed > 0 && <>, <b className="err">{removed} faction removed</b></>}, {unchanged.length} unchanged</p>}
+    {phase === 'none' && <p className="nxd-state"><Layers3 size={16} aria-hidden="true" /><span><strong>No roster uses this data</strong> · There is nothing to check. The data changes are below.</span></p>}
+    {phase === 'checking' && <NxdSection icon={<LoaderCircle size={18} className="dt-spin" />} title={`Checking rosters · ${u.done} of ${total}`} sub="Each roster is evaluated on the new data." live actions={<button className="dtp-btn nxd-quiet" onClick={() => cancelCheck(jobs, source, notify)}>Cancel</button>}><i className="dtp-progress"><em style={{ width: `${total ? u.done / total * 100 : 0}%` }} /></i></NxdSection>}
+    {(phase === 'not-checked' || phase === 'cancelled') && <NxdSection icon={<ListChecks size={18} />} title="The rosters have not been checked against the new data yet" sub={`${phase === 'cancelled' ? `Stopped after ${u.done} of ${total}. ` : ''}The check finds removed entries, changed totals and new errors in ${plural(total, 'roster')}.`} actions={<button className="dtp-btn primary" onClick={() => startCheck(jobs, source.id)}>Check rosters</button>} />}
+    {phase === 'failed' && <NxdSection icon={<OctagonAlert size={18} />} tone="err" title="The roster check stopped" sub="A roster file could not be read. Check again; the rosters stay as they are." actions={<button className="dtp-btn primary" onClick={() => startCheck(jobs, source.id)}>Check again</button>} />}
+    {phase === 'done' && !changed.length && <p className="nxd-state ok"><Check size={16} aria-hidden="true" /><span><strong>No rosters changed</strong> · Every roster has the same entries, totals and errors with the new data.</span></p>}
+    <div className="dts-report-grid nxd-report-grid">
+      {results.length > 0 && <div>
+        {changed.length > 0 && <div className="nxd-group"><h3>Changed rosters</h3>{changed.map(r => <NxdSection key={r.name} icon={r.status === 'faction-removed' ? <OctagonAlert size={18} /> : <AlertTriangle size={18} />} tone={r.status === 'faction-removed' ? 'err' : 'warn'} title={r.name} sub={r.status === 'faction-removed' ? 'Faction removed · opens read-only' : 'Changed by the update'}
+          actions={<button className="dtp-btn nxd-tonal" aria-label={`Open ${r.name}`} onClick={() => open(r.name)}>Open roster</button>}>
+          {r.lines.length > 0 ? <ul className="nxd-sec-list">{r.lines.map(line => <li key={line}>{line}</li>)}</ul> : null}
+        </NxdSection>)}</div>}
+        {unchanged.length > 0 && <div className="nxd-group"><h3>Unchanged rosters</h3><div className="dtp-links">{unchanged.map(r => <button key={r.name} aria-label={`Open ${r.name}`} onClick={() => open(r.name)}><Layers3 size={14} />{r.name}<ChevronRight size={14} /></button>)}</div></div>}
+      </div>}
+      <div className="nxd-group"><h3>Data changes</h3><DataChangesNx changes={changes} /></div>
+    </div>
+    <LastUpdateStates source={source} jobs={jobs} />
+  </section>;
+}
+
+/** Data changes, Next: the counts as one line, then each group as a plain list (no count boxes, no list boxes). */
+function DataChangesNx({ changes }: { changes: DataChanges }) {
+  const [all, setAll] = useState(false);
+  const groups = [{ label: 'Added', sign: '+', items: changes.added }, { label: 'Changed', sign: '~', items: changes.changed }, { label: 'Removed', sign: '−', items: changes.removed }];
+  const count = groups.reduce((n, g) => n + g.items.length, 0);
+  const hidden = groups.reduce((n, g) => n + Math.max(0, g.items.length - 3), 0);
+  if (!count) return <p className="dtp-muted">No data files changed.</p>;
+  return <div className="nxd-changes">
+    <p className="nxd-summary">{groups.map((g, i) => <span key={g.label}>{i ? ' · ' : ''}<b>{g.sign}{g.items.length}</b> {g.label.toLowerCase()}</span>)}</p>
+    {groups.filter(g => g.items.length).map(g => <div key={g.label} className="nxd-change-group"><h4>{g.label}</h4><ul>{(all ? g.items : g.items.slice(0, 3)).map(item => <li key={item}>{item}</li>)}</ul></div>)}
+    {hidden > 0 && <button className="nxd-link" aria-expanded={all} onClick={() => setAll(v => !v)}>{all ? 'Show fewer' : `Show all ${count}`}</button>}
+  </div>;
 }
 
 /* ---------------------- Add game data: collections ---------------------- */

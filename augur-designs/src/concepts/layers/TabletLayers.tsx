@@ -8,6 +8,8 @@ import { TabletToolbar, type ToolbarAction } from '../tablet/TabletToolbar';
 import { ADDONS, BASE, PROBLEM_ADDONS, PROBLEM_VARIANTS, REVIEW_ROSTER, UPDATED_VARIANTS, VARIANTS, type Layer } from './layersData';
 import { InstallCheck, InstallSource, LayerGroups, OrderEditor, REVIEW_TITLE, RosterLayers, RosterReview, StackProblems, TestMark, UpdateImpact, checkAction } from './LayersParts';
 import type { LayerState } from './layerScreens';
+import { useTabletNextLook } from '../tablet/tabletEnv';
+import { TbrButton } from '../tablet/TabletRaised';
 
 // A3 on the tablet (Next track, Proposal): Sources list and detail. The list shows each base's layers under it; the detail
 // manages them (groups, switches, Edit order). Installing, the requirement check, the base update and the roster open review
@@ -18,6 +20,9 @@ const glyph = (l: Layer) => l.purpose === 'locale' ? <Languages size={14} /> : l
 export function TabletLayers({ env, notify, state }: SessionProps & { state: LayerState }) {
   const [view, setView] = useState<LayerState>(state);
   const [open, setOpen] = useState(true);
+  // Next (tablet redraw, user feedback 2026-12-03 "the action row looks odd"): the requirement check ends with an action row at
+  // the foot of the sheet, the filled primary at the trailing end; the header keeps Cancel and the title.
+  const next = useTabletNextLook(env);
   const toBase = () => setView('base');
   const problems = view === 'problems';
   const after = view === 'after-update';
@@ -60,6 +65,7 @@ export function TabletLayers({ env, notify, state }: SessionProps & { state: Lay
 
   const check = view === 'check-fits' ? 'fits' : view === 'check-needs' ? 'needs' : view === 'check-rules' ? 'changes-rules' : null;
   const checkLabel = check ? checkAction(check) : undefined;
+  const checkDone = () => { toBase(); notify(check === 'fits' ? 'House rules: Skirmish added and on' : `Updating ${BASE.title}…`); };
   return <div className="tb-page lyr-tablet-page">
     <TabletToolbar title="Sources" search={search} actions={actions} input={env.input} />
     <ListDetail env={env} label="Installed sources" open={open} onClose={() => setOpen(false)} list={list} detail={detail} />
@@ -67,8 +73,9 @@ export function TabletLayers({ env, notify, state }: SessionProps & { state: Lay
       <InstallSource platform="tablet" onFile={() => setView('check-fits')} onLink={() => setView('check-needs')} />
     </TabletSheet> : null}
     {check ? <TabletSheet title={check === 'changes-rules' ? 'Can’t add this file' : `Add to ${BASE.title}?`} sub={check === 'changes-rules' ? undefined : 'Requirement check'} cancelLabel={check === 'changes-rules' ? 'Close' : 'Cancel'} onClose={toBase}
-      action={checkLabel ? { label: checkLabel, onClick: () => { toBase(); notify(check === 'fits' ? 'House rules: Skirmish added and on' : `Updating ${BASE.title}…`); } } : undefined}>
+      action={checkLabel && !next ? { label: checkLabel, onClick: checkDone } : undefined}>
       <InstallCheck platform="tablet" state={check} hideActions />
+      {next && checkLabel ? <div className="tbr-foot"><TbrButton tone="primary" onClick={checkDone}>{checkLabel}</TbrButton></div> : null}
     </TabletSheet> : null}
     {view === 'base-update' ? <TabletSheet title={`Update ${BASE.title} to ${BASE.next}?`} sub="Changed upstream Oct 19" cancelLabel="Not now" onClose={toBase} action={{ label: 'Update', onClick: () => setView('after-update') }}>
       <UpdateImpact platform="tablet" />
