@@ -371,3 +371,111 @@
   .dt-group-heading > span { font-weight: 500 }
   .dte-unit-row { margin-left: 14px }
 }
+
+/* ============================== remaining screens (Proposal "open-look-desktop-sweep", 2026-12-05) ============================== */
+/* The open look carried to the desktop screens the approved open lists look and unit panel had not reached, as the phone and
+   tablet sweeps did (gallery PR #73): groups lose boxes, dividers and pills; notices are a soft tint; tables keep their row lines
+   without an outer box or header band; weights 400 / 600 / 700; no uppercase micro-labels; nothing under 12 px. The docked unit
+   panel, the page panel's smaller corner, the title bar, the catalogue limit chip and the tree's force rule stay as approved. */
+:root[data-look="next"] .dt-app:not(.tb-shim) {
+  /* Buttons: a secondary is a quiet filled shape, no outline (the primary keeps its fill); labels 600. */
+  .dtp-btn { font-weight: 600 }
+  .dtp-btn:not(.primary):not(.confirm):not(.dts-link) { border-color: transparent; background: var(--nxd-hover) }
+  .dtp-btn:not(.primary):not(.confirm):not(.dts-link):hover:not(:disabled) { background: var(--nxd-press) }
+  .dtp-btn:not(.primary):not(.confirm):disabled { background: transparent }
+  .dtp-btn.danger:not(.confirm) { color: var(--ux-err) }
+  .dtp-btn.dts-quiet, .dtp-btn.dts-quiet:hover { background: transparent }
+  .dts-text-btn, .dts-field-label { font-weight: 600 }
+  /* Gallery preview-state buttons keep their own look (they are not part of the design). */
+  .dts-preview .dtp-btn, .dts-preview button { font-weight: inherit }
+
+  /* Weights and sizes: 400 / 600 / 700, nothing under 12 px. */
+  .dt-catalogue-unit strong { font-weight: 400 }
+  .dt-checkbox-row strong, .dtu-drill strong, .dt-stepper b { font-weight: 600 }
+  .dt-eyebrow, .dt-inspector-title .dt-eyebrow, .dt-eyebrow > span { font-weight: 400 }
+  .nxd-status-words { font-weight: 600 }
+  .dtc-limit-bubble { font-weight: 600 }
+  .dtc-limit-bubble small, .dt-catalogue-unit small { font-weight: 400 }
+  .dtp-count { font-size: 12px }
+  .lyr-test { font-size: 12px }
+  .ux-fl-tip small { font-size: 12px }
+
+  /* Welcome: recent rosters are open rows (no dividers, no monogram tiles); the tip has no rule above it; headings 600. */
+  .dt-recent-row { padding: 10px 12px; margin-inline: -12px; width: calc(100% + 24px) !important; border-bottom: 0 !important; border-radius: var(--nxd-r-row) }
+  .dt-recent-row:hover { background: var(--nxd-hover) }
+  .dt-recent-row:active { background: var(--nxd-press) }
+  .dt-recent-row + .dt-recent-row { margin-top: 2px }
+  .dt-recent-row .dt-monogram { display: none }
+  .dt-recents h2, .dt-intro h1 { font-weight: 600 }
+  .dt-intro .dt-eyebrow { letter-spacing: 0 }
+  .dt-tip { border-top: 0; margin-top: 32px; padding-top: 0 }
+
+  /* Dialogs keep their box (they float); inside, space separates header, body and footer instead of rules. */
+  .dte-head { border-bottom-color: transparent }
+  .dte-foot { border-top-color: transparent }
+  .dte-head h2, .dt-modal h2 { font-weight: 700 }
+  /* Export: the roster file is its icon and name, no panel; the text and paper previews keep their box (they show the output). */
+  .dte-file { padding: 4px 0; border: 0; border-radius: 0; background: transparent }
+  /* Collection links: no rules (space and a label separate the parts); choices are open rows, the chosen one filled; the found
+     collection is a soft tint; the query is a filled field; the guide's labels are sentence case. */
+  .dtl-from { padding-top: 0; border-top: 0 }
+  .dtl-radios { gap: var(--nx-row-gap) }
+  .dtl-radios > button { border-color: transparent; border-radius: var(--nxd-r-row) }
+  .dtl-radios > button.on { border-color: transparent; background: var(--nxd-select) }
+  .dtl-radios strong { font-weight: 600 }
+  .dts-found { border-color: transparent; border-radius: var(--nxd-r-row) }
+  .dtl-query { border-color: transparent; background: var(--nxd-hover) }
+  .dtl-kinds-title { font-size: var(--nxd-meta); font-weight: 600; letter-spacing: 0; text-transform: none }
+  .dtl-kinds > div, .dtl-kinds > div:last-child { border: 0 }
+
+  /* Choice lists in dialogs: a blocked choice is an open row too (its reason says why); starred rows (wrapped for their star)
+     are open rows like the rest; the wizard's step names 600. */
+  .dt-choice-list > button.blocked { border-color: transparent }
+  .dt-choice-list > .ws-star-row > button:not(.ws-star) { border-color: transparent; border-radius: var(--nxd-r-row) }
+  .dt-choice-list > .ws-star-row > button.active:not(.ws-star) { background: var(--nxd-select) }
+  .dt-choice-list > .ws-star-row > button:not(.ws-star) strong { font-size: var(--nxd-body); font-weight: 600 }
+  .dt-wizard-steps b { font-weight: 600 }
+  .dt-wizard-modal footer { border-top-color: transparent }
+
+  /* Rows and settings: names 600 (the phone and tablet setting rows), points in the unit panel 600. */
+  .dtp-link-row strong, .dtp-setting-row strong, .dtp-setting-line strong, .dtp-setting-block > strong, .dtp-setting-block strong { font-weight: 600 }
+  .dt-inspector-title strong { font-weight: 600 }
+  .dtl-kinds dt, .dts-dialog dt { font-weight: 600 }
+
+  /* Lookup: group heads at the label weight, the result tag as text, loading rows as bars, the entry's lists without dividers,
+     tables with row lines but no header band, the layout key open. */
+  .dtp-lookup10 .ux-lk-head-title strong { font-weight: 600 }
+  .dtp-lookup10 .ux-lk-head-title > span { font-weight: 400 }
+  .dtp-lookup10 .ux-lk-section.folded { border-top: 0 }
+  .dtp-lookup10 .ux-lf-tag { padding: 0; border: 0; background: transparent; font-size: var(--nxd-meta); font-weight: 600; letter-spacing: 0 }
+  .dtl-skeleton-row { border-top: 0 }
+  .lookup-detail .ux-5b-table { border-radius: 0; overflow: visible }
+  .lookup-detail .ux-5b-table thead th, .lookup-detail .ux-5b-table th { background: transparent; font-weight: 600 }
+  .lookup-detail .ux-5a-choice, .lookup-detail .ux-lk-model-row { border-top-color: transparent !important }
+  .lookup-detail .ux-lk-model-row dd { font-weight: 600 }
+  .lookup-detail .ux-5a-choice strong { font-weight: 600 }
+  .lookup-detail .ux-lk-link-row .ux-lf-tag { padding: 0; border: 0; background: transparent; font-size: var(--nxd-meta); font-weight: 600; letter-spacing: 0 }
+  .dtp-lookup10 .ux-lk-results small { font-weight: 400 }
+  .lookup-detail .ux-fold-head strong { color: var(--dt-muted); font-size: var(--nxd-meta); font-weight: 600; letter-spacing: 0; text-transform: none }
+  .lookup-detail dt { font-weight: 600 }
+  .lookup-detail dt > span, .lookup-detail h4 > span, .lookup-detail .ux-lk-layout > span { font-weight: 400 }
+  .lookup-detail .ux-5a-chips > span { border-color: transparent }
+  .ux-fl-zlist li { border-top-color: transparent !important }
+  .ux-fl-keyhead { border-bottom-color: transparent !important }
+  .ux-fl-keyhead strong { font-weight: 700 }
+  .ux-lk-legend { border-top: 0 }
+  .ux-fl-krow, .ux-fl-zero, .ux-fl-zero-list li { border-top-color: transparent !important }
+  .ux-fl-name { font-weight: 600 }
+  :is(.ux-fl-range, .ux-lk-more, .ux-fl-letter) { font-weight: 700 }
+  .ux-fl-badge { padding: 0; background: transparent; font-size: var(--nxd-meta); font-weight: 600 }
+
+  /* Sources: the source status icon is a tinted shape without an outline. */
+  .dts-status { border-color: transparent }
+
+  /* Tools and Library (coming soon): open on the page, the plan as a line of text with its icon, no pill, no note box. */
+  .ux-cs-card { border: 0; background: transparent }
+  .ux-cs-card > strong { font-weight: 700 }
+  .ux-cs-overline { font-size: var(--nxd-meta); font-weight: 600; letter-spacing: 0; text-transform: none }
+  .ux-cs-chips .ux-chip { min-height: 0; padding: 0; border: 0; background: transparent; font-size: var(--nxd-body); font-weight: 600; letter-spacing: 0 }
+  .ux-cs-note { padding: 0; background: transparent; font-size: var(--nxd-meta) }
+}

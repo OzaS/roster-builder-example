@@ -78,6 +78,20 @@
       }
     },
     {
+      "id": "open-look-desktop-sweep",
+      "title": "Open look · desktop, remaining screens",
+      "kind": "look",
+      "status": "proposal",
+      "platforms": [
+        "desktop"
+      ],
+      "summary": "The open lists look on the desktop screens the approved open lists look and unit panel had not reached: Welcome's recent rosters as open rows, dialogs without inner rules (Export file panel open, collection link choices as open rows, the guide in sentence case), starred choice rows open, Lookup group heads, tags, loading rows, entry lists, tables and layout key without boxes, dividers, bands or pills, Tools and Library open, secondary buttons as quiet filled shapes, weights 400/600/700 (Next styles in the last block of next-desktop.css; dialogs keep their box; the docked unit panel, the page panel's corner and the title bar stay as approved).",
+      "source": "User 2026-12-05: carry the phone improvements to tablet and desktop",
+      "open": {
+        "desktop": "desktop-welcome"
+      }
+    },
+    {
       "id": "a3-phone-sources",
       "title": "A3 · Sources · layers listed under their base",
       "kind": "screen",
