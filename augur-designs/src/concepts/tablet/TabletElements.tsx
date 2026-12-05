@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { BookMarked, BookOpen, Check, CheckSquare, ChevronRight, FileArchive, FileUp, FolderOpen, Hammer, Info, Layers3, Link2, Plus, Search } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpCircle, BookMarked, BookOpen, Check, CheckSquare, ChevronRight, Copy, FileArchive, FileUp, FolderOpen, Hammer, History, Info, Layers3, Link2, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { ADD_DATA_SUB, ADD_FROM_LINK, INSTALL_FILE, NO_DATA } from '../workspace/CollectionLinks';
 import { FIRST_RUN_NO_PRESET, NoPresetCollections } from '../desktop/DesktopSourceFlows';
 import { LibrarySwitch } from '../../gallery/LibrarySwitch';
@@ -26,6 +26,7 @@ import { LimitAddButton, QuotaChip } from '../workspace/CatalogueLimit';
 import { SourceStatusAction } from '../ux/SourceJobs';
 import { TabletPrefsContext, makeTabletEnv, TabletEnvContext } from './tabletEnv';
 import { NextChoice } from './TabletEditor';
+import { TbrButton, TbrFacts, TbrSection } from './TabletRaised';
 import { useNextLook } from '../../look';
 import { defaultDeviceId, defaultInput, defaultTextScale, tabletDevices, widthClassLabel, widthClassOf, type TabletDeviceId, type TabletInput, type TextScale } from './tabletDevices';
 import './tablet.css';
@@ -310,6 +311,19 @@ export function TabletElements() {
         <p>Sources lists each base's add-ons and variants under it; the detail manages them in two groups with switches and Edit order (drag handle and Move up / Move down). Installing, the requirement check, a base update and the roster open review are form sheets.</p>
         <div className="tb-app ux-screen dark tb-el-card tb-touch"><LayersElementsDemo platform="tablet" /></div>
         <div className="tb-el-frames"><TabletDeviceFrame fit="width" device="ipad-landscape"><TabletWorkbench workflowScreen="tablet-layers-problems" /></TabletDeviceFrame><TabletDeviceFrame fit="width" device="ipad-landscape"><TabletWorkbench workflowScreen="tablet-layers-review" /></TabletDeviceFrame></div>
+      </>}
+      {next && <>
+        <h2>Raised section · action row (tablet redraw · Next · Proposal, user feedback 2026-12-03)</h2>
+        <p>A status that asks for an action is one quietly raised section (soft surface and shadow, no border, radius 16; an exception to the no-card rule): icon and title line, a few plain lines on the text column, one action row at its end. In the row the filled primary sits last (the same place whatever its label); a secondary is quiet text; a section's only, non-committing action is tonal. At the foot of a sheet (A3 Requirement check, Roster open) the row ends the sheet the same way. Around it the quiet parts: facts as plain lines, a long list as one summary line. A button shows an icon or a text, never both: row and pane actions are 44 pt icons named by their action. The favourite star is small and faint until starred.</p>
+        <div className="tb-el-row">{(['light', 'dark'] as const).map(theme => <div key={theme} className={`tb-app ux-screen ${theme} tb-el-card tb-touch`} style={{ width: 560, padding: '20px 20px 20px 36px' }}><div className="tbr-pane">
+          <TbrSection icon={<ArrowUpCircle size={20} />} title="Update available · v1.4 → v1.5" sub="Changed upstream Oct 19" actions={<><TbrButton tone="quiet">View on GitHub</TbrButton><TbrButton tone="primary">Update</TbrButton></>}><p className="tbr-text"><b>+2</b> units added · <b>~5</b> costs changed · <b>−1</b> rule removed</p></TbrSection>
+          <TbrSection icon={<History size={20} />} title="Updated Sep 30 from v3.0.1 to v3.0.2" sub="2 rosters checked: 0 unchanged, 2 changed" actions={<TbrButton>View report</TbrButton>} />
+          <TbrFacts lines={['Version v1.4 · changed upstream Oct 19', 'Installed Oct 2 · 14.2 MB · 6 data files']} />
+          <div className="tb-nx-actions"><button type="button" className="ux-primary tb-primary">Open roster</button>{([['Rename', Pencil], ['Duplicate', Copy], ['Export', ArrowDownToLine]] as const).map(([label, Icon]) => <button key={label} type="button" className="ux-job-btn tbr-icon-act" aria-label={label} title={label}><Icon size={20} /></button>)}<button type="button" className="ux-job-btn destructive tbr-icon-act" aria-label="Delete" title="Delete"><Trash2 size={20} /></button></div>
+          <div className="tbr-acts"><TbrButton tone="quiet">Keep for review</TbrButton><TbrButton tone="primary">Open with current data</TbrButton></div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><StarButton on={false} name="Line Infantry" onToggle={noop} /><StarButton on name="Support Battery" onToggle={noop} /><small className="tb-muted">Star, off and on</small></div>
+        </div></div>)}</div>
+        <div className="tb-el-frames"><TabletDeviceFrame fit="width" device="ipad-landscape"><TabletWorkbench workflowScreen="tablet-sources" /></TabletDeviceFrame><TabletDeviceFrame fit="width" device="ipad-landscape"><TabletWorkbench workflowScreen="tablet-layers-check-needs" /></TabletDeviceFrame></div>
       </>}
       <h2>Framed compositions · the selected device and input mode</h2>
       <div className="tb-el-frames"><TabletDeviceFrame fit="width"><TabletWorkbench workflowScreen="tablet-rosters" /></TabletDeviceFrame><TabletDeviceFrame fit="width" device="split"><TabletWorkbench workflowScreen="tablet-lookup" /></TabletDeviceFrame><TabletDeviceFrame fit="width"><TabletWorkbench workflowScreen="tablet-sources-choose-factions" /></TabletDeviceFrame></div>

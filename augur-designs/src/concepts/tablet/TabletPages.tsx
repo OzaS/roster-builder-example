@@ -74,7 +74,7 @@ export function TabletHome({ env, notify, session, onPage, onNewRoster, onOpenRo
         return <div key={source.id} className="tb-nx-data-row">
           <span className="tb-nx-main"><strong>{source.name}</strong><small>{source.version} · checked {source.checked}</small>{progress && <Progress percent={progress.percent} />}</span>
           {progress ? <button type="button" className="tb-nx-link" onClick={() => setJobsOpen(true)}>Updating {progress.percent}%</button>
-            : source.next ? <HintButton hint={`Download ${source.next} and check your rosters`} input={env.input} side="top" wrapClassName="end" className="ux-job-btn primary tb-nx-update" aria-label={`Update ${source.name} to ${source.next}`} onClick={() => jobs.startUpdate([source.id])}><RefreshCcw size={16} />Update to {source.next}</HintButton>
+            : source.next ? <HintButton hint={`Download ${source.next} and check your rosters`} input={env.input} side="top" wrapClassName="end" className="ux-job-btn primary tb-nx-update" aria-label={`Update ${source.name} to ${source.next}`} onClick={() => jobs.startUpdate([source.id])}>Update to {source.next}</HintButton>
             : source.status === 'review' ? <span className="tb-nx-status warn"><TriangleAlert size={16} />Review</span>
             : <span className="tb-nx-status ok"><Check size={16} />Up to date</span>}
         </div>;
@@ -139,7 +139,7 @@ export function TabletHome({ env, notify, session, onPage, onNewRoster, onOpenRo
           <div className="tb-nx-head"><h2>Continue</h2></div>
           <div className="tb-nx-continue-body">
             <span className="tb-nx-main"><strong>{current.name}</strong><small>{current.faction} · {current.system} · opened {current.opened}</small></span>
-            <HintButton hint="Open the roster you were editing" input={env.input} side="top" wrapClassName="end" className="ux-primary tb-primary" onClick={() => onOpenRoster(current.name)}>Continue roster<ArrowRight size={17} /></HintButton>
+            <HintButton hint="Open the roster you were editing" input={env.input} side="top" wrapClassName="end" className="ux-primary tb-primary" onClick={() => onOpenRoster(current.name)}>Continue roster</HintButton>
           </div>
           <div className={`tb-nx-budget ${current.used > current.limit ? 'over' : ''}`}>
             <span><b>{pts(current.used)}</b> / {pts(current.limit)} pts</span><span>{current.used > current.limit ? `${pts(current.used - current.limit)} over` : `${pts(current.limit - current.used)} open`}</span>
@@ -303,11 +303,12 @@ export function TabletRosters({ env, notify, session, onNewRoster, onOpenRoster,
     </div>
     <p className={`tb-nx-status-line ${noteTone}`} role="status"><NoteIcon size={18} aria-hidden="true" /><span><strong>{noteTitle}</strong> {noteText}</span></p>
     <div className="tb-nx-actions" role="toolbar" aria-label={`Actions for ${current.name}`}>
-      <HintButton hint="Open this roster in the editor" input={env.input} side="top" wrapClassName="start" className="ux-primary tb-primary" onClick={() => onOpenRoster(current.name)}>Open roster<ArrowRight size={17} /></HintButton>
-      <HintButton hint="Rename this roster" input={env.input} side="top" className="ux-job-btn" onClick={() => setRenaming(true)}><Pencil size={16} />Rename</HintButton>
-      <HintButton hint="Make an editable copy" input={env.input} side="top" className="ux-job-btn" onClick={() => duplicate(current)}><Copy size={16} />Duplicate</HintButton>
-      <HintButton hint="Export this roster as a file" input={env.input} side="top" className="ux-job-btn" onClick={() => notify(`“${current.name}” exported`)}><ArrowDownToLine size={16} />Export</HintButton>
-      <HintButton hint="Delete this roster (asks first)" input={env.input} side="top" wrapClassName="end" className="ux-job-btn destructive" onClick={() => session.setDeleting(current.name)}><Trash2 size={16} />Delete</HintButton>
+      {/* Tablet redraw (user 2026-12-03): a button shows an icon or a text, never both. Open roster is words; the other actions are icons with their name as accessible name and hint. */}
+      <HintButton hint="Open this roster in the editor" input={env.input} side="top" wrapClassName="start" className="ux-primary tb-primary" onClick={() => onOpenRoster(current.name)}>Open roster</HintButton>
+      <HintButton hint="Rename this roster" aria-label="Rename" input={env.input} side="top" className="ux-job-btn tbr-icon-act" onClick={() => setRenaming(true)}><Pencil size={20} /></HintButton>
+      <HintButton hint="Duplicate: make an editable copy" aria-label="Duplicate" input={env.input} side="top" className="ux-job-btn tbr-icon-act" onClick={() => duplicate(current)}><Copy size={20} /></HintButton>
+      <HintButton hint="Export this roster as a file" aria-label="Export" input={env.input} side="top" className="ux-job-btn tbr-icon-act" onClick={() => notify(`“${current.name}” exported`)}><ArrowDownToLine size={20} /></HintButton>
+      <HintButton hint="Delete this roster (asks first)" aria-label="Delete" input={env.input} side="top" wrapClassName="end" className="ux-job-btn destructive tbr-icon-act" onClick={() => session.setDeleting(current.name)}><Trash2 size={20} /></HintButton>
     </div>
     <section className="tb-nx-module tb-nx-roster-facts" aria-label="Roster details">
       <div className="tb-nx-head"><h3>Details</h3></div>
