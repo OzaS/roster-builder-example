@@ -3,7 +3,7 @@
  * :root[data-look="next"] and the phone frame / phone Elements panel (as next-phone.css), so Current, tablet, foldable and
  * desktop keep their look.
  * - Dice simulator redesign (dice-simulator-redesign, approved 2026-12-05): PhoneDice.tsx.
- * - Icon-only row actions on Add game data and Collection (no text beside an icon).
+ * - The icon-button rule: icon-only row actions on Add game data and Collection; text-only buttons app-wide (approved 2026-12-05).
  * - A quieter favourite (star) mark.
  */
 :root[data-look="next"] :is(.device-frame.phone, .design-elements-panel.phone) {
@@ -71,6 +71,24 @@
   .ux-src-action.ring circle:first-child { stroke: var(--nxp-hover) }
   .ux-src-action.ring circle + circle { stroke: currentColor; stroke-linecap: round }
   .ux-src-action.ring b { position: relative; color: var(--ux-ink); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums }
+
+  /* ---------- The icon-button rule app-wide on phone (approved 2026-12-05): a button shows an icon or a text, never both.
+     These standalone, footer and block buttons keep their words and drop the icon. Exempt: menus, tab bars, back patterns,
+     value badges (issue counts, a busy spinner, the opens-in-browser arrow) and rows with a leading glyph. ---------- */
+  :is(
+    .ux-force-add,
+    .ux-xp-actions .ux-job-btn, .ux-xp-share,
+    .ux-ro-actions .ux-job-btn,
+    .ux-5a-separate-btn,
+    .ux-links-sheet .ux-job-btn,
+    .ux-src-body > .ux-job-btn.block,
+    .ux-lk-body .ux-job-btn,
+    .ux-wb-home-body > .ux-primary, .ux-tool-launch,
+    .ux-organizer-tags button,
+    .ux-dev-actions .ux-job-btn
+  ) > svg:not(.ux-spin):not(.lucide-arrow-up-right) { display: none }
+  .ux-force-add { padding-inline: 16px }
+  .ux-organizer-tags button { padding-inline: 14px }
 
   /* ---------- A quieter favourite mark (R2-03 stars): a smaller, faint outline; the starred star small and filled ---------- */
   .ws-star.touch:not(.on) { color: color-mix(in srgb, var(--ux-muted) 55%, transparent) }
