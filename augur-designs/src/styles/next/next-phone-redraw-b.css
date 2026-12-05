@@ -2,8 +2,7 @@
  * Phone redraw, worker B (user phone review 2026-12-03): Next track only, phone only. Scope every rule to
  * :root[data-look="next"] and the phone frame / phone Elements panel (as next-phone.css), so Current, tablet, foldable and
  * desktop keep their look.
- * - Dice simulator redesign (Proposal dice-simulator-redesign): PhoneDice.tsx.
- * - Roster analytics: a little elevation for the figures in light (dark unchanged).
+ * - Dice simulator redesign (dice-simulator-redesign, approved 2026-12-05): PhoneDice.tsx.
  * - Icon-only row actions on Add game data and Collection (no text beside an icon).
  * - A quieter favourite (star) mark.
  */
@@ -62,10 +61,6 @@
   .ux-dx-roll { white-space: nowrap; background: var(--ux-accent); color: var(--ux-accent-ink); font-size: 16px; font-weight: 700; box-shadow: 0 4px 14px color-mix(in srgb, var(--ux-accent) 32%, transparent) }
   .ux-dx-roll:active { filter: brightness(0.94) }
   .ux-dx-el-dock { display: grid; max-width: 360px; overflow: hidden; border-radius: 20px }
-
-  /* ---------- Roster analytics: the figures sit on one lightly raised surface in light (dark is unchanged) ---------- */
-  .ux-screen.light .ux-tool-page > :is(.ux-analytics-card, .ux-stat-grid), &.ux-screen.light .ux-tool-page > :is(.ux-analytics-card, .ux-stat-grid) { margin-inline: calc(-1 * var(--nxp-pad)); padding: 12px var(--nxp-pad); border-radius: 16px; background: color-mix(in srgb, var(--ux-surface) 80%, transparent); box-shadow: 0 1px 2px rgba(20, 26, 38, 0.05), 0 4px 14px rgba(20, 26, 38, 0.05) }
-  .ux-screen.light .ux-tool-page > .ux-stat-grid { margin-top: 12px }
 
   /* ---------- Icon-only row actions (Add game data, Collection, Search GitHub): an icon or a text, never both ---------- */
   .ux-src-action.icon { justify-content: center; width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 999px }
