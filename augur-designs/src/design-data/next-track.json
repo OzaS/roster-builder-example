@@ -27,7 +27,7 @@
       "platforms": [
         "phone"
       ],
-      "summary": "The approved open lists look carried to the phone screens it had not reached (sources and collections, source detail and update report, the install and picker sheets, read-only rosters, tool pages, Debug and Developer options, the earlier Lookup and the Roster Organizer); styles in the last blocks of src/styles/next/next-phone.css. Phone redraw (user feedback 2026-12-03): source detail, update report and the A3 Requirement check / Roster open action rows redrawn with less on the page (a status that asks for an action is one section anchored by a status edge, as on the roster rows, with its actions right-aligned at its end (option B, user 2026-12-05); facts as plain lines; long lists as one summary row), styles in src/styles/next/next-phone-redraw-a.css, markup in SourceJobs.tsx (Nx* components). Phone review 2026-12-03 (next-phone-redraw-b.css): Roster analytics figures lightly raised in light; the Roster Organizer drops Import and New roster (Import in the top bar, New roster is the tab bar's +); icon-only row actions on Add game data and Collection (an icon or a text, never both); a quieter favourite star.",
+      "summary": "The approved open lists look carried to the phone screens it had not reached (sources and collections, source detail and update report, the install and picker sheets, read-only rosters, tool pages, Debug and Developer options, the earlier Lookup and the Roster Organizer); styles in the last blocks of src/styles/next/next-phone.css. Phone redraw (user feedback 2026-12-03): source detail, update report and the A3 Requirement check / Roster open action rows redrawn with less on the page (a status that asks for an action is one section anchored by a status edge, as on the roster rows, with its actions right-aligned at its end (option B, user 2026-12-05); facts as plain lines; long lists as one summary row), styles in src/styles/next/next-phone-redraw-a.css, markup in SourceJobs.tsx (Nx* components). Phone review 2026-12-03 (next-phone-redraw-b.css): the Roster Organizer drops Import and New roster (Import in the top bar, New roster is the tab bar's +); icon-only row actions on Add game data and Collection (an icon or a text, never both); the favourite star only on starred rows (a long press stars a row: stars-long-press); the icon-button rule app-wide (2026-12-05: text-only standalone, footer and block buttons).",
       "source": "User 2026-12-02: make the remaining screens nicer",
       "open": {
         "phone": "source-detail"
@@ -37,16 +37,32 @@
       "id": "dice-simulator-redesign",
       "title": "Dice simulator · redesign",
       "kind": "screen",
-      "status": "proposal",
+      "status": "approved",
       "platforms": [
         "phone"
       ],
       "screen": "dice-simulator-next",
       "replaces": "dice-simulator",
-      "summary": "A real redesign of the Dice simulator: the result reads at the top (successes as the headline, the dice highest first with hits filled, a count per face, the expected successes), the pool is composed in a bottom dock (sides as chips, dice and success on N+ as steppers) with Reroll {n} misses and Roll {pool} as the last, widest button; recent rolls are an open list, tap one to roll it again. Direction A of three (B quick pools, C per-face table: review captures).",
+      "summary": "A real redesign of the Dice simulator: the result reads at the top (successes as the headline, the dice highest first with hits filled, a count per face, the expected successes), the pool is composed in a bottom dock (sides as chips, dice and success on N+ as steppers) with Reroll {n} misses and Roll {pool} as the last, widest button; recent rolls are an open list, tap one to roll it again. Direction A of three, approved by the user 2026-12-05.",
       "source": "User phone review 2026-12-03: the Dice simulator needs a better design, not a restyle",
       "open": {
         "phone": "dice-simulator-next"
+      }
+    },
+    {
+      "id": "stars-long-press",
+      "title": "Starred entries · long press to star (phone)",
+      "kind": "screen",
+      "status": "proposal",
+      "platforms": [
+        "phone"
+      ],
+      "screen": "stars-add-unit-menu",
+      "variantOf": "stars-add-unit",
+      "summary": "Phone stars, option C (user 2026-12-05: the noise is the unfilled stars on every row): rows that aren't starred show no star; a starred row shows a small filled star (tap to unstar). A long press on an Add unit row opens its menu: Star / Unstar, Add one, Look up (drawn); faction and force rows would get the same menu (not drawn yet). Styles in next-phone-redraw-b.css.",
+      "source": "User phone review 2026-12-03 (favourite mark noisy) and decision 2026-12-05 (PRD-B5)",
+      "open": {
+        "phone": "stars-add-unit-menu"
       }
     },
     {

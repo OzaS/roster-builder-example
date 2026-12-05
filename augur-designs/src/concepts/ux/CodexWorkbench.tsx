@@ -4,7 +4,7 @@ import { ForceLayoutContext } from "./ForceLayout";
 import { PhoneLookup } from "./PhoneLookup";
 import { AppearancePreferences } from "./AppearanceSettings";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
-import { Activity, AlertTriangle, ArrowLeft, ArrowUp, BarChart3, BookOpen, Check, ChevronDown, ChevronLeft, ChevronRight, Circle, CircleDot, ClipboardList, Cog, Coins, Command, Copy, Database, Dice5, Download, Ellipsis, FileInput, Filter, Folder, FolderOpen, Gamepad2, GripVertical, Hammer, Heart, ImagePlus, Languages, Layers, LibraryBig, Maximize2, Minimize2, Minus, Moon, MoveRight, Palette, PanelsTopLeft, Pencil, Plus, RotateCcw, Scale, Search, ShieldCheck, Sparkles, Split, Square, SquareCheck, Tag, Target, Timer, Trash2, Upload, UserRound, UsersRound, Wand2, X, Flag } from "lucide-react";
+import { Activity, AlertTriangle, ArrowLeft, ArrowUp, BarChart3, BookOpen, Check, ChevronDown, ChevronLeft, ChevronRight, Circle, CircleDot, ClipboardList, Cog, Coins, Command, Copy, Database, Dice5, Download, Ellipsis, FileInput, Filter, Folder, FolderOpen, Gamepad2, GripVertical, Hammer, Heart, ImagePlus, Languages, Layers, LibraryBig, Maximize2, Minimize2, Minus, Moon, MoveRight, Palette, PanelsTopLeft, Pencil, Plus, RotateCcw, Scale, Search, ShieldCheck, Sparkles, Split, Square, Star, SquareCheck, Tag, Target, Timer, Trash2, Upload, UserRound, UsersRound, Wand2, X, Flag } from "lucide-react";
 import { mockCatalogues, mockDetachments, mockSystemUnits } from "../../data/mockRoster";
 import { referenceById, resolveRosterReference } from "../../data/mockRosterReferences";
 import type { RosterReferenceDefinition, RosterUnit } from "../../types";
@@ -240,7 +240,7 @@ export function CodexWorkbench(props: ConceptProps) {
     body = <SmartSearchScreen props={props} />;
   } else {
     const smartClass = navStyle === "top" && smart ? "ux-smart" : "";
-    modifier = [isUnitDetail ? "show-detail has-detail-toggle" : props.workflowScreen === "add-unit-limit" || props.workflowScreen === "add-unit-focus-keyboard" || props.workflowScreen === "add-unit-text-200" || props.workflowScreen === "stars-add-unit" ? "show-detail" : "", screen === "overview" ? "roster-overview" : "", screen === "validation" ? "show-checks" : "", smartClass].filter(Boolean).join(" ");
+    modifier = [isUnitDetail ? "show-detail has-detail-toggle" : props.workflowScreen === "add-unit-limit" || props.workflowScreen === "add-unit-focus-keyboard" || props.workflowScreen === "add-unit-text-200" || props.workflowScreen === "stars-add-unit" || props.workflowScreen === "stars-add-unit-menu" ? "show-detail" : "", screen === "overview" ? "roster-overview" : "", screen === "validation" ? "show-checks" : "", smartClass].filter(Boolean).join(" ");
     body = (
       <>
         <WorkbenchHeader
@@ -844,7 +844,7 @@ function ForceSelector({ props, stars = false, onClose }: { props: ConceptProps;
 }
 
 function Detail({ props, scrollRef, onOpenLoadoutSlot, onOpenReference }: { props: ConceptProps; scrollRef: RefObject<HTMLElement | null>; onOpenLoadoutSlot: (groupId: string, slotId: string) => void; onOpenReference: (reference: RosterReferenceDefinition) => void }) {
-  if (props.screen === "add-unit") return <AddPane key={props.workflowScreen === "stars-add-unit" ? "stars" : "pool"} props={props} />;
+  if (props.screen === "add-unit") return <AddPane key={props.workflowScreen === "stars-add-unit" || props.workflowScreen === "stars-add-unit-menu" ? props.workflowScreen : "pool"} props={props} />;
   const unit = props.selectedUnit;
   return (
     <section className="ux-wb-detail" ref={scrollRef}>
@@ -1267,8 +1267,11 @@ function AddPane({ props }: { props: ConceptProps }) {
   const sectionId = limitState ? flattenUnits(props.roster).find((u) => u.availability === "locked")?.sectionId ?? props.selectedSectionId : props.selectedSectionId;
   // R2-03 (F4c, approved 2026-11-08): the stars screen opens Add unit for the whole force (as the app's sheet does from the force),
   // grouped by role with the Starred group first; from a slot's Add unit (one role) Starred holds that role's starred units.
-  const starsState = props.workflowScreen === "stars-add-unit";
+  const starsState = props.workflowScreen === "stars-add-unit" || props.workflowScreen === "stars-add-unit-menu";
   const unitStars = useStars(starsState ? STARS_UNITS : []);
+  // Next (PRD-B5b, phone): rows that aren't starred show no star; a long press opens the row's menu with Star / Unstar.
+  // The stars-add-unit-menu screen opens it on an unstarred unit.
+  const [rowMenu, setRowMenu] = useState<string | null>(props.workflowScreen === "stars-add-unit-menu" ? "Field Captain" : null);
   const starsForce = props.roster.forces[0];
   const pool = starsState ? flattenUnits(props.roster).filter((u) => u.forceId === starsForce?.id && u.sectionName !== "Configuration") : flattenUnits(props.roster).filter((u) => u.sectionId === sectionId);
   const [explained, setExplained] = useState<string | null>(() => props.workflowScreen === "add-unit-limit" ? pool.find((u) => u.availability === "locked")?.id ?? null : null);
@@ -1284,7 +1287,8 @@ function AddPane({ props }: { props: ConceptProps }) {
     const reason = unit.availability === "limited" ? "Slot full: adding breaks its limit" : locked ? "Limit reached" : undefined;
     // DEC-054: a unit at its maximum is not dimmed: quota chip 1 / 1 and an unavailable Add; pressing the row explains instead of adding.
     return (
-      <div key={unit.id} className={`ux-pool-item ${starsState ? "with-star" : ""}`}>
+      <div key={unit.id} className={`ux-pool-item ${starsState ? "with-star" : ""}${next && rowMenu === unit.name ? " menu-open" : ""}`}
+        onContextMenu={next && starsState ? (event) => { event.preventDefault(); setRowMenu(unit.name); } : undefined}>
         {starsState ? <StarButton name={unitDisplayName(unit)} on={unitStars.isStarred(unit.name)} onToggle={() => unitStars.toggle(unit.name)} /> : null}
         <button type="button" className={`ux-pool-row ${unit.availability}`} aria-disabled={locked || undefined}
           aria-label={locked ? `${unitDisplayName(unit)}, ${unit.points} points. Unavailable: limit reached, 1 of 1 selected` : undefined}
@@ -1304,6 +1308,13 @@ function AddPane({ props }: { props: ConceptProps }) {
           {locked ? <span className="ws-limit-add ux-pool-limit-add" aria-hidden><i><Plus size={15} /></i></span> : <Plus size={16} />}
         </button>
         {locked && explained === unit.id ? <span id={`limit-${unit.id}`} role="tooltip" className="tb-hint-bubble ws-limit-bubble ux-pool-bubble">{limitReason(1, 1)}</span> : null}
+        {next && starsState && rowMenu === unit.name ? (
+          <div className="ux-row-menu" role="menu" aria-label={`Actions for ${unitDisplayName(unit)}`}>
+            <button type="button" role="menuitem" onClick={() => { unitStars.toggle(unit.name); setRowMenu(null); }}><Star size={16} fill={unitStars.isStarred(unit.name) ? "none" : "currentColor"} aria-hidden />{unitStars.isStarred(unit.name) ? "Unstar" : "Star"}</button>
+            <button type="button" role="menuitem" disabled={locked} onClick={() => { setAdded((current) => ({ ...current, [unit.id]: count + 1 })); setLastAdded(unitDisplayName(unit)); setRowMenu(null); }}><Plus size={16} aria-hidden />Add one</button>
+            <button type="button" role="menuitem" onClick={() => setRowMenu(null)}><BookOpen size={16} aria-hidden />Look up</button>
+          </div>
+        ) : null}
       </div>
     );
   };
@@ -1342,6 +1353,7 @@ function AddPane({ props }: { props: ConceptProps }) {
       })}</FavoriteCreationSection> : null}
       {/* Battle Augur plan 4B: tapping a row adds it and the sheet stays open (multi-add); the row counts what was added. */}
       {lastAdded ? <div className="ux-pool-added" role="status"><Check size={14} />Added {lastAdded}</div> : null}
+      {next && starsState && rowMenu ? <div className="ux-row-menu-scrim" aria-hidden onClick={() => setRowMenu(null)} /> : null}
       {starsState ? (() => {
         const { starred, rest } = starredFirst(pool, (unit) => unit.name, unitStars.stars);
         const roles = [...new Set(pool.map((unit) => unit.sectionName))];
