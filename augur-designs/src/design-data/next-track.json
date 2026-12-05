@@ -71,7 +71,7 @@
       "platforms": [
         "tablet"
       ],
-      "summary": "The open lists look on the tablet screens the first sweeps left partial: Export and Import result sheets, Lookup loading, failure, entry lists and layout key, Tools and Library, Sources update report, collection and jobs panel, collection link sheets and the large-text over-list detail lose their boxes, dividers and pills (Next styles in next-tablet.css; floating sheets keep their box).",
+      "summary": "The open lists look on the tablet screens the first sweeps left partial: Export and Import result sheets, Lookup loading, failure, entry lists and layout key, Tools and Library, Sources update report, collection and jobs panel, collection link sheets and the large-text over-list detail lose their boxes, dividers and pills (Next styles in next-tablet.css; floating sheets keep their box). Tablet redraw (user feedback 2026-12-03 on the phone, carried to the tablet; next-tablet-redraw.css, TabletRaised.tsx): source detail and update report with less on the page (a status that asks for an action is one quietly raised section with its action row, facts as plain lines); the A3 Requirement check and Roster open end with an action row at the foot; an icon or a text, never both (collection row actions, Rosters detail, unit pane); a quieter favourite star.",
       "source": "User 2026-12-02: make the remaining screens nicer",
       "open": {
         "tablet": "tablet-editor-import-result"
