@@ -3,7 +3,6 @@ import { Archive, ArrowDownToLine, ArrowLeft, ArrowUpRight, Bell, Check, Chevron
 import type { ConceptProps } from "../shared";
 import { useNextLook } from "../../look";
 import { Chip } from "./uxShared";
-import { useNextLook } from "../../look";
 import { ExportActions, STORED_PRINT_ROWS } from "./PhoneExport";
 import { ADD_DATA_SUB, ADD_FROM_LINK, DATA_REPO, DATA_SEARCH, EXAMPLE_SEARCH_SYSTEM, FINDING, FOUND_COLLECTION, GUIDE, GUIDE_KINDS_TITLE, GUIDE_NO_COLLECTION, GuideGroups, GuideKinds, INSTALL_FILE, LINK_HELPER, LINK_LABEL, LINK_SAMPLES, NEED_LINK, NO_DATA, NOTHING_FOUND, PASTE_LINK, SEVERAL, SEVERAL_COLLECTIONS, TOUCH_GUIDE_GROUPS, dataSearchQuery, foundIn, type RepoCollection } from "../workspace/CollectionLinks";
 import "./phone-links.css";
