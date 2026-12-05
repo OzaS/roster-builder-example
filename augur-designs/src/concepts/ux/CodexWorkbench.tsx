@@ -23,6 +23,7 @@ import "./phone-stars.css";
 import { APP_DEVELOPER_SCREENS, DebugNavRow, DebugScreen, DeveloperOptionsNavRow, DeveloperOptionsScreen } from "./DeveloperPages";
 import { useNextLook } from "../../look";
 import { NextBudgetStrip } from "./NextLook";
+import { DiceSimulatorNext } from "./PhoneDice";
 import { BackOrTitle, BudgetMeter, Chip, ExpandableBudget, RosterMoreMenu, RosterShareButton, TreeUnitMain, countSections, flattenUnits, priceLabel, rosterChecks, shellClass, StatusGlyph, SubscriptionGate } from "./uxShared";
 
 /** R2-02 (F4b, approved 2026-11-07): the gallery screens of names and the points limit. The unit details ones open "Squad A";
@@ -204,6 +205,9 @@ export function CodexWorkbench(props: ConceptProps) {
     body = <ComparisonScreen props={props} />;
   } else if (screen === "game-tracker") {
     body = <GameTrackerScreen props={props} />;
+  } else if (screen === "dice-simulator" && ws === "dice-simulator-next") {
+    // Next (Proposal dice-simulator-redesign): the redesigned Dice simulator, swapped in for dice-simulator on Next.
+    body = <DiceSimulatorNext props={props} />;
   } else if (screen === "dice-simulator") {
     body = <DiceSimulatorScreen props={props} />;
   } else if (screen === "app") {
@@ -1409,7 +1413,7 @@ function Library({ props }: { props: ConceptProps }) {
   return (
     <>
       <PhoneSearchHeader title="Lists" subtitle="Your rosters" query={query} onQueryChange={setQuery}
-        placeholder="Find a roster or faction…" trailing={next && isFilters ? <><button type="button" className="ux-icon-btn ux-nx-header-action" aria-label="Import a roster file" title="Import a roster file"><FileInput size={20} aria-hidden /></button><AppAvatarButton props={props} /></> : <AppAvatarButton props={props} />} initialOpen={gapState !== undefined} />
+        placeholder="Find a roster or faction…" trailing={next && (isFilters || isV2) ? <><button type="button" className="ux-icon-btn ux-nx-header-action" aria-label="Import a roster file" title="Import a roster file"><FileInput size={20} aria-hidden /></button><AppAvatarButton props={props} /></> : <AppAvatarButton props={props} />} initialOpen={gapState !== undefined} />
       <div className={`ux-wb-home-body ux-lists-body ${isV2 ? "is-v2" : "is-v1"} ${isV2 && organizerOpen ? "organizer-open" : ""}`}>
         {isV2 && organizerOpen ? (
           <aside className="ux-roster-organizer" aria-label="Organize rosters">
@@ -1428,8 +1432,11 @@ function Library({ props }: { props: ConceptProps }) {
           <div className="ux-lists-actions">
             <div><strong>{isV2 ? "Your rosters" : "Lists"}</strong><small>{isV2 ? `${rosters.length} saved rosters` : "Your recent rosters"}</small></div>
             {isV2 && !organizerOpen ? <button type="button" className="ux-organizer-toggle" onClick={() => setOrganizerOpen(true)}><Filter size={15} />Organize</button> : null}
-            <button type="button" className="ux-organizer-toggle" aria-label="Import a roster file"><Upload size={15} />Import</button>
-            <button type="button" className="ux-new-roster ux-new-roster-compact" onClick={() => props.onNavigate("system")}><Plus size={18} /><span><strong>New roster</strong></span></button>
+            {/* Next (phone review 2026-12-03): the organizer drops Import and New roster; Import is in the top bar, New roster is the tab bar's +. */}
+            {next && isV2 ? null : <>
+              <button type="button" className="ux-organizer-toggle" aria-label="Import a roster file"><Upload size={15} />Import</button>
+              <button type="button" className="ux-new-roster ux-new-roster-compact" onClick={() => props.onNavigate("system")}><Plus size={18} /><span><strong>New roster</strong></span></button>
+            </>}
           </div>
           {!isV2 ? <section className="ux-recent-section" aria-labelledby="recent-rosters-heading">
             <div className="ux-result-label" id="recent-rosters-heading">Recent</div>
