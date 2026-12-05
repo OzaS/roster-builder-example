@@ -253,6 +253,7 @@ export type WorkflowScreen =
   | "comparison"
   | "game-tracker"
   | "dice-simulator"
+  | "dice-simulator-next"
   | "overview"
   | "subscription-edition"
   | "smart-search"

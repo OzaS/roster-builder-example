@@ -34,6 +34,22 @@
       }
     },
     {
+      "id": "dice-simulator-redesign",
+      "title": "Dice simulator · redesign",
+      "kind": "screen",
+      "status": "proposal",
+      "platforms": [
+        "phone"
+      ],
+      "screen": "dice-simulator-next",
+      "replaces": "dice-simulator",
+      "summary": "A real redesign of the Dice simulator: the result reads at the top (successes as the headline, the dice highest first with hits filled, a count per face, the expected successes), the pool is composed in a bottom dock (sides as chips, dice and success on N+ as steppers) with Reroll {n} misses and Roll {pool} as the last, widest button; recent rolls are an open list, tap one to roll it again. Direction A of three (B quick pools, C per-face table: review captures).",
+      "source": "User phone review 2026-12-03: the Dice simulator needs a better design, not a restyle",
+      "open": {
+        "phone": "dice-simulator-next"
+      }
+    },
+    {
       "id": "roster-organizer",
       "title": "Roster Organizer",
       "kind": "screen",

@@ -23,6 +23,7 @@ import "./phone-stars.css";
 import { APP_DEVELOPER_SCREENS, DebugNavRow, DebugScreen, DeveloperOptionsNavRow, DeveloperOptionsScreen } from "./DeveloperPages";
 import { useNextLook } from "../../look";
 import { NextBudgetStrip } from "./NextLook";
+import { DiceSimulatorNext } from "./PhoneDice";
 import { BackOrTitle, BudgetMeter, Chip, ExpandableBudget, RosterMoreMenu, RosterShareButton, TreeUnitMain, countSections, flattenUnits, priceLabel, rosterChecks, shellClass, StatusGlyph, SubscriptionGate } from "./uxShared";
 
 /** R2-02 (F4b, approved 2026-11-07): the gallery screens of names and the points limit. The unit details ones open "Squad A";
@@ -204,6 +205,9 @@ export function CodexWorkbench(props: ConceptProps) {
     body = <ComparisonScreen props={props} />;
   } else if (screen === "game-tracker") {
     body = <GameTrackerScreen props={props} />;
+  } else if (screen === "dice-simulator" && ws === "dice-simulator-next") {
+    // Next (Proposal dice-simulator-redesign): the redesigned Dice simulator, swapped in for dice-simulator on Next.
+    body = <DiceSimulatorNext props={props} />;
   } else if (screen === "dice-simulator") {
     body = <DiceSimulatorScreen props={props} />;
   } else if (screen === "app") {
