@@ -18,6 +18,7 @@ import "./styles/gaps-mobile.css";
 import "./styles/next/next-shared.css";
 import "./styles/next/next-phone.css";
 import "./styles/next/next-tablet.css";
+import "./styles/next/next-tablet-redraw.css";
 import "./styles/next/next-desktop.css";
 
 const ambientParam = new URLSearchParams(location.search).get("ambient");
