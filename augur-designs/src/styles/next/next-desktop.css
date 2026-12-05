@@ -479,3 +479,131 @@
   .ux-cs-chips .ux-chip { min-height: 0; padding: 0; border: 0; background: transparent; font-size: var(--nxd-body); font-weight: 600; letter-spacing: 0 }
   .ux-cs-note { padding: 0; background: transparent; font-size: var(--nxd-meta) }
 }
+
+/* ============================== desktop redraw (user feedback 2026-12-03, carried to the desktop 2026-12-05) ============================== */
+/* The phone run's direction (next-phone-redraw-a/-b.css) at desktop width. Markup: DesktopNext.tsx (NxdSection), the Next
+   branches in DesktopPages.tsx (source detail, update banner) and DesktopSourceFlows.tsx (last update, update report, collection
+   row actions), DesktopDice.tsx (Dice simulator). Proposals: open-look-desktop-sweep, desktop-dice-simulator. */
+:root[data-look="next"] .dt-app:not(.tb-shim) {
+  --nxd-raised: color-mix(in srgb, var(--ux-surface-2) 70%, var(--dt-pane));
+  --nxd-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 22px -6px rgba(0, 0, 0, .45);
+  --nxd-tonal: color-mix(in srgb, var(--dt-accent) 14%, transparent);
+  &.light { --nxd-raised: var(--ux-surface); --nxd-shadow: 0 0 0 1px rgba(20, 28, 46, .04), 0 1px 3px rgba(20, 28, 46, .08), 0 8px 24px -8px rgba(20, 28, 46, .14) }
+
+  /* ---- The raised section (an exception to the no-card rule, user 2026-12-03): a status that asks for an action. ---- */
+  .nxd-sec { display: grid; gap: 10px; box-sizing: border-box; width: 100%; margin: 12px 0 0; padding: 14px 16px 14px; border: 0; border-radius: 12px; background: var(--nxd-raised); box-shadow: var(--nxd-shadow); color: var(--dt-text); font: inherit; text-align: left }
+  &.dt-os-windows .nxd-sec { border-radius: 8px }
+  .nxd-sec + .nxd-sec { margin-top: 12px }
+  button.nxd-sec.pressable { cursor: pointer }
+  button.nxd-sec.pressable:hover { background: color-mix(in srgb, var(--dt-text) 3%, var(--nxd-raised)) }
+  button.nxd-sec.pressable:active { background: color-mix(in srgb, var(--dt-text) 7%, var(--nxd-raised)) }
+  .nxd-sec-head { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; column-gap: 12px; align-items: start }
+  .nxd-sec-icon { display: grid; place-items: center; height: 20px; color: var(--dt-accent) }
+  .nxd-sec-icon[data-tone="ok"] { color: var(--dt-ok) }
+  .nxd-sec-icon[data-tone="warn"] { color: var(--dt-warn) }
+  .nxd-sec-icon[data-tone="err"] { color: var(--ux-err) }
+  .nxd-sec-icon[data-tone="muted"] { color: var(--dt-muted) }
+  .nxd-sec-title { display: grid; gap: 2px; min-width: 0 }
+  .nxd-sec-title strong { font-size: 14px; line-height: 20px; font-weight: 700; overflow-wrap: anywhere }
+  .nxd-sec-title small { color: var(--dt-muted); font-size: var(--nxd-meta); line-height: 17px }
+  .nxd-sec-trail { align-self: center; display: inline-flex; gap: 8px }
+  .nxd-sec-body { display: grid; gap: 8px; margin-left: 34px; min-width: 0 }
+  .nxd-sec-text { margin: 0; color: var(--dt-text); font-size: var(--nxd-body); line-height: 19px; font-variant-numeric: tabular-nums }
+  .nxd-sec-text b { font-weight: 700 }
+  .nxd-sec-text.err { color: var(--ux-err) }
+  .nxd-sec-list { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; font-size: var(--nxd-body); line-height: 19px }
+  .nxd-sec-body .dtp-progress { margin: 2px 0 0; height: 4px }
+  .nxd-lines { display: grid; gap: 3px; margin: 0 }
+  .nxd-lines > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 12px }
+  .nxd-lines dt { color: var(--dt-muted); font-size: var(--nxd-meta) }
+  .nxd-lines dd { margin: 0 }
+  /* The action row: at the section's right end, the primary last; one filled primary; a secondary is the quiet filled shape;
+     a section's only, non-committing action (View report, Open roster) is tonal. */
+  .nxd-acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-left: 34px }
+  .dtp-btn.nxd-quiet { border-color: transparent; background: var(--nxd-hover); color: var(--dt-text) }
+  .dtp-btn.nxd-quiet:hover:not(:disabled) { background: var(--nxd-press) }
+  .dtp-btn.nxd-quiet.danger { background: transparent; color: var(--ux-err) }
+  .dtp-btn.nxd-quiet.danger:hover { background: color-mix(in srgb, var(--ux-err) 9%, transparent) }
+  .dtp-btn.nxd-tonal, .dtp-btn.nxd-tonal:hover:not(:disabled) { border-color: transparent; background: var(--nxd-tonal); color: var(--dt-accent) }
+  .dtp-btn.nxd-tonal:hover:not(:disabled) { background: color-mix(in srgb, var(--dt-accent) 22%, transparent) }
+  .nxd-link { display: inline; height: auto; padding: 0; border: 0; border-radius: 3px; background: none !important; color: var(--dt-accent); font: inherit; font-weight: 600; cursor: pointer }
+  .nxd-link:hover { text-decoration: underline }
+  .dtp-icon.nxd-row-icon { display: grid; place-items: center; flex: none; width: 30px; height: 30px; padding: 0; border: 0; border-radius: var(--nxd-r-control); background: transparent; color: var(--dt-muted) }
+  .dtp-icon.nxd-row-icon:hover { background: var(--nxd-hover) }
+  .dtp-icon.nxd-row-icon.accent { color: var(--dt-accent) }
+  .dtp-icon.nxd-row-icon.ok { color: var(--dt-ok) }
+  .dtp-icon.nxd-row-icon.danger { color: var(--ux-err) }
+  /* A status without an action: a quiet line with its icon, no box. */
+  .nxd-state { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 12px; align-items: start; margin: 14px 0 0; color: var(--dt-muted); font-size: var(--nxd-body); line-height: 19px }
+  .nxd-state > svg { justify-self: center; margin-top: 1px; color: var(--dt-muted) }
+  .nxd-state strong { color: var(--dt-text); font-weight: 600 }
+  .nxd-state.ok > svg { color: var(--dt-ok) }
+  .nxd-state.warn > svg { color: var(--dt-warn) }
+  .nxd-summary { margin: 10px 0 0; color: var(--dt-text); font-size: var(--nxd-body); line-height: 19px; font-variant-numeric: tabular-nums }
+  .nxd-summary b { font-weight: 600 }
+  .nxd-summary b.warn { color: var(--dt-warn) }
+  .nxd-summary b.err { color: var(--ux-err) }
+  &.light .nxd-summary b.warn { color: color-mix(in srgb, var(--dt-warn) 62%, var(--dt-text)) }
+
+  /* Sources: the update banner is one raised line with its action on the title line. */
+  .nxd-banner { margin: 0 0 4px }
+  .nxd-banner .nxd-sec { margin-top: 4px; padding-block: 12px }
+
+  /* Source detail: facts as plain lines; groups separated by space and a label; one row per version; factions one line. */
+  .nxd-source { max-width: 880px }
+  .nxd-source > h2 { margin: 2px 0 4px }
+  .nxd-facts-lines { display: grid; gap: 2px }
+  .nxd-facts-lines p { margin: 0; color: var(--dt-muted); font-size: var(--nxd-body); line-height: 19px; font-variant-numeric: tabular-nums }
+  .nxd-facts-lines p:first-child { color: var(--dt-text) }
+  .nxd-links { display: flex; gap: 18px; margin: 8px 0 4px; font-size: var(--nxd-body) }
+  .nxd-group { margin-top: 22px }
+  .nxd-group > h3 { display: flex; align-items: baseline; gap: 6px; margin: 0 0 4px; color: var(--dt-muted); font-size: var(--nxd-meta); font-weight: 600; letter-spacing: 0; text-transform: none }
+  .nxd-group > h3 > span { font-weight: 400 }
+  .nxd-group > .nxd-sec:first-of-type { margin-top: 8px }
+  .nxd-version { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto auto; column-gap: 12px; align-items: center; min-height: 44px }
+  .nxd-version.in-use { grid-template-columns: 22px minmax(0, 1fr) }
+  .nxd-version > svg { justify-self: center; color: var(--dt-muted) }
+  .nxd-version.in-use > svg { color: var(--dt-ok) }
+  .nxd-version > span { display: grid; gap: 1px; min-width: 0 }
+  .nxd-version strong { font-size: var(--nxd-body); font-weight: 600; font-variant-numeric: tabular-nums }
+  .nxd-version small { color: var(--dt-muted); font-size: var(--nxd-meta) }
+  .nxd-line-row { display: flex; align-items: center; gap: 16px; min-height: 36px }
+  .nxd-line-row > p { flex: 1; margin: 0; font-size: var(--nxd-body); line-height: 19px }
+  .nxd-remove { display: flex; align-items: center; gap: 12px; margin-top: 26px }
+  .nxd-remove > .dtp-btn { margin-left: -12px }
+  .nxd-remove > .dtp-btn.nxd-quiet.danger { border-color: transparent; background: transparent }
+  .nxd-remove > .dtp-btn.nxd-quiet.danger:hover { background: color-mix(in srgb, var(--ux-err) 9%, transparent) }
+  .nxd-remove small { color: var(--dt-muted); font-size: var(--nxd-meta) }
+
+  /* Update report: two columns on a wide pane; data changes as plain lists. */
+  .nxd-report > h2 { margin: 2px 0 2px }
+  .nxd-report-grid { margin-top: 6px; gap: 32px }
+  .nxd-changes .nxd-summary { margin-top: 4px }
+  .nxd-change-group { margin-top: 10px }
+  .nxd-change-group h4 { margin: 0 0 2px; color: var(--dt-muted); font-size: var(--nxd-meta); font-weight: 600; letter-spacing: 0; text-transform: none }
+  .nxd-change-group ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; font-size: var(--nxd-body); line-height: 19px }
+  .nxd-changes .nxd-link { margin-top: 8px }
+
+  /* ---- Icons and text (user 2026-12-03): a button shows an icon or a text, never both. Text buttons drop their icon; row
+     actions in lists are icons (DesktopSourceFlows ListingAction), with the full action as name and tooltip. ---- */
+  .dtp-btn:not(.nxd-icon-btn) > svg, .dt-unit-actions button > svg, .dt-add-force > svg, .dts-text-btn > svg, .dt-start-actions > .dt-primary > svg:first-child { display: none }
+
+  /* ---- A quieter favourite mark (R2-03 stars): smaller; the outline faint; the starred star small and filled; the Starred heading
+     muted like the other group headings, its glyph in the accent. ---- */
+  .ws-star svg { width: 13px; height: 13px; stroke-width: 1.7 }
+  .ws-star:not(.on) { color: color-mix(in srgb, var(--dt-muted) 60%, transparent) }
+  .ws-star.on svg { width: 12px; height: 12px }
+  .ws-starred-head { color: var(--dt-muted) !important }
+  .ws-starred-label svg { color: var(--dt-accent) }
+
+  /* ---- A3 action rows (Requirement check, Roster open; user 2026-12-03: "buttons look odd"): a line's button sits on the
+     line's text column, compact, under its words (the missing variant's Install filled, the others tonal); the dialog's foot
+     keeps one filled primary at its right end beside the quiet secondary; a lone action that only closes is tonal. ---- */
+  .lyr-desktop .lyr-review-line { flex-wrap: wrap; align-items: flex-start }
+  .lyr-desktop .lyr-review-line > .lyr-text { flex: 1 1 calc(100% - 40px) }
+  .lyr-desktop .lyr-review-line > .lyr-btn { height: 26px; margin: -4px 0 8px 26px; padding: 0 10px; font-size: var(--nxd-meta) }
+  .lyr-desktop .lyr-review-line > .lyr-btn:not(.primary), .lyr-desktop .lyr-problem > .lyr-btn:not(.primary) { background: var(--nxd-tonal); color: var(--dt-accent) }
+  .lyr-desktop .lyr-problem > .lyr-btn { height: 26px; padding: 0 10px; font-size: var(--nxd-meta) }
+  .lyr-dt-body + .dte-foot > .dtp-btn.primary:only-of-type { background: var(--nxd-tonal); color: var(--dt-accent); filter: none }
+
+}

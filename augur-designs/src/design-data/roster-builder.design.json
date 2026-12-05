@@ -2592,6 +2592,7 @@
                 "states": ["updated from/to", "not checked", "check rosters", "checking progress", "cancel", "cancelled part-way", "check failed", "checked with changes", "nothing changed", "no rosters", "view report", "finished-check notification", "preview states", "App DP05a: data-change count, roster summary, Check rosters, checking progress/Cancel, failure/Retry, partial results and View report", "App DD06: restyled after LastUpdateCard. No data-change count; View report shows in every phase, also when no roster uses the data. The chip reads '{n} changed' (amber) or 'No rosters changed' (green) once checked."],
                 "screens": ["desktop-sources"]
               },
+              {"id": "desktop.raised-section", "title": "Raised Section · Action Row (desktop redraw, Next, Proposal)", "level": "composite", "status": "needs-review", "platforms": ["desktop"], "states": ["Next track, Proposal open-look-desktop-sweep (desktop redraw, user 2026-12-03 carried to the desktop 2026-12-05)", "raised section with lines and an action row (primary last, at the right end)", "one-line section: the action on the title line", "pressable section (update in progress)", "quiet secondary, filled primary, tonal only action", "icon or text, never both; list row actions as icons"], "screens": ["desktop-sources"]},
               {
                 "id": "desktop.sources.report",
                 "title": "Update Report",
