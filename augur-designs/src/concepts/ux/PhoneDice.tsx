@@ -231,7 +231,7 @@ function DiceOptionC({ props }: { props: ConceptProps }) {
         </table>
         <div className="ux-dxc-totals"><span>Successes <b>{hits(roll)}</b></span><span>Total <b>{sum(roll.dice)}</b></span><span>Expected <b>{expected(roll.pool).toFixed(1)}</b></span></div>
         <div className="ux-result-label">Log</div>
-        {[historyOf(roll), ...EARLIER].map((item, index) => <small key={index} className="ux-dxc-log">{poolName(item.pool)} {item.pool.target}+ → {item.successes} successes, total {item.total}</small>)}
+        {[historyOf(roll), ...EARLIER].map((item, index) => <small key={index} className="ux-dxc-log">{poolName(item.pool)} {item.pool.target}+ → {item.successes} {item.successes === 1 ? "success" : "successes"}, total {item.total}</small>)}
       </div>
     </>
   );
