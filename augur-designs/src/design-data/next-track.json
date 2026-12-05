@@ -59,7 +59,7 @@
       ],
       "screen": "stars-add-unit-menu",
       "variantOf": "stars-add-unit",
-      "summary": "Phone stars, option C (user 2026-12-05: the noise is the unfilled stars on every row): rows that aren't starred show no star; a starred row shows a small filled star (tap to unstar). A long press on a row opens its menu: Star / Unstar, Add one, Look up. The same menu on faction and force rows. Styles in next-phone-redraw-b.css.",
+      "summary": "Phone stars, option C (user 2026-12-05: the noise is the unfilled stars on every row): rows that aren't starred show no star; a starred row shows a small filled star (tap to unstar). A long press on an Add unit row opens its menu: Star / Unstar, Add one, Look up (drawn); faction and force rows would get the same menu (not drawn yet). Styles in next-phone-redraw-b.css.",
       "source": "User phone review 2026-12-03 (favourite mark noisy) and decision 2026-12-05 (PRD-B5)",
       "open": {
         "phone": "stars-add-unit-menu"
