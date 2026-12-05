@@ -63,37 +63,6 @@
   .ux-dx-roll:active { filter: brightness(0.94) }
   .ux-dx-el-dock { display: grid; max-width: 360px; overflow: hidden; border-radius: 20px }
 
-  /* Review sketch B (quick pools; not built). */
-  .ux-dxb-pools { display: flex; flex-wrap: wrap; gap: 6px }
-  .ux-dxb-pools button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--nxp-tonal); color: var(--ux-ink); font: inherit; font-size: 14px; font-weight: 600 }
-  .ux-dxb-pools button.on { background: var(--ux-accent); color: var(--ux-accent-ink) }
-  .ux-dxb-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 28px 0 20px }
-  .ux-dxb-tray span { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 16px; background: var(--ux-surface); box-shadow: 0 2px 6px rgba(10, 14, 30, 0.12); color: var(--ux-ink); font-size: 26px; font-weight: 700 }
-  .ux-dxb-tray span.hit { background: var(--ux-accent); color: var(--ux-accent-ink) }
-  .ux-dxb-tray.many { gap: 8px }
-  .ux-dxb-tray.many span { width: 40px; height: 40px; border-radius: 11px; font-size: 17px }
-  .ux-dxb-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center }
-  .ux-dxb-sum span { display: grid }
-  .ux-dxb-sum strong { font-size: 24px; line-height: 30px; font-variant-numeric: tabular-nums }
-  .ux-dxb-sum small { color: var(--ux-muted); font-size: 12px }
-  .ux-dxb-dock { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px var(--nxp-text) 22px }
-  .ux-dxb-roll { display: grid; place-items: center; width: 76px; height: 76px; border: 0; border-radius: 50%; background: var(--ux-accent); color: var(--ux-accent-ink); box-shadow: 0 6px 18px color-mix(in srgb, var(--ux-accent) 40%, transparent) }
-
-  /* Review sketch C (per-face table; not built). */
-  .ux-dxc-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0 12px; color: var(--ux-muted); font-size: 15px }
-  .ux-dxc-line button { min-width: 52px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--nxp-tonal); color: var(--ux-ink); font: inherit; font-size: 20px; font-weight: 700 }
-  .ux-dxc .ux-dx-roll { margin-bottom: 8px }
-  .ux-dxc-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums }
-  .ux-dxc-table th { padding: 4px 0; color: var(--ux-muted); font-size: 12px; font-weight: 600; text-align: left }
-  .ux-dxc-table td { padding: 3px 0; color: var(--ux-muted) }
-  .ux-dxc-table tr.hit td { color: var(--ux-ink); font-weight: 600 }
-  .ux-dxc-table td:nth-child(3) { width: 60% }
-  .ux-dxc-table i { display: block; height: 10px; border-radius: 3px; background: color-mix(in srgb, var(--ux-muted) 35%, transparent) }
-  .ux-dxc-table tr.hit i { background: var(--ux-accent) }
-  .ux-dxc-totals { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 10px 0 0; color: var(--ux-muted); font-size: 13px }
-  .ux-dxc-totals b { color: var(--ux-ink); font-size: 15px }
-  .ux-dxc-log { color: var(--ux-ink); font-size: 13px; line-height: 22px; font-variant-numeric: tabular-nums }
-
   /* ---------- Roster analytics: the figures sit on one lightly raised surface in light (dark is unchanged) ---------- */
   .ux-screen.light .ux-tool-page > :is(.ux-analytics-card, .ux-stat-grid), &.ux-screen.light .ux-tool-page > :is(.ux-analytics-card, .ux-stat-grid) { margin-inline: calc(-1 * var(--nxp-pad)); padding: 12px var(--nxp-pad); border-radius: 16px; background: color-mix(in srgb, var(--ux-surface) 80%, transparent); box-shadow: 0 1px 2px rgba(20, 26, 38, 0.05), 0 4px 14px rgba(20, 26, 38, 0.05) }
   .ux-screen.light .ux-tool-page > .ux-stat-grid { margin-top: 12px }

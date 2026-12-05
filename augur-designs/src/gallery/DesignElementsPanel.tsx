@@ -1132,7 +1132,7 @@ function WorkbenchElements({
 
       {nextLook ? (
         <ElementSection title="Dice Pool Composer and Result">
-          <small className="ux-elements-note">Next, Proposal (dice-simulator-redesign, user 2026-12-03): the dice highest first with hits filled, empty slots before a roll, the count per face, and the bottom dock (sides chips, Dice and Success on steppers, Reroll misses, Roll).</small>
+          <small className="ux-elements-note">Next, approved (dice-simulator-redesign, direction A, user 2026-12-05): the dice highest first with hits filled, empty slots before a roll, the count per face, and the bottom dock (sides chips, Dice and Success on steppers, Reroll misses, Roll).</small>
           <DieRow dice={[6, 2, 5, 4, 1, 6]} target={4} />
           <DieRow dice={[0, 0, 0, 0, 0, 0]} target={4} />
           <FaceCounts dice={[6, 2, 5, 4, 1, 6]} sides={6} target={4} />
