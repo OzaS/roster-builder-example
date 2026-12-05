@@ -1287,7 +1287,7 @@ function AddPane({ props }: { props: ConceptProps }) {
     const reason = unit.availability === "limited" ? "Slot full: adding breaks its limit" : locked ? "Limit reached" : undefined;
     // DEC-054: a unit at its maximum is not dimmed: quota chip 1 / 1 and an unavailable Add; pressing the row explains instead of adding.
     return (
-      <div key={unit.id} className={`ux-pool-item ${starsState ? "with-star" : ""} ${next && rowMenu === unit.name ? "menu-open" : ""}`}
+      <div key={unit.id} className={`ux-pool-item ${starsState ? "with-star" : ""}${next && rowMenu === unit.name ? " menu-open" : ""}`}
         onContextMenu={next && starsState ? (event) => { event.preventDefault(); setRowMenu(unit.name); } : undefined}>
         {starsState ? <StarButton name={unitDisplayName(unit)} on={unitStars.isStarred(unit.name)} onToggle={() => unitStars.toggle(unit.name)} /> : null}
         <button type="button" className={`ux-pool-row ${unit.availability}`} aria-disabled={locked || undefined}
