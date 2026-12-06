@@ -576,6 +576,17 @@ function WorkbenchElements({
       </ElementSection>
 
       {nextLook ? (
+        <ElementSection title="Starred Heading with Edit Stars">
+          <small className="ux-elements-note">Next (stars-edit-mode, phone): the Starred heading is always shown on Add unit, with the count or None yet, and Edit stars. Edit stars turns on a mode where every row shows its star (outline or filled) with a hint line; the button becomes Done.</small>
+          <div style={{ display: "grid", gap: 12, maxWidth: 360 }}>
+            <div className="ux-stars-head"><h4 className="ux-pool-group-head ws-starred-head"><span className="ws-starred-label"><Star size={12} fill="currentColor" aria-hidden />Starred</span><span>2</span></h4><button type="button" className="ux-stars-edit" aria-pressed={false}>Edit stars</button></div>
+            <div className="ux-stars-head"><h4 className="ux-pool-group-head ws-starred-head"><span className="ws-starred-label"><Star size={12} fill="currentColor" aria-hidden />Starred</span><span>None yet</span></h4><button type="button" className="ux-stars-edit" aria-pressed={false}>Edit stars</button></div>
+            <div><div className="ux-stars-head"><h4 className="ux-pool-group-head ws-starred-head"><span className="ws-starred-label"><Star size={12} fill="currentColor" aria-hidden />Starred</span><span>2</span></h4><button type="button" className="ux-stars-edit on" aria-pressed>Done</button></div><small className="ux-stars-hint">Tap a star to star or unstar a unit.</small></div>
+          </div>
+        </ElementSection>
+      ) : null}
+
+      {nextLook ? (
         <ElementSection title="Row Long-press Menu">
           <small className="ux-elements-note">Next (stars-long-press, phone): a long press on an Add unit, faction or force row lifts the row and opens its menu: Star or Unstar, Add one, Look up. With option C rows that aren't starred show no star, so this menu is how a row is starred; a starred row's small filled star still unstars it with a tap.</small>
           <div className="ux-row-menu" role="menu" aria-label="Actions for Field Captain" style={{ position: "static", maxWidth: 240 }}>

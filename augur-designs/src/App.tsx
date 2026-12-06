@@ -286,6 +286,7 @@ const workflowScreenIds = [
   "names-limit-warning",
   "stars-add-unit",
   "stars-add-unit-menu",
+  "stars-add-unit-edit",
   "stars-faction",
   "stars-add-force",
   "links-add-idle",

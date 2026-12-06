@@ -114,6 +114,17 @@
   .ws-star-row.touch:has(> .ws-star.on) > button:not(.ws-star) { padding-left: 36px !important }
   .ws-starred-head, .ux-pool-group-head.ws-starred-head { color: var(--ux-muted) !important }
   .ws-starred-label svg { color: var(--ux-accent) }
+  /* Option D beside C (2026-12-05): the Starred heading always shows, with Edit stars; in the mode every row shows its star. */
+  .ux-stars-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; margin: 6px 0 0 }
+  .ux-stars-head > .ux-pool-group-head { flex: 1; justify-content: flex-start; gap: 8px; margin: 0 }
+  .ux-stars-head > .ux-pool-group-head > span:last-child { font-weight: 400 }
+  .ux-stars-edit { flex: none; min-height: 36px; margin-right: -4px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--nxp-tonal); color: var(--ux-accent); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer }
+  .ux-stars-edit.on { background: var(--ux-accent); color: var(--ux-accent-ink) }
+  .ux-stars-hint { margin: 0 0 4px; color: var(--ux-muted); font-size: 12px; line-height: 16px }
+  .ux-wb-detail:has(.ux-stars-group.editing) .ux-pool-item.with-star > .ws-star.touch { display: grid; width: 32px; left: 6px }
+  .ux-wb-detail:has(.ux-stars-group.editing) .ux-pool-item.with-star > .ws-star.touch:not(.on) { color: var(--ux-muted) }
+  .ux-wb-detail:has(.ux-stars-group.editing) .ux-pool-item.with-star > .ws-star.touch:not(.on) svg { width: 16px; height: 16px }
+  .ux-wb-detail:has(.ux-stars-group.editing) .ux-pool-item.with-star > .ux-pool-row { padding-left: 38px }
   /* The row's long-press menu: the row lifts above a dimmed page, the menu floats under it (a menu may be a box). */
   .ux-wb-detail:has(> .ux-row-menu-scrim) { position: relative }
   .ux-row-menu-scrim { position: absolute; inset: 0; z-index: 5; background: color-mix(in srgb, var(--ux-bg) 55%, transparent); backdrop-filter: blur(2px) }
