@@ -24,6 +24,7 @@ import { APP_DEVELOPER_SCREENS, DebugNavRow, DebugScreen, DeveloperOptionsNavRow
 import { useNextLook } from "../../look";
 import { NextBudgetStrip } from "./NextLook";
 import { DiceSimulatorNext } from "./PhoneDice";
+import { RosterAnalyticsNext } from "./PhoneAnalytics";
 import { BackOrTitle, BudgetMeter, Chip, ExpandableBudget, RosterMoreMenu, RosterShareButton, TreeUnitMain, countSections, flattenUnits, priceLabel, rosterChecks, shellClass, StatusGlyph, SubscriptionGate } from "./uxShared";
 
 /** R2-02 (F4b, approved 2026-11-07): the gallery screens of names and the points limit. The unit details ones open "Squad A";
@@ -240,7 +241,7 @@ export function CodexWorkbench(props: ConceptProps) {
     body = <SmartSearchScreen props={props} />;
   } else {
     const smartClass = navStyle === "top" && smart ? "ux-smart" : "";
-    modifier = [isUnitDetail ? "show-detail has-detail-toggle" : props.workflowScreen === "add-unit-limit" || props.workflowScreen === "add-unit-focus-keyboard" || props.workflowScreen === "add-unit-text-200" || props.workflowScreen === "stars-add-unit" || props.workflowScreen === "stars-add-unit-menu" ? "show-detail" : "", screen === "overview" ? "roster-overview" : "", screen === "validation" ? "show-checks" : "", smartClass].filter(Boolean).join(" ");
+    modifier = [isUnitDetail ? "show-detail has-detail-toggle" : props.workflowScreen === "add-unit-limit" || props.workflowScreen === "add-unit-focus-keyboard" || props.workflowScreen === "add-unit-text-200" || props.workflowScreen === "stars-add-unit" || props.workflowScreen === "stars-add-unit-menu" || props.workflowScreen === "stars-add-unit-edit" ? "show-detail" : "", screen === "overview" ? "roster-overview" : "", screen === "validation" ? "show-checks" : "", smartClass].filter(Boolean).join(" ");
     body = (
       <>
         <WorkbenchHeader
@@ -844,7 +845,7 @@ function ForceSelector({ props, stars = false, onClose }: { props: ConceptProps;
 }
 
 function Detail({ props, scrollRef, onOpenLoadoutSlot, onOpenReference }: { props: ConceptProps; scrollRef: RefObject<HTMLElement | null>; onOpenLoadoutSlot: (groupId: string, slotId: string) => void; onOpenReference: (reference: RosterReferenceDefinition) => void }) {
-  if (props.screen === "add-unit") return <AddPane key={props.workflowScreen === "stars-add-unit" || props.workflowScreen === "stars-add-unit-menu" ? props.workflowScreen : "pool"} props={props} />;
+  if (props.screen === "add-unit") return <AddPane key={props.workflowScreen === "stars-add-unit" || props.workflowScreen === "stars-add-unit-menu" || props.workflowScreen === "stars-add-unit-edit" ? props.workflowScreen : "pool"} props={props} />;
   const unit = props.selectedUnit;
   return (
     <section className="ux-wb-detail" ref={scrollRef}>
@@ -1267,11 +1268,14 @@ function AddPane({ props }: { props: ConceptProps }) {
   const sectionId = limitState ? flattenUnits(props.roster).find((u) => u.availability === "locked")?.sectionId ?? props.selectedSectionId : props.selectedSectionId;
   // R2-03 (F4c, approved 2026-11-08): the stars screen opens Add unit for the whole force (as the app's sheet does from the force),
   // grouped by role with the Starred group first; from a slot's Add unit (one role) Starred holds that role's starred units.
-  const starsState = props.workflowScreen === "stars-add-unit" || props.workflowScreen === "stars-add-unit-menu";
+  const starsState = props.workflowScreen === "stars-add-unit" || props.workflowScreen === "stars-add-unit-menu" || props.workflowScreen === "stars-add-unit-edit";
   const unitStars = useStars(starsState ? STARS_UNITS : []);
   // Next (PRD-B5b, phone): rows that aren't starred show no star; a long press opens the row's menu with Star / Unstar.
   // The stars-add-unit-menu screen opens it on an unstarred unit.
   const [rowMenu, setRowMenu] = useState<string | null>(props.workflowScreen === "stars-add-unit-menu" ? "Field Captain" : null);
+  // Next (PRD-B5c, phone): Edit stars on the Starred heading turns on a mode where every row shows its star; Done ends it.
+  // The Starred heading is always there on Next (with "None yet"), so Edit stars has a place before anything is starred.
+  const [editStars, setEditStars] = useState(props.workflowScreen === "stars-add-unit-edit");
   const starsForce = props.roster.forces[0];
   const pool = starsState ? flattenUnits(props.roster).filter((u) => u.forceId === starsForce?.id && u.sectionName !== "Configuration") : flattenUnits(props.roster).filter((u) => u.sectionId === sectionId);
   const [explained, setExplained] = useState<string | null>(() => props.workflowScreen === "add-unit-limit" ? pool.find((u) => u.availability === "locked")?.id ?? null : null);
@@ -1359,7 +1363,17 @@ function AddPane({ props }: { props: ConceptProps }) {
         const roles = [...new Set(pool.map((unit) => unit.sectionName))];
         return <>
           {/* No stars: no Starred group and no hint; the outline stars are how the feature is found. */}
-          {starred.length ? <section className="ux-pool-group" aria-label="Starred"><h4 className="ux-pool-group-head ws-starred-head"><StarredHeadingContent count={starred.length} /></h4><div className="ux-pool">{starred.map(poolRow)}</div></section> : null}
+          {next ? (
+            <section className={`ux-pool-group ux-stars-group ${editStars ? "editing" : ""}`} aria-label="Starred">
+              <div className="ux-stars-head">
+                <h4 className="ux-pool-group-head ws-starred-head"><span className="ws-starred-label"><Star size={12} fill="currentColor" aria-hidden />Starred</span><span>{starred.length || "None yet"}</span></h4>
+                <button type="button" className={`ux-stars-edit ${editStars ? "on" : ""}`} aria-pressed={editStars} onClick={() => setEditStars((on) => !on)}>{editStars ? "Done" : "Edit stars"}</button>
+              </div>
+              {editStars ? <small className="ux-stars-hint">Tap a star to star or unstar a unit.</small> : null}
+              {starred.length ? <div className="ux-pool">{starred.map(poolRow)}</div> : null}
+            </section>
+          ) : null}
+          {!next && starred.length ? <section className="ux-pool-group" aria-label="Starred"><h4 className="ux-pool-group-head ws-starred-head"><StarredHeadingContent count={starred.length} /></h4><div className="ux-pool">{starred.map(poolRow)}</div></section> : null}
           {roles.map((role) => { const rows = rest.filter((unit) => unit.sectionName === role); return rows.length ? <section key={role} className="ux-pool-group" aria-label={role}><h4 className="ux-pool-group-head"><span>{role}</span><span>{rows.length}</span></h4><div className="ux-pool">{rows.map(poolRow)}</div></section> : null; })}
         </>;
       })() : (
@@ -2034,6 +2048,16 @@ function ToolScreenHeader({ props, title, subtitle }: { props: ConceptProps; tit
 }
 
 function RosterAnalyticsScreen({ props }: { props: ConceptProps }) {
+  const next = useNextLook();
+  if (next) {
+    // Next (phone redraw round 3, PRD-B2c, Proposal): three directions, ?analyticsOption=a|b|c (PhoneAnalytics.tsx).
+    return (
+      <>
+        <ToolScreenHeader props={props} title="Roster analytics" subtitle="Compare roster shape" />
+        <RosterAnalyticsNext props={props} />
+      </>
+    );
+  }
   const unitCount = flattenUnits(props.roster).length;
   const profiles = [
     { label: "Speed/Agility", value: 64 },

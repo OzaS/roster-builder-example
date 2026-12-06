@@ -27,7 +27,7 @@
       "platforms": [
         "phone"
       ],
-      "summary": "The approved open lists look carried to the phone screens it had not reached (sources and collections, source detail and update report, the install and picker sheets, read-only rosters, tool pages, Debug and Developer options, the earlier Lookup and the Roster Organizer); styles in the last blocks of src/styles/next/next-phone.css. Phone redraw (user feedback 2026-12-03): source detail, update report and the A3 Requirement check / Roster open action rows redrawn with less on the page (a status that asks for an action is one section anchored by a status edge, as on the roster rows, with its actions right-aligned at its end (option B, user 2026-12-05); facts as plain lines; long lists as one summary row), styles in src/styles/next/next-phone-redraw-a.css, markup in SourceJobs.tsx (Nx* components). Phone review 2026-12-03 (next-phone-redraw-b.css): the Roster Organizer drops Import and New roster (Import in the top bar, New roster is the tab bar's +); icon-only row actions on Add game data and Collection (an icon or a text, never both); the favourite star only on starred rows (a long press stars a row: stars-long-press); the icon-button rule app-wide (2026-12-05: text-only standalone, footer and block buttons).",
+      "summary": "The approved open lists look carried to the phone screens it had not reached (sources and collections, source detail and update report, the install and picker sheets, read-only rosters, tool pages, Debug and Developer options, the earlier Lookup and the Roster Organizer); styles in the last blocks of src/styles/next/next-phone.css. Phone redraw (user feedback 2026-12-03): source detail, update report and the A3 Requirement check / Roster open action rows redrawn with less on the page (a status that asks for an action is one section anchored by a status edge, as on the roster rows, with its actions right-aligned at its end (option B, user 2026-12-05); facts as plain lines; long lists as one summary row), styles in src/styles/next/next-phone-redraw-a.css, markup in SourceJobs.tsx (Nx* components). Phone review 2026-12-03 (next-phone-redraw-b.css): the Roster Organizer drops Import and New roster (Import in the top bar, New roster is the tab bar's +); icon-only row actions on Add game data and Collection (an icon or a text, never both); the favourite star only on starred rows (a long press stars a row: stars-long-press); the icon-button rule app-wide (2026-12-05: text-only standalone, footer and block buttons). Roster analytics, round 3 (PRD-B2c, Proposal): three directions where the figures and the chart carry the presence, no surface or band; ?analyticsOption=a (labelled chart: values at the radar axes, points and roster figures as a two-line summary), b (figures first: open points as the hero with a meter, the profile as a meter list; the default, recommended) or c (titled Profile and Roster sections, a compact radar beside its values, roster figures 2 x 2); all keep the analysis queue to one quiet line per row. Markup in PhoneAnalytics.tsx, styles in src/styles/next/next-phone-analytics.css.",
       "source": "User 2026-12-02: make the remaining screens nicer",
       "open": {
         "phone": "source-detail"
@@ -63,6 +63,22 @@
       "source": "User phone review 2026-12-03 (favourite mark noisy) and decision 2026-12-05 (PRD-B5)",
       "open": {
         "phone": "stars-add-unit-menu"
+      }
+    },
+    {
+      "id": "stars-edit-mode",
+      "title": "Starred entries · Edit stars mode (phone)",
+      "kind": "screen",
+      "status": "proposal",
+      "platforms": [
+        "phone"
+      ],
+      "screen": "stars-add-unit-edit",
+      "variantOf": "stars-add-unit",
+      "summary": "Phone stars, option D beside C (user 2026-12-05: both together). The Starred heading is always shown on Add unit (with None yet before anything is starred) and carries Edit stars; Edit stars turns on a mode where every row shows its star, with a hint line, and becomes Done. Outside the mode, only starred rows show a small filled star and a long press stars a row (stars-long-press).",
+      "source": "User decision 2026-12-05 (PRD-B5b)",
+      "open": {
+        "phone": "stars-add-unit-edit"
       }
     },
     {
