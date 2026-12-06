@@ -66,6 +66,22 @@
       }
     },
     {
+      "id": "stars-edit-mode",
+      "title": "Starred entries · Edit stars mode (phone)",
+      "kind": "screen",
+      "status": "proposal",
+      "platforms": [
+        "phone"
+      ],
+      "screen": "stars-add-unit-edit",
+      "variantOf": "stars-add-unit",
+      "summary": "Phone stars, option D beside C (user 2026-12-05: both together). The Starred heading is always shown on Add unit (with None yet before anything is starred) and carries Edit stars; Edit stars turns on a mode where every row shows its star, with a hint line, and becomes Done. Outside the mode, only starred rows show a small filled star and a long press stars a row (stars-long-press).",
+      "source": "User decision 2026-12-05 (PRD-B5b)",
+      "open": {
+        "phone": "stars-add-unit-edit"
+      }
+    },
+    {
       "id": "roster-organizer",
       "title": "Roster Organizer",
       "kind": "screen",

@@ -3,7 +3,7 @@
  * :root[data-look="next"] and the phone frame / phone Elements panel (as next-phone.css), so Current, tablet, foldable and
  * desktop keep their look.
  * - Dice simulator redesign (dice-simulator-redesign, approved 2026-12-05): PhoneDice.tsx.
- * - The icon-button rule: icon-only row actions on Add game data and Collection; text-only buttons app-wide (approved 2026-12-05).
+ * - Icon buttons scored: icon only, text only, or icon and text (round 3, 2026-12-05); icon-only collection row actions.
  * - Favourite mark option C: stars only on starred rows; long press to star (approved 2026-12-05).
  */
 :root[data-look="next"] :is(.device-frame.phone, .design-elements-panel.phone) {
@@ -72,23 +72,34 @@
   .ux-src-action.ring circle + circle { stroke: currentColor; stroke-linecap: round }
   .ux-src-action.ring b { position: relative; color: var(--ux-ink); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums }
 
-  /* ---------- The icon-button rule app-wide on phone (approved 2026-12-05): a button shows an icon or a text, never both.
-     These standalone, footer and block buttons keep their words and drop the icon. Exempt: menus, tab bars, back patterns,
-     value badges (issue counts, a busy spinner, the opens-in-browser arrow) and rows with a leading glyph. ---------- */
+  /* ---------- Icon buttons, scored (user 2026-12-05, round 3). Three treatments:
+     1 icon only: an industry-standard icon (copy, share, reset, retry, delete); the label stays in the markup, visually
+       hidden, as the accessible name.
+     2 text only: an explanation button whose icon only decorated (Add the data again, Separate 1, Save file…).
+     3 icon and text: the icon marks a chip-like action (Organizer tags, Add force) or fills a big block button (Find,
+       Install it, Create roster…); these keep the markup as it is.
+     The Collection and Add game data row actions (round 1) stay icon only in the markup. ---------- */
+  /* 1 · icon only */
   :is(
-    .ux-force-add,
-    .ux-xp-actions .ux-job-btn, .ux-xp-share,
+    .ux-xp-actions .ux-job-btn:has(> .lucide-copy), .ux-xp-actions .ux-job-btn.primary, .ux-xp-share,
+    .ux-lk-failure .ux-job-btn,
+    .ux-dev-actions > .ux-job-btn:has(> .lucide-copy):has(+ .ux-job-btn > .lucide-trash2),
+    .ux-dev-actions > .ux-job-btn:has(> .lucide-trash2),
+    .ux-dev-actions > .ux-job-btn:not(:only-child):has(> .lucide-rotate-ccw)
+  ) { justify-content: center; gap: 0; min-width: 44px; width: 44px; height: 44px; min-height: 44px; padding: 0; font-size: 0; line-height: 0 }
+  .ux-xp-actions .ux-job-btn.primary, .ux-xp-share { width: 52px; border-radius: 999px }
+  :is(.ux-xp-actions .ux-job-btn, .ux-xp-share, .ux-lk-failure .ux-job-btn, .ux-dev-actions > .ux-job-btn) > svg { width: 18px; height: 18px }
+  .ux-xp-actions.three { grid-template-columns: auto minmax(0, 1fr) auto }
+  .ux-xp-actions:not(.three) { grid-template-columns: minmax(0, 1fr) auto }
+  /* 2 · text only */
+  :is(
     .ux-ro-actions .ux-job-btn,
     .ux-5a-separate-btn,
-    .ux-links-sheet .ux-job-btn,
-    .ux-src-body > .ux-job-btn.block,
-    .ux-lk-body .ux-job-btn,
-    .ux-wb-home-body > .ux-primary, .ux-tool-launch,
-    .ux-organizer-tags button,
-    .ux-dev-actions .ux-job-btn
-  ) > svg:not(.ux-spin):not(.lucide-arrow-up-right) { display: none }
-  .ux-force-add { padding-inline: 16px }
-  .ux-organizer-tags button { padding-inline: 14px }
+    .ux-xp-actions .ux-job-btn:has(> .lucide-download),
+    .ux-lk-body .ux-lk-empty .ux-job-btn,
+    .ux-dev-actions > .ux-job-btn:has(> .lucide-copy):has(+ .ux-job-btn > .lucide-rotate-ccw),
+    .ux-dev-actions > .ux-job-btn:only-child
+  ) > svg { display: none }
 
   /* ---------- Favourite mark, option C (approved 2026-12-05): no star on rows that aren't starred; a starred row shows a small
      filled star in a narrow leading column (tap to unstar). Starring is the row's long-press menu (Star / Unstar). ---------- */
@@ -103,6 +114,17 @@
   .ws-star-row.touch:has(> .ws-star.on) > button:not(.ws-star) { padding-left: 36px !important }
   .ws-starred-head, .ux-pool-group-head.ws-starred-head { color: var(--ux-muted) !important }
   .ws-starred-label svg { color: var(--ux-accent) }
+  /* Option D beside C (2026-12-05): the Starred heading always shows, with Edit stars; in the mode every row shows its star. */
+  .ux-stars-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; margin: 6px 0 0 }
+  .ux-stars-head > .ux-pool-group-head { flex: 1; justify-content: flex-start; gap: 8px; margin: 0 }
+  .ux-stars-head > .ux-pool-group-head > span:last-child { font-weight: 400 }
+  .ux-stars-edit { flex: none; min-height: 36px; margin-right: -4px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--nxp-tonal); color: var(--ux-accent); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer }
+  .ux-stars-edit.on { background: var(--ux-accent); color: var(--ux-accent-ink) }
+  .ux-stars-hint { margin: 0 0 4px; color: var(--ux-muted); font-size: 12px; line-height: 16px }
+  .ux-wb-detail:has(.ux-stars-group.editing) .ux-pool-item.with-star > .ws-star.touch { display: grid; width: 32px; left: 6px }
+  .ux-wb-detail:has(.ux-stars-group.editing) .ux-pool-item.with-star > .ws-star.touch:not(.on) { color: var(--ux-muted) }
+  .ux-wb-detail:has(.ux-stars-group.editing) .ux-pool-item.with-star > .ws-star.touch:not(.on) svg { width: 16px; height: 16px }
+  .ux-wb-detail:has(.ux-stars-group.editing) .ux-pool-item.with-star > .ux-pool-row { padding-left: 38px }
   /* The row's long-press menu: the row lifts above a dimmed page, the menu floats under it (a menu may be a box). */
   .ux-wb-detail:has(> .ux-row-menu-scrim) { position: relative }
   .ux-row-menu-scrim { position: absolute; inset: 0; z-index: 5; background: color-mix(in srgb, var(--ux-bg) 55%, transparent); backdrop-filter: blur(2px) }
