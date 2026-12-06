@@ -1,0 +1,90 @@
+/*
+ * Roster analytics, phone redraw round 3 (PRD-B2c, Proposal): Next track only, phone only. Markup in
+ * concepts/ux/PhoneAnalytics.tsx; ?analyticsOption=a|b|c picks a direction (default A).
+ * Presence comes from the figures and the chart themselves, never from a surface, tile or band.
+ */
+:root[data-look="next"] :is(.device-frame.phone, .design-elements-panel.phone) .nx-analytics {
+  --nxa-grid: color-mix(in srgb, var(--ux-ink) 11%, transparent);
+  --nxa-grid-outer: color-mix(in srgb, var(--ux-ink) 24%, transparent);
+  --nxa-fill: color-mix(in srgb, var(--ux-accent) 26%, transparent);
+  --nxa-track: color-mix(in srgb, var(--ux-ink) 9%, transparent);
+  padding-bottom: 20px;
+
+  /* ---------- The radar (A and C) ---------- */
+  .nxa-svg { display: block; width: 100%; height: 100%; overflow: visible }
+  .nxa-ring, .nxa-spoke { fill: none; stroke: var(--nxa-grid); stroke-width: 1; vector-effect: non-scaling-stroke }
+  .nxa-ring.outer { stroke: var(--nxa-grid-outer) }
+  .nxa-shape { fill: var(--nxa-fill); stroke: var(--ux-accent); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke }
+  .nxa-dot { fill: var(--ux-accent); stroke: var(--ux-bg); stroke-width: 2; vector-effect: non-scaling-stroke }
+
+  /* ---------- Quieter analysis queue (all options): one muted line per row, so the stats lead ---------- */
+  > .nx-analytics-queue { margin-top: 16px }
+  .nx-analytics-queue .ux-source-row { min-height: 44px; padding-block: 6px }
+  .nx-analytics-queue .ux-source-row strong { color: var(--ux-muted); font-size: 15px; line-height: 20px; font-weight: 500 }
+  .nx-analytics-queue .ux-chip { color: var(--ux-ink-tertiary); font-size: 13px; font-weight: 500 }
+
+  /* ---------- A · Labelled chart ---------- */
+  .nxa-summary { display: grid; gap: 2px; margin-top: 6px }
+  .nxa-summary p { margin: 0 }
+  .nxa-points { color: var(--ux-ink); font-size: 17px; line-height: 26px; font-weight: 600 }
+  .nxa-points b { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums }
+  .nxa-points small { color: var(--ux-muted); font-size: 15px; font-weight: 400; font-variant-numeric: tabular-nums }
+  .nxa-figline { display: flex; flex-wrap: wrap; gap: 2px 16px; color: var(--ux-muted); font-size: 15px; line-height: 22px }
+  .nxa-figline span { white-space: nowrap }
+  .nxa-figline b { color: var(--ux-ink); font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums }
+  .nxa-radar { display: grid; justify-items: center; padding: 64px 0 44px }
+  /* Side labels need about 74 px beyond the side vertices (at 0.951 r), so the plot grows as (width / 0.951) - 158 px. */
+  .nxa-plot { position: relative; width: clamp(124px, calc(105% - 158px), 236px); aspect-ratio: 1 }
+  .nxa-axis { position: absolute; display: grid; white-space: nowrap }
+  .nxa-axis.top { justify-items: center; transform: translate(-50%, calc(-100% - 12px)) }
+  .nxa-axis.bottom { justify-items: center; transform: translate(-50%, 10px) }
+  .nxa-axis.right { justify-items: start; transform: translate(10px, -50%) }
+  .nxa-axis.left { justify-items: end; transform: translate(calc(-100% - 10px), -50%) }
+  .nxa-axis small { color: var(--ux-muted); font-size: 12px; line-height: 16px; font-weight: 600 }
+  .nxa-axis strong { color: var(--ux-ink); font-size: 24px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums }
+
+  /* ---------- B · Figures first ---------- */
+  .nxb-hero { display: flex; align-items: center; gap: 14px; min-height: 60px; margin-top: 8px }
+  .nxb-hero > strong { color: var(--ux-ink); font-size: 48px; line-height: 52px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums }
+  .nxb-hero > span { display: grid; gap: 2px; min-width: 0 }
+  .nxb-hero b { color: var(--ux-ink); font-size: 17px; line-height: 22px; font-weight: 700 }
+  .nxb-hero small { color: var(--ux-muted); font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums }
+  .nxb-meter { height: 8px; margin-top: 8px; border-radius: 4px; background: var(--nxa-track); overflow: hidden }
+  .nxb-meter > i { display: block; height: 100%; border-radius: 4px; background: var(--ux-accent) }
+  .nxb-meter.over > i { background: var(--ux-err) }
+  .nxb-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px }
+  .nxb-figs > span { display: grid; gap: 0; min-width: 0 }
+  .nxb-figs strong { color: var(--ux-ink); font-size: 26px; line-height: 30px; font-weight: 700; font-variant-numeric: tabular-nums }
+  .nxb-figs small { color: var(--ux-muted); font-size: 13px; line-height: 18px }
+  .nxb-profile { display: grid; margin-top: 16px }
+  .nxb-profile > .ux-lookup-title { min-height: 18px; margin: 4px 0 2px }
+  .nxb-profile > .ux-lookup-title strong { color: var(--ux-muted); font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0; text-transform: none }
+  .nxb-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 12px; padding: 6px 0 8px }
+  .nxb-row > span { color: var(--ux-ink); font-size: 15px; line-height: 20px; font-weight: 500 }
+  .nxb-row > strong { color: var(--ux-ink); font-size: 17px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums }
+  .nxb-row > i { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--nxa-track); overflow: hidden }
+  .nxb-row > i > b { display: block; height: 100%; border-radius: 4px; background: var(--ux-accent) }
+
+  /* ---------- C · Chart beside its values ---------- */
+  .nxc-section { display: grid; margin-top: 14px }
+  .nxc-title { margin: 0; color: var(--ux-ink); font-size: 17px; line-height: 22px; font-weight: 700 }
+  .nxc-insight { margin: 2px 0 0; color: var(--ux-muted); font-size: 13px; line-height: 18px }
+  .nxc-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 20px; margin-top: 14px }
+  .nxc-plot { width: 100%; max-width: 176px; aspect-ratio: 1; justify-self: center; padding: 4px; box-sizing: border-box }
+  .nxc-list { display: grid; margin: 0 }
+  .nxc-list > div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-height: 32px; align-items: center }
+  .nxc-list dt { min-width: 0; color: var(--ux-muted); font-size: 14px; line-height: 18px }
+  .nxc-list .top dt { color: var(--ux-ink); font-weight: 600 }
+  .nxc-list dd { margin: 0; color: var(--ux-ink); font-size: 20px; line-height: 24px; font-weight: 700; font-variant-numeric: tabular-nums }
+  .nxc-figs { display: grid; grid-template-columns: max-content max-content; gap: 6px 36px; margin-top: 8px }
+  .nxc-figs > span { display: flex; align-items: baseline; gap: 8px; min-width: 0 }
+  .nxc-figs strong { color: var(--ux-ink); font-size: 28px; line-height: 34px; font-weight: 700; font-variant-numeric: tabular-nums }
+  .nxc-figs small { white-space: nowrap; color: var(--ux-muted); font-size: 14px; line-height: 18px }
+}
+
+/* Dark: the same shape a step stronger in fill, the grid a step lighter. */
+:root[data-look="next"] :is(.device-frame.phone, .design-elements-panel.phone) .ux-screen:not(.light) .nx-analytics {
+  --nxa-fill: color-mix(in srgb, var(--ux-accent) 32%, transparent);
+  --nxa-grid: color-mix(in srgb, var(--ux-ink) 13%, transparent);
+  --nxa-track: color-mix(in srgb, var(--ux-ink) 12%, transparent);
+}

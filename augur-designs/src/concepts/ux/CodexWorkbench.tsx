@@ -24,6 +24,7 @@ import { APP_DEVELOPER_SCREENS, DebugNavRow, DebugScreen, DeveloperOptionsNavRow
 import { useNextLook } from "../../look";
 import { NextBudgetStrip } from "./NextLook";
 import { DiceSimulatorNext } from "./PhoneDice";
+import { RosterAnalyticsNext } from "./PhoneAnalytics";
 import { BackOrTitle, BudgetMeter, Chip, ExpandableBudget, RosterMoreMenu, RosterShareButton, TreeUnitMain, countSections, flattenUnits, priceLabel, rosterChecks, shellClass, StatusGlyph, SubscriptionGate } from "./uxShared";
 
 /** R2-02 (F4b, approved 2026-11-07): the gallery screens of names and the points limit. The unit details ones open "Squad A";
@@ -2047,6 +2048,16 @@ function ToolScreenHeader({ props, title, subtitle }: { props: ConceptProps; tit
 }
 
 function RosterAnalyticsScreen({ props }: { props: ConceptProps }) {
+  const next = useNextLook();
+  if (next) {
+    // Next (phone redraw round 3, PRD-B2c, Proposal): three directions, ?analyticsOption=a|b|c (PhoneAnalytics.tsx).
+    return (
+      <>
+        <ToolScreenHeader props={props} title="Roster analytics" subtitle="Compare roster shape" />
+        <RosterAnalyticsNext props={props} />
+      </>
+    );
+  }
   const unitCount = flattenUnits(props.roster).length;
   const profiles = [
     { label: "Speed/Agility", value: 64 },
