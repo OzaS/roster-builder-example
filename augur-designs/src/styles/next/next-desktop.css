@@ -1,18 +1,20 @@
-/* The proposed look ("next") for the desktop library. Scope every rule to :root[data-look="next"]. See next-shared.css. */
+/* The open look for the desktop library (AI-1, promoted to Current 2026-12-06): rules scoped to :root[data-look] apply on every
+   track. Not built and still on :root[data-look="next"]: the docked unit panel (D1), the status bar under the editor, the Dice
+   simulator (T1), icon-only buttons (B1), A3. See next-shared.css. */
 /*
- * Everything sits in one nested block, so every rule starts with :root[data-look="next"] and applies only inside the
+ * Everything sits in nested blocks, so every rule starts with :root[data-look] and applies only inside the
  * desktop window (.dt-app). The tablet reuses `.dt-app.tb-shim` for shared workspace controls; :not(.tb-shim) keeps it out.
- * Not approved (DEC-051): the approved desktop design is the look "current".
  *
  * Desktop reading of the language:
  * - Two tones, no boxes: side areas (rail, catalogue) on the window canvas, the work area on the pane tone, one hairline
  *   between them. The chrome row is 44 px and the points line is its bottom edge.
  * - Rows are rounded shapes (hover, pressed, selected); no dividers between rows, no icon tiles, no row chevrons.
- * - Type: 13 px body and controls on macOS (14 px on Windows), 12 px metadata, sentence-case labels, nothing under 12 px.
+ * - Type: 14 px body and controls (AI1-D1: as built, approved 2026-12-06; Next drew 13 px on macOS), 12 px metadata,
+ *   sentence-case labels, nothing under 12 px.
  * - Corners: 6 px controls, 8 px rows, 10 px overlays on macOS; 4 / 4 / 8 px on Windows.
  */
-:root[data-look="next"] .dt-app:not(.tb-shim) {
-  --nxd-body: 13px;
+:root[data-look] .dt-app:not(.tb-shim) {
+  --nxd-body: 14px;
   --nxd-meta: 12px;
   --nxd-r-control: 6px;
   --nxd-r-row: 8px;
@@ -155,9 +157,16 @@
   .dte-readonly { margin: 0 12px 8px; border: 0; border-radius: var(--nxd-r-row) }
   @container (max-width: 470px) { .dte-unit-row::before { left: 9px } .dte-unit-row .dt-roster-unit { padding-left: 22px } }
 
+}
+
+/* Not built: the status bar under the editor (part of the open lists look drawing; the app has none yet). Stays on Next. */
+:root[data-look="next"] .dt-app:not(.tb-shim) {
   /* Status bar under the editor: data version, open points, key hints. */
   .nxd-status { height: 26px; gap: 16px; padding: 0 12px; background: transparent; font-size: var(--nxd-meta) }
   .nxd-status kbd { margin-right: 4px }
+}
+
+:root[data-look] .dt-app:not(.tb-shim) {
 
   /* ---- Unit dialog: the dialog floats, so it keeps its box; inside it the option groups are open rows. ---- */
   .dtu-dialog.dt-inspector { border-radius: var(--nxd-r-overlay) }
@@ -349,7 +358,7 @@
 
 /* Pressed state for every other desktop button, at the specificity of the approved hover rule (`.dt-app button:hover`),
    so it answers a press without overriding selected or toned states. */
-:root[data-look="next"] :where(.dt-app:not(.tb-shim)) button:where(:active:not(:disabled)) { background: color-mix(in srgb, var(--dt-text) 12%, transparent) }
+:root[data-look] :where(.dt-app:not(.tb-shim)) button:where(:active:not(:disabled)) { background: color-mix(in srgb, var(--dt-text) 12%, transparent) }
 
 /* Unit panel (user, 2026-11-22): the unit editor docked as the editor's right panel, shown or hidden with the toolbar's
    panel toggle like the tablet's Unit details pane, and resizable like the catalogue (the column is set inline); hidden, a unit opens in the dialog. Horizontal space is cheap on desktop. */
@@ -362,7 +371,7 @@
 /* Tree hierarchy (user, 2026-11-22, option B of three): force, section and unit read as three levels by weight, colour and
    position, not size. The force starts at the edge under a rule, heavier; sections are indented, muted and lighter; units sit
    one step further in. */
-:root[data-look="next"] .dt-app {
+:root[data-look] .dt-app {
   .dte-force { padding-top: 10px; border-top: 1px solid var(--dt-border) }
   .dt-force-heading.dte-force-heading { padding-left: 0 }
   .dte-force-name strong { font-weight: 750 }
@@ -372,12 +381,12 @@
   .dte-unit-row { margin-left: 14px }
 }
 
-/* ============================== remaining screens (Proposal "open-look-desktop-sweep", 2026-12-05) ============================== */
+/* ============================== remaining screens ("open-look-desktop-sweep", 2026-12-05; built with AI-1) ============================== */
 /* The open look carried to the desktop screens the approved open lists look and unit panel had not reached, as the phone and
    tablet sweeps did (gallery PR #73): groups lose boxes, dividers and pills; notices are a soft tint; tables keep their row lines
    without an outer box or header band; weights 400 / 600 / 700; no uppercase micro-labels; nothing under 12 px. The docked unit
    panel, the page panel's smaller corner, the title bar, the catalogue limit chip and the tree's force rule stay as approved. */
-:root[data-look="next"] .dt-app:not(.tb-shim) {
+:root[data-look] .dt-app:not(.tb-shim) {
   /* Buttons: a secondary is a quiet filled shape, no outline (the primary keeps its fill); labels 600. */
   .dtp-btn { font-weight: 600 }
   .dtp-btn:not(.primary):not(.confirm):not(.dts-link) { border-color: transparent; background: var(--nxd-hover) }
@@ -484,7 +493,7 @@
 /* The phone run's direction (next-phone-redraw-a/-b.css) at desktop width. Markup: DesktopNext.tsx (NxdSection), the Next
    branches in DesktopPages.tsx (source detail, update banner) and DesktopSourceFlows.tsx (last update, update report, collection
    row actions), DesktopDice.tsx (Dice simulator). Proposals: open-look-desktop-sweep, desktop-dice-simulator. */
-:root[data-look="next"] .dt-app:not(.tb-shim) {
+:root[data-look] .dt-app:not(.tb-shim) {
   --nxd-raised: color-mix(in srgb, var(--ux-surface-2) 70%, var(--dt-pane));
   --nxd-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 22px -6px rgba(0, 0, 0, .45);
   --nxd-tonal: color-mix(in srgb, var(--dt-accent) 14%, transparent);
@@ -584,17 +593,14 @@
   .nxd-change-group ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; font-size: var(--nxd-body); line-height: 19px }
   .nxd-changes .nxd-link { margin-top: 8px }
 
+}
+
+/* Not built: an icon or a text, never both (B1 undecided; AI1-I1 keeps the icons), the A3 action rows and the Dice simulator (T1). Stay on Next. */
+:root[data-look="next"] .dt-app:not(.tb-shim) {
   /* ---- Icons and text (user 2026-12-03): a button shows an icon or a text, never both. Text buttons drop their icon; row
      actions in lists are icons (DesktopSourceFlows ListingAction), with the full action as name and tooltip. ---- */
   .dtp-btn:not(.nxd-icon-btn) > svg, .dt-unit-actions button > svg, .dt-add-force > svg, .dts-text-btn > svg, .dt-start-actions > .dt-primary > svg:first-child { display: none }
 
-  /* ---- A quieter favourite mark (R2-03 stars): smaller; the outline faint; the starred star small and filled; the Starred heading
-     muted like the other group headings, its glyph in the accent. ---- */
-  .ws-star svg { width: 13px; height: 13px; stroke-width: 1.7 }
-  .ws-star:not(.on) { color: color-mix(in srgb, var(--dt-muted) 60%, transparent) }
-  .ws-star.on svg { width: 12px; height: 12px }
-  .ws-starred-head { color: var(--dt-muted) !important }
-  .ws-starred-label svg { color: var(--dt-accent) }
 
   /* ---- A3 action rows (Requirement check, Roster open; user 2026-12-03: "buttons look odd"): a line's button sits on the
      line's text column, compact, under its words (the missing variant's Install filled, the others tonal); the dialog's foot
@@ -655,4 +661,27 @@
   .nxd-dice-hist:hover > svg, .nxd-dice-hist:focus-visible > svg { opacity: 1 }
   .nxd-dice-empty { margin: 0 10px; color: var(--dt-muted); font-size: var(--nxd-body); line-height: 19px }
   @container (max-width: 900px) { .dtp-page.nxd-dice { grid-template-columns: 280px minmax(0, 1fr) } .nxd-dice-recent { display: none } }
+}
+
+/* As built (AI-1): Lookup with no entry open (start, loading, failed, no results, a reference unavailable) and without game data
+   keeps its boxed panes; the panes open up once an entry shows. The user found the open version of these states unclear
+   (2026-12-05: messages floating with no edge between the panes); a redraw is still to come. */
+:root[data-look] .dt-app:not(.tb-shim) {
+  .dtp-lookup10 .dtp-split.lookup:not(:has(.ux-lk-detail)) { gap: 12px }
+  .dtp-lookup10 .dtp-split.lookup:not(:has(.ux-lk-detail)) > .dtp-card, .dtp-lookup10 .dtp-card.dtl-nodata { background: var(--dt-pane); border: 1px solid var(--dt-border); border-radius: 16px }
+  &.dt-hub .dtp-lookup10 .dtp-split.lookup:not(:has(.ux-lk-detail)) > .dtp-card, &.dt-hub .dtp-lookup10 .dtp-card.dtl-nodata { background: var(--dt-bg) }
+  &.light.dt-hub .dtp-lookup10 .dtp-split.lookup:not(:has(.ux-lk-detail)) > .dtp-card, &.light.dt-hub .dtp-lookup10 .dtp-card.dtl-nodata { background: var(--dt-pane) }
+  .dtp-lookup10 .dtp-split.lookup:not(:has(.ux-lk-detail)) > .dtp-list { padding-right: 0 }
+  .dtp-lookup10 .dtp-split.lookup:not(:has(.ux-lk-detail)) > .dtp-detail { border-left: 1px solid var(--dt-border); padding: 20px }
+}
+
+/* As built (AI-1): the desktop's quieter favourite mark (the app built the desktop Next star with the open look). */
+:root[data-look] .dt-app:not(.tb-shim) {
+  /* ---- A quieter favourite mark (R2-03 stars): smaller; the outline faint; the starred star small and filled; the Starred heading
+     muted like the other group headings, its glyph in the accent. ---- */
+  .ws-star svg { width: 13px; height: 13px; stroke-width: 1.7 }
+  .ws-star:not(.on) { color: color-mix(in srgb, var(--dt-muted) 60%, transparent) }
+  .ws-star.on svg { width: 12px; height: 12px }
+  .ws-starred-head { color: var(--dt-muted) !important }
+  .ws-starred-label svg { color: var(--dt-accent) }
 }

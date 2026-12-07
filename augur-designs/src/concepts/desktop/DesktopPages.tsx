@@ -6,14 +6,14 @@ import { comboFromEvent, defaultBindings, formatCombo, hasCommandModifier, keyAc
 import { jobPercent, type WorkspaceJobs } from '../workspace/Jobs';
 import { ADD_DATA_SUB, ADD_FROM_LINK, INSTALL_FILE, NO_DATA } from '../workspace/CollectionLinks';
 import { Chip, Segmented, Switch } from '../workspace/Primitives';
-import { NxdFacts, NxdSection, useDesktopNext } from './DesktopNext';
+import { NxdFacts, NxdSection, useDesktopOpen } from './DesktopNext';
 
 /** DEC-050: desktop pages have no title row (the rail and the hub tab show where you are); screen readers keep a heading. */
 export const PageTitle = ({ children }: { children: ReactNode }) => <h1 className="dt-visually-hidden">{children}</h1>;
 import type { Notify } from '../workspace/Toasts';
 import './desktop-pages.css';
 import './desktop-gaps.css';
-import { useNextLook } from '../../look';
+import { useOpenLook } from '../../look';
 import { ExportDialog, primaryForce, specialRoster, type ExportRoster } from './DesktopEditorFlows';
 import { AddCollectionDialog, AddDataCollections, AddDataPreviewStates, CollectionView, FIRST_RUN_NO_PRESET, FirstRunPreviewStates, useFlowStore, GitHubSearchView, LastUpdateCard, LastUpdateStates, SourceStatus, UpdateReportView, flowSourceId, isAddFlow, sourceStatusText, useRosterChecks, type SourceStatusKind } from './DesktopSourceFlows';
 
@@ -53,10 +53,10 @@ export function DesktopRosters({ initialRosters, onOpen, onCreate, onImport, not
   const attentionCount = rosters.filter(needsAttention).length;
   const duplicate = (r: RosterSummary) => { const copy = { ...r, name: `Copy of ${r.name}`, opened: 'Just now', mark: r.mark }; setRosters(list => [copy, ...list]); setSelected(copy.name); notify(`Duplicated as “${copy.name}”`); };
   const remove = (r: RosterSummary) => { const before = rosters; setRosters(list => list.filter(x => x.name !== r.name)); setSelected(rosters.find(x => x.name !== r.name)?.name ?? ''); notify(`Deleted “${r.name}”`, { action: { label: 'Undo', run: () => { setRosters(before); setSelected(r.name); } } }); };
-  const next = useNextLook();
-  // The proposed look (src/look.ts): one toolbar, the list without a card (sortable headings, the faction in its own
-  // column, status in words) and the details as an open column behind a hairline. Not approved (DEC-051).
-  if (next) {
+  const openLook = useOpenLook();
+  // The open look (src/look.ts; built with AI-1): one toolbar, the list without a card (sortable headings, the faction in its own
+  // column, status in words) and the details as an open column behind a hairline.
+  if (openLook) {
     const statusWords = (r: RosterSummary) => r.status === 'issues' ? <span className="nxd-status-words warn"><AlertTriangle size={13} />{r.issues} {r.issues === 1 ? 'issue' : 'issues'}</span>
       : r.status === 'data-changed' ? <span className="nxd-status-words accent"><CircleAlert size={13} />Data changed</span>
         : r.status === 'faction-removed' ? <span className="nxd-status-words err"><CircleAlert size={13} />Faction removed</span>
@@ -216,7 +216,7 @@ export function DesktopSources({ notify, jobs, selectedId, onSelect, onOpenJobs,
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [addingCollection, setAddingCollection] = useState(initialCollection !== undefined);
   // Next (desktop redraw, user 2026-12-03 / 2026-12-05): the source detail and the update banner as raised sections.
-  const nx = useDesktopNext();
+  const nx = useDesktopOpen();
   useEffect(() => { setConfirmRemove(false); }, [selectedId]);
   useRosterChecks(jobs, notify, setSelectedId);
   const update = (ids: string[]) => { jobs.startUpdate(ids); onOpenJobs(); };
