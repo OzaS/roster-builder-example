@@ -1,5 +1,5 @@
 import { LayerCheckElement, LayerControls, LayerGroupsElement, LayerOrderElement, LayerRowStates, ReviewLinesElement } from "../concepts/layers/LayersElements";
-import { useNextLook, useTrack } from "../look";
+import { useNextLook, useOpenLook, useTrack } from "../look";
 import { screenOnTrack } from "../nextTrack";
 import { PhoneSearchHeader } from "../concepts/ux/PhoneSearchHeader";
 import { PhoneListsFilters } from "../concepts/ux/PhoneListsFilters";
@@ -165,6 +165,7 @@ function WorkbenchElements({
   onToggleOption: (id: string) => void;
 }) {
   const nextLook = useNextLook(); // A3 (Next): the add-on and variant pieces show only on Next
+  const openLook = useOpenLook(); // the open look (AI-1, promoted): every track
   const checks = rosterChecks(roster);
   const profileUnit = flattenUnits(roster).find((unit) => unit.detail) ?? selectedUnit;
 
@@ -835,10 +836,10 @@ function WorkbenchElements({
         <MigrationReportBody />
       </ElementSection>
 
-      {/* Phone redraw (Next track, Proposal open-look-phone-sweep, user 2026-12-03; option B 2026-12-05). Shown only on Next, so the Current Elements view stays as it was. */}
-      {nextLook ? (
+      {/* Phone redraw (open-look-phone-sweep, user 2026-12-03; option B 2026-12-05), built with AI-1 (S1, S2, B2) and promoted to Current. */}
+      {openLook ? (
         <ElementSection title="Status Edge Section · Action Row">
-          <small className="ux-elements-note">Next · Proposal (phone redraw, user 2026-12-03; grouping option B chosen 2026-12-05): a status that asks for an action is one section with no surface, anchored by a 4 pt status edge down its left side as on the roster rows (accent changed by an update, green ok, amber needs something, red failed or faction removed, grey off). Icon and title line, a few plain lines on the text column, the actions right-aligned at its end: one filled primary; a secondary is quiet text; a section's only, non-committing action is tonal. A section that opens something is one button with a chevron. At the foot of a sheet or page the buttons stack, primary on top. Around it, the quiet parts: facts as plain lines without labels, a long list as one summary row.</small>
+          <small className="ux-elements-note">Built with AI-1 (S1, S2, B2; phone redraw, user 2026-12-03; grouping option B chosen 2026-12-05): a status that asks for an action is one section with no surface, anchored by a 4 pt status edge down its left side as on the roster rows (accent changed by an update, green ok, amber needs something, red failed or faction removed, grey off). Icon and title line, a few plain lines on the text column, the actions right-aligned at its end: one filled primary; a secondary is quiet text; a section's only, non-committing action is tonal. A section that opens something is one button with a chevron. At the foot of a sheet or page the buttons stack, primary on top. Around it, the quiet parts: facts as plain lines without labels, a long list as one summary row.</small>
           <NxSection icon={<CircleArrowUp size={20} />} title="Update available" sub="Version 7d6c5b4 · 2026-10-14" actions={<><NxButton tone="quiet">View on GitHub</NxButton><NxButton tone="primary">Update</NxButton></>}>
             <NxLines lines={[["Changed", "Northern Realms, Glass Legion"], ["New", "Hollow Crown"]]} />
           </NxSection>

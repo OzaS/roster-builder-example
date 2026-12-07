@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Archive, ArrowDownToLine, ArrowLeft, ArrowUpRight, Bell, Check, ChevronDown, ChevronRight, Circle, CircleArrowUp, CircleCheck, CircleHelp, ClipboardPaste, Link2, Clock, Copy, Database, Download, Ellipsis, FileArchive, FileInput, FileText, FolderGit2, FolderOpen, Globe, Hand, History, Info, Library, ListChecks, LoaderCircle, Lock, Minus, OctagonAlert, Plus, RefreshCw, Search, Star, Trash2, TextCursorInput, TriangleAlert, Ungroup, Upload, Wifi, X } from "lucide-react";
 import type { ConceptProps } from "../shared";
-import { useNextLook } from "../../look";
+import { useNextLook, useOpenLook } from "../../look";
 import { Chip } from "./uxShared";
 import { ExportActions, STORED_PRINT_ROWS } from "./PhoneExport";
 import { ADD_DATA_SUB, ADD_FROM_LINK, DATA_REPO, DATA_SEARCH, EXAMPLE_SEARCH_SYSTEM, FINDING, FOUND_COLLECTION, GUIDE, GUIDE_KINDS_TITLE, GUIDE_NO_COLLECTION, GuideGroups, GuideKinds, INSTALL_FILE, LINK_HELPER, LINK_LABEL, LINK_SAMPLES, NEED_LINK, NO_DATA, NOTHING_FOUND, PASTE_LINK, SEVERAL, SEVERAL_COLLECTIONS, TOUCH_GUIDE_GROUPS, dataSearchQuery, foundIn, type RepoCollection } from "../workspace/CollectionLinks";
@@ -916,7 +916,7 @@ export function LocalSourceNote() {
 // ---------------------------------------------------------------- source detail with update states
 
 export function SourceUpdateCard() {
-  if (useNextLook()) return <NxUpdateSection />;
+  if (useOpenLook()) return <NxUpdateSection />;
   return (
     <section className="ux-src-card update">
       <header><CircleArrowUp size={18} /><span><strong>Update available</strong><small>Version 7d6c5b4 · 2026-10-14</small></span></header>
@@ -933,7 +933,7 @@ export function SourceUpdateCard() {
 }
 
 export function LastUpdateCard({ onReport, checked = true }: { onReport?: () => void; checked?: boolean }) {
-  if (useNextLook()) return <NxLastUpdateSection onReport={onReport} checked={checked} />;
+  if (useOpenLook()) return <NxLastUpdateSection onReport={onReport} checked={checked} />;
   return (
     <section className="ux-src-card">
       <header><History size={18} /><span><strong>Updated today from 1a2b3c4 to a1b2c3d</strong><small>{checked ? "3 rosters checked: 1 unchanged, 2 changed" : "3 rosters not checked yet"}</small></span></header>
@@ -954,7 +954,7 @@ const VERSION_OLDEST: ExampleVersion = { commit: "5e6f7a8", date: "Sep 2, 2026",
  * the version in use first ("· In use"), then each kept version, newest first, with its line and Switch to this version / Delete.
  */
 export function SourceVersions({ older = false, onDelete }: { older?: boolean; onDelete?: () => void }) {
-  if (useNextLook()) return <NxVersions older={older} onDelete={onDelete} />;
+  if (useOpenLook()) return <NxVersions older={older} onDelete={onDelete} />;
   const inUse = older ? VERSION_PREVIOUS : VERSION_NEWEST;
   const kept = older ? [VERSION_NEWEST, VERSION_OLDEST] : [VERSION_PREVIOUS, VERSION_OLDEST];
   return (
@@ -978,7 +978,7 @@ export function SourceVersions({ older = false, onDelete }: { older?: boolean; o
 
 /** Top of the source detail when the version in use is older than a kept one: one row that switches to the newest kept version. */
 export function OlderVersionRow({ commit = VERSION_NEWEST.commit }: { commit?: string }) {
-  if (useNextLook()) return <NxOlderSection commit={commit} />;
+  if (useOpenLook()) return <NxOlderSection commit={commit} />;
   return (
     <button type="button" className="ux-src-card ux-src-older" aria-label={`Using an older version. Switch to ${commit}`}>
       <header><History size={18} /><span><strong>Using an older version · Switch to {commit}</strong></span><ChevronRight size={16} /></header>
@@ -1024,7 +1024,7 @@ export function ActionMenuDialog({ inline = false }: { inline?: boolean }) {
  * (unresolved references, duplicate IDs …) start folded behind "Show {n}" and unfold on request.
  */
 export function ImportReportGroups({ expanded = false, onToggle }: { expanded?: boolean; onToggle?: () => void }) {
-  if (useNextLook()) return <NxImportReport expanded={expanded} onToggle={onToggle} />;
+  if (useOpenLook()) return <NxImportReport expanded={expanded} onToggle={onToggle} />;
   return (
     <>
       <div className="ux-src-section-head"><span className="ux-result-label">Import report</span><button type="button" className="ux-job-link" aria-expanded={expanded} onClick={onToggle}>{expanded ? "Hide" : "Show 3"}</button></div>
@@ -1051,7 +1051,7 @@ function DetailRow({ label, value, action }: { label: string; value: string; act
 }
 
 export function SourceDetailScreen({ props }: { props: ConceptProps }) {
-  return useNextLook() ? <SourceDetailNext props={props} /> : <SourceDetailCurrent props={props} />;
+  return useOpenLook() ? <SourceDetailNext props={props} /> : <SourceDetailCurrent props={props} />;
 }
 
 function SourceDetailCurrent({ props }: { props: ConceptProps }) {
@@ -1290,7 +1290,7 @@ function NxReportBody({ checked = true }: { checked?: boolean }) {
 const DATA_CHANGES = <div className="ux-src-group"><DetailRow label="Glass Legion" value="r12 → r14" /><DetailRow label="Northern Realms" value="r30 → r31" /><DetailRow label="Hollow Crown" value="New" /><DetailRow label="Salt Kings" value="Removed" /></div>;
 
 export function MigrationReportBody({ checked = true }: { checked?: boolean }) {
-  if (useNextLook()) return <NxReportBody checked={checked} />;
+  if (useOpenLook()) return <NxReportBody checked={checked} />;
   if (!checked) {
     return (
       <>
@@ -1721,7 +1721,7 @@ export function SearchGitHubScreen({ props }: { props: ConceptProps }) {
 }
 
 export function MigrationReportScreen({ props }: { props: ConceptProps }) {
-  const nx = useNextLook();
+  const nx = useOpenLook();
   const [preview, setPreview] = useState<"checked" | "not-checked">("checked");
   return (
     <>

@@ -1,7 +1,7 @@
 import { AlertTriangle, Check, ChevronDown, Languages, LoaderCircle, Palette, Upload, X } from "lucide-react";
 import { useState } from "react";
 import type { ConceptProps } from "../shared";
-import { useNextLook } from "../../look";
+import { useOpenLook } from "../../look";
 
 // Battle Augur 6C: a design preview of the shipped local import flow, not a file validator.
 // State buttons make the native picker's outcomes reviewable in the web gallery.
@@ -19,7 +19,7 @@ export function AppearancePreferences({ props, states = false }: { props?: Conce
   const [language, setLanguage] = useState(props?.language ?? "en");
   const [mode, setMode] = useState(props?.themePreference ?? props?.themeMode ?? "system");
   const [outcome, setOutcome] = useState<Outcome>("idle");
-  const next = useNextLook();
+  const openLook = useOpenLook();
   // Proposed look: Colour scheme and Language are one row each (label left, the chosen value right) that opens its choices in place.
   const [openRow, setOpenRow] = useState<"scheme" | "language" | null>(null);
   const busy = outcome === "importing";
@@ -41,7 +41,7 @@ export function AppearancePreferences({ props, states = false }: { props?: Conce
     </div><p className="ux-hint">Native app: system JSON picker; 16 KiB schemes, 128 KiB language packs, eight of each. Reimport the same ID or locale to replace. Errors preserve the current choice.</p></details>;
   const swatch = (accent: string) => <span aria-hidden className="ux-nx-swatch">{["var(--ux-bg)", accent, "var(--ux-cool)"].map((color, i) => <span key={i} style={{ background: color }} />)}</span>;
   const languages = [["en", "English"], ["fr", "Français · imported"]] as const;
-  if (next) return <div className="ux-appearance-preferences ux-nx-appearance">
+  if (openLook) return <div className="ux-appearance-preferences ux-nx-appearance">
     <div className="ux-result-label">Appearance</div>
     <div className="ux-nx-setting">
       <span className="ux-nx-setting-label">Theme</span>
