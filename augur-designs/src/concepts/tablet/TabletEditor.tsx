@@ -7,7 +7,7 @@ import { Count, FoldSection, RadioRow, SeparateRow, ToggleRow } from '../ux/Mobi
 import { galleryExportFormat, unitName, PRIMARY_FORCE_ID, ROLES, forceOf, groupLimit, rosterIssues, unitCost, useRosterHistory, type EditorUnit, type Force, type ExportRoster, type ImportResult, type ReadOnlyInfo, type RosterIssue } from '../desktop/DesktopEditorFlows';
 import { rosterLibrary } from '../desktop/desktopData';
 import type { RosterUnit } from '../../types';
-import { useTabletNextLook, type TabletEnv } from './tabletEnv';
+import { useTabletNextLook, useTabletOpenLook, type TabletEnv } from './tabletEnv';
 import { HintButton } from './TabletHint';
 import { useBarItems, type BarItem, type BarMenuItem } from '../foldable/duoBarItems';
 import { StateChip } from '../workspace/StateChip';
@@ -75,7 +75,7 @@ export function TabletEditor({ env, notify, light, rosterName, from, start = 'ed
   const fold = env.fold;
   const vertical = env.bars === 'vertical';
   // Proposed look: one toolbar (the pane toggles sit in it), no title bars inside the panes, the section's Add as a round button in its heading.
-  const next = useTabletNextLook(env);
+  const next = useTabletOpenLook(env);
   const mode: Mode = fold ? (env.width >= 700 ? 'two' : 'single') : env.widthClass === 'expanded' ? 'three' : env.width < 700 ? 'single' : 'two';
   // Under 440 logical px (split view at a larger text size) the header keeps Back, the roster mark, the points and More;
   // undo and redo move into More (UX-025: collapse rather than clip). With vertical bars they are toolbar items instead.
@@ -459,7 +459,7 @@ function CataloguePanel({ env, variant, query, onQuery, role, onRole, forces, ta
   /** R2-03 (F4c): starred units (a Starred group first; the star before each name). Absent: the catalogue as before. */
   stars?: ReturnType<typeof useStars>;
 }) {
-  const next = useTabletNextLook(env);
+  const next = useTabletOpenLook(env);
   const matches = (e: CatalogueEntry) => e.name.toLowerCase().includes(query.trim().toLowerCase()) && (role === 'All' || e.role === role);
   // DEC-054: the limit explanation of one row at a time; a press shows it for a few seconds, a second press hides it.
   const [explained, setExplained] = useState<string | null>(null);
@@ -550,7 +550,7 @@ function useEdgeFade(ref: RefObject<HTMLElement | null>, active: string) {
 }
 
 function ReadOnlyCataloguePane({ env, info, onFindData, onClose }: { env: TabletEnv; info: ReadOnlyInfo; onFindData: () => void; onClose: () => void }) {
-  const next = useTabletNextLook(env);
+  const next = useTabletOpenLook(env);
   return <aside className="tbe-pane tbe-catalogue pane" aria-label="Unit catalogue">
     {!next && <header className="tbe-pane-head"><span><strong>Unit catalogue</strong></span>
       <HintButton hint="Hide the catalogue (More → Show catalogue brings it back)" input={env.input} side="bottom" wrapClassName="end" aria-label="Hide catalogue" className="tbe-icon small" onClick={onClose}><PanelLeftClose size={18} /></HintButton></header>}
@@ -615,20 +615,25 @@ function UnitDetail({ unit, env, force, faction, total, issue, readOnly, separat
   // The unit's model count is the sum of its groups; every model beyond the first of the unit costs the same (+12 pts).
   const setStacks = (next: number[]) => { const models = next.reduce((n, c) => n + c, 0); onUpdate({ stacks: next.length > 1 ? next : undefined, models, points: unit.points + (models - unit.models) * 12 }); };
   const [move, defence, resolve, health] = unitProfile(unit);
-  const next = useTabletNextLook(env);
-  // Proposed look: name and cost on one line, the actions as text buttons, option groups as open rows (no boxes), costs on the right.
+  const next = useTabletOpenLook(env);
+  const iconOnly = useTabletNextLook(env); // B1 (an icon or a text, never both) is undecided: icon-only actions stay a Next proposal
+  // Open look (built, AI-1): name and cost on one line, the actions as text buttons, option groups as open rows (no boxes), costs on the right.
   if (next) return <section className="ux-mobile-unit-options tbe-detail tbe-nx-detail">
     <div className="tbe-unit-title">
       <span><h2>{unitName(unit)}</h2>{unit.customName && <p className="tbe-unit-entry">{unit.name}</p>}</span>
       <strong>{cost}<small> pts</small></strong>
     </div>
     <p className="tbe-nx-context">{unit.role} · {force.name} · {share}% of roster</p>
-    {/* Tablet redraw (user 2026-12-03): an icon or a text, never both; the unit actions are icons named by their action. */}
-    <div className="tbe-unit-actions tbr-icon-acts" role="toolbar" aria-label={`Actions for ${unitName(unit)}`}>
+    {/* Built (AI1-I1): the actions keep their icon beside the word. Next (B1, a proposal): icons only, named by their action. */}
+    {iconOnly ? <div className="tbe-unit-actions tbr-icon-acts" role="toolbar" aria-label={`Actions for ${unitName(unit)}`}>
       <HintButton hint={readOnly ? 'Read-only roster' : 'Rename: give this unit a name of its own (empty restores the entry name)'} aria-label="Rename" input={env.input} side="bottom" wrapClassName="start" className="ux-job-btn tbr-icon-act" disabled={readOnly} onClick={onRename}><Pencil size={20} /></HintButton>
       <HintButton hint={readOnly ? 'Read-only roster' : 'Duplicate: add a copy of this unit to the same force'} aria-label="Duplicate" input={env.input} side="bottom" className="ux-job-btn tbr-icon-act" disabled={readOnly} onClick={onDuplicate}><Copy size={20} /></HintButton>
       <HintButton hint={readOnly ? 'Read-only roster' : 'Remove this unit (Undo brings it back)'} aria-label="Remove" input={env.input} side="bottom" className="ux-job-btn destructive tbr-icon-act" disabled={readOnly} onClick={onRemove}><Trash2 size={20} /></HintButton>
-    </div>
+    </div> : <div className="tbe-unit-actions" role="toolbar" aria-label={`Actions for ${unitName(unit)}`}>
+      <HintButton hint={readOnly ? 'Read-only roster' : 'Rename: give this unit a name of its own (empty restores the entry name)'} input={env.input} side="bottom" className="ux-job-btn" disabled={readOnly} onClick={onRename}><Pencil size={17} />Rename</HintButton>
+      <HintButton hint={readOnly ? 'Read-only roster' : 'Duplicate: add a copy of this unit to the same force'} input={env.input} side="bottom" className="ux-job-btn" disabled={readOnly} onClick={onDuplicate}><Copy size={17} />Duplicate</HintButton>
+      <HintButton hint={readOnly ? 'Read-only roster' : 'Remove this unit (Undo brings it back)'} input={env.input} side="bottom" className="ux-job-btn destructive" disabled={readOnly} onClick={onRemove}><Trash2 size={17} />Remove</HintButton>
+    </div>}
     {issue && <div className="ux-5a-notice tbe-unit-issue" role="status"><AlertTriangle size={18} /><span><strong>{issue.text}</strong><small>{issue.where}</small></span></div>}
     <div className="ux-5b-tabs" role="tablist" aria-label="Unit view">{(['options', 'profile'] as const).map(id => <button type="button" role="tab" key={id} aria-selected={tab === id} onClick={() => setTab(id)}>{id === 'options' ? 'Options' : 'Profile'}</button>)}</div>
     {tab === 'options' ? <div className="tbe-options">

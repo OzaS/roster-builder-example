@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { Archive, ArrowDownToLine, ArrowLeft, ArrowUpRight, Bell, Check, ChevronDown, ChevronRight, Circle, CircleArrowUp, CircleCheck, CircleHelp, ClipboardPaste, Link2, Clock, Copy, Database, Download, Ellipsis, FileArchive, FileInput, FileText, FolderGit2, FolderOpen, Globe, Hand, History, Info, Library, ListChecks, LoaderCircle, Lock, Minus, OctagonAlert, Plus, RefreshCw, Search, Star, Trash2, TextCursorInput, TriangleAlert, Ungroup, Upload, Wifi, X } from "lucide-react";
+import { Archive, ArrowDownToLine, ExternalLink, ArrowLeft, ArrowUpRight, Bell, Check, ChevronDown, ChevronRight, Circle, CircleArrowUp, CircleCheck, CircleHelp, ClipboardPaste, Link2, Clock, Copy, Database, Download, Ellipsis, FileArchive, FileInput, FileText, FolderGit2, FolderOpen, Globe, Hand, History, Info, Library, ListChecks, LoaderCircle, Lock, Minus, OctagonAlert, Plus, RefreshCw, Search, Star, Trash2, TextCursorInput, TriangleAlert, Ungroup, Upload, Wifi, X } from "lucide-react";
 import type { ConceptProps } from "../shared";
-import { useNextLook } from "../../look";
+import { useNextLook, useOpenLook } from "../../look";
 import { Chip } from "./uxShared";
 import { ExportActions, STORED_PRINT_ROWS } from "./PhoneExport";
 import { ADD_DATA_SUB, ADD_FROM_LINK, DATA_REPO, DATA_SEARCH, EXAMPLE_SEARCH_SYSTEM, FINDING, FOUND_COLLECTION, GUIDE, GUIDE_KINDS_TITLE, GUIDE_NO_COLLECTION, GuideGroups, GuideKinds, INSTALL_FILE, LINK_HELPER, LINK_LABEL, LINK_SAMPLES, NEED_LINK, NO_DATA, NOTHING_FOUND, PASTE_LINK, SEVERAL, SEVERAL_COLLECTIONS, TOUCH_GUIDE_GROUPS, dataSearchQuery, foundIn, type RepoCollection } from "../workspace/CollectionLinks";
@@ -916,7 +916,7 @@ export function LocalSourceNote() {
 // ---------------------------------------------------------------- source detail with update states
 
 export function SourceUpdateCard() {
-  if (useNextLook()) return <NxUpdateSection />;
+  if (useOpenLook()) return <NxUpdateSection />;
   return (
     <section className="ux-src-card update">
       <header><CircleArrowUp size={18} /><span><strong>Update available</strong><small>Version 7d6c5b4 · 2026-10-14</small></span></header>
@@ -933,7 +933,7 @@ export function SourceUpdateCard() {
 }
 
 export function LastUpdateCard({ onReport, checked = true }: { onReport?: () => void; checked?: boolean }) {
-  if (useNextLook()) return <NxLastUpdateSection onReport={onReport} checked={checked} />;
+  if (useOpenLook()) return <NxLastUpdateSection onReport={onReport} checked={checked} />;
   return (
     <section className="ux-src-card">
       <header><History size={18} /><span><strong>Updated today from 1a2b3c4 to a1b2c3d</strong><small>{checked ? "3 rosters checked: 1 unchanged, 2 changed" : "3 rosters not checked yet"}</small></span></header>
@@ -954,7 +954,7 @@ const VERSION_OLDEST: ExampleVersion = { commit: "5e6f7a8", date: "Sep 2, 2026",
  * the version in use first ("· In use"), then each kept version, newest first, with its line and Switch to this version / Delete.
  */
 export function SourceVersions({ older = false, onDelete }: { older?: boolean; onDelete?: () => void }) {
-  if (useNextLook()) return <NxVersions older={older} onDelete={onDelete} />;
+  if (useOpenLook()) return <NxVersions older={older} onDelete={onDelete} />;
   const inUse = older ? VERSION_PREVIOUS : VERSION_NEWEST;
   const kept = older ? [VERSION_NEWEST, VERSION_OLDEST] : [VERSION_PREVIOUS, VERSION_OLDEST];
   return (
@@ -978,7 +978,7 @@ export function SourceVersions({ older = false, onDelete }: { older?: boolean; o
 
 /** Top of the source detail when the version in use is older than a kept one: one row that switches to the newest kept version. */
 export function OlderVersionRow({ commit = VERSION_NEWEST.commit }: { commit?: string }) {
-  if (useNextLook()) return <NxOlderSection commit={commit} />;
+  if (useOpenLook()) return <NxOlderSection commit={commit} />;
   return (
     <button type="button" className="ux-src-card ux-src-older" aria-label={`Using an older version. Switch to ${commit}`}>
       <header><History size={18} /><span><strong>Using an older version · Switch to {commit}</strong></span><ChevronRight size={16} /></header>
@@ -1024,7 +1024,7 @@ export function ActionMenuDialog({ inline = false }: { inline?: boolean }) {
  * (unresolved references, duplicate IDs …) start folded behind "Show {n}" and unfold on request.
  */
 export function ImportReportGroups({ expanded = false, onToggle }: { expanded?: boolean; onToggle?: () => void }) {
-  if (useNextLook()) return <NxImportReport expanded={expanded} onToggle={onToggle} />;
+  if (useOpenLook()) return <NxImportReport expanded={expanded} onToggle={onToggle} />;
   return (
     <>
       <div className="ux-src-section-head"><span className="ux-result-label">Import report</span><button type="button" className="ux-job-link" aria-expanded={expanded} onClick={onToggle}>{expanded ? "Hide" : "Show 3"}</button></div>
@@ -1044,14 +1044,14 @@ function SeverityCount({ tone, label }: { tone: "error" | "warning" | "info"; la
   return <span className={`ux-src-sev ${tone}`}>{label}</span>;
 }
 
-type DetailPreview = "update" | "current" | "updating" | "updated" | "not-checked" | "failed" | "versions" | "older" | "switched" | "delete-version" | "remove" | "local";
+type DetailPreview = "update" | "current" | "never-checked" | "updating" | "updated" | "not-checked" | "failed" | "versions" | "older" | "switched" | "delete-version" | "remove" | "local";
 
 function DetailRow({ label, value, action }: { label: string; value: string; action?: string }) {
   return <div className="ux-src-kv"><span>{label}</span><b>{value}</b>{action ? <button type="button" className="ux-job-link">{action}</button> : null}</div>;
 }
 
 export function SourceDetailScreen({ props }: { props: ConceptProps }) {
-  return useNextLook() ? <SourceDetailNext props={props} /> : <SourceDetailCurrent props={props} />;
+  return useOpenLook() ? <SourceDetailNext props={props} /> : <SourceDetailCurrent props={props} />;
 }
 
 function SourceDetailCurrent({ props }: { props: ConceptProps }) {
@@ -1101,7 +1101,7 @@ function SourceDetailCurrent({ props }: { props: ConceptProps }) {
   );
 }
 
-// ---------------------------------------------------------------- Next: phone redraw of source detail and update report (Proposal, open-look-phone-sweep)
+// ---------------------------------------------------------------- phone redraw of source detail and update report (open-look-phone-sweep; built with AI-1, promoted to Current)
 // User 2026-12-03: the open versions were noisy ("labels all over the page"). A status that asks for an action is one section
 // with no surface, anchored by a status edge as on the roster rows (option B, user 2026-12-05), with its few lines and its actions
 // right-aligned at its end; everything else is quiet: the source's facts are a short block of plain lines, long lists are one
@@ -1121,8 +1121,9 @@ export function NxSection({ icon, tone = "accent", title, sub, children, actions
 }
 
 /** The action row's buttons: one filled primary per row; a secondary is quiet text; a section's only, non-committing action is tonal. Right-aligned at the section's end. */
-export function NxButton({ tone = "tonal", children, onClick, disabled }: { tone?: "primary" | "tonal" | "quiet"; children: ReactNode; onClick?: () => void; disabled?: boolean }) {
-  return <button type="button" className={`nxr-btn ${tone}`} onClick={onClick} disabled={disabled}>{children}</button>;
+/** An action button. `icon` (AI1-I1, as built): the app keeps an icon beside the word on some actions (View on GitHub, Check rosters, Switch, Install more, Remove). */
+export function NxButton({ tone = "tonal", children, onClick, disabled, icon }: { tone?: "primary" | "tonal" | "quiet"; children: ReactNode; onClick?: () => void; disabled?: boolean; icon?: ReactNode }) {
+  return <button type="button" className={`nxr-btn ${tone}`} onClick={onClick} disabled={disabled}>{icon}{children}</button>;
 }
 
 /** Plain lines inside a section: a short muted key and its value, no table. */
@@ -1148,7 +1149,7 @@ export function NxSummaryRow({ title, summary, expanded, onClick }: { title: str
 function NxUpdateSection() {
   return (
     <NxSection icon={<CircleArrowUp size={20} />} title="Update available" sub="Version 7d6c5b4 · 2026-10-14"
-      actions={<><NxButton tone="quiet">View on GitHub</NxButton><NxButton tone="primary">Update</NxButton></>}>
+      actions={<><NxButton tone="quiet" icon={<ExternalLink size={16} aria-hidden />}>View on GitHub</NxButton><NxButton tone="primary">Update</NxButton></>}>
       <NxLines lines={[["Changed", "Northern Realms, Glass Legion, Tidewardens"], ["New", "Hollow Crown"], ["Removed", "Salt Kings"], ["Game system", "file changed"]]} />
       <p className="nxr-note warn"><TriangleAlert size={15} aria-hidden /><span>2 rosters use Salt Kings, which this update removes. They will be marked Faction removed.</span></p>
     </NxSection>
@@ -1158,7 +1159,7 @@ function NxUpdateSection() {
 function NxLastUpdateSection({ onReport, checked = true }: { onReport?: () => void; checked?: boolean }) {
   return (
     <NxSection icon={<History size={20} />} title="Updated today from 1a2b3c4 to a1b2c3d" sub={checked ? "3 rosters checked: 1 unchanged, 2 changed" : "3 rosters not checked yet"}
-      actions={checked ? <NxButton onClick={onReport}>View report</NxButton> : <NxButton tone="primary">Check rosters</NxButton>} />
+      actions={checked ? <NxButton onClick={onReport}>View report</NxButton> : <NxButton tone="primary" icon={<ListChecks size={16} aria-hidden />}>Check rosters</NxButton>} />
   );
 }
 
@@ -1177,7 +1178,7 @@ function NxVersions({ older = false, onDelete }: { older?: boolean; onDelete?: (
         <div key={v.commit} className="nxr-version">
           <History size={18} aria-hidden />
           <span><strong>{v.commit}</strong><small>{v.date} · {v.size}</small></span>
-          <button type="button" className="nxr-btn tonal sm">Switch</button>
+          <button type="button" className="nxr-btn tonal sm"><History size={14} aria-hidden />Switch</button>
           <button type="button" className="nxr-icon-btn danger" aria-label={`Delete version ${v.commit}`} title={`Delete version ${v.commit}`} onClick={onDelete}><Trash2 size={17} /></button>
         </div>
       ))}
@@ -1203,6 +1204,7 @@ function NxImportReport({ expanded = false, onToggle }: { expanded?: boolean; on
 function SourceDetailNext({ props }: { props: ConceptProps }) {
   const [preview, setPreview] = useState<DetailPreview>("update");
   const [reportOpen, setReportOpen] = useState(false);
+  const [factionsOpen, setFactionsOpen] = useState(false);
   const older = preview === "older" || preview === "switched";
   const newest = preview === "updated" || preview === "not-checked" || preview === "versions" || preview === "delete-version";
   const local = preview === "local";
@@ -1210,12 +1212,12 @@ function SourceDetailNext({ props }: { props: ConceptProps }) {
   const checkNow = <button type="button" className="nxr-link">Check now</button>;
   const facts: ReactNode[] = local
     ? [<>From a file · {LOCAL_FILE.label}</>, <>Imported today · {LOCAL_FILE.size} · 64 documents</>, <>Never checked for updates. Install a newer file of the same game system to replace it; rosters move to the new data.</>]
-    : [<>{EXAMPLE_SYSTEM.repo}</>, <>Version {version.commit} · changed upstream {version.date}</>, <>Installed 12 days ago · {older ? VERSION_PREVIOUS.size : VERSION_NEWEST.size} on this phone</>, preview === "current" ? null : <>Checked {preview === "failed" ? "1 h ago" : "5 min ago"} · {checkNow}</>].filter(Boolean);
+    : [<>{EXAMPLE_SYSTEM.repo}</>, <>Version {version.commit} · changed upstream {version.date}</>, <>Installed 12 days ago · {older ? VERSION_PREVIOUS.size : VERSION_NEWEST.size} on this phone</>, preview === "current" ? null : preview === "never-checked" ? <>Not checked for updates yet · {checkNow}</> : <>Checked {preview === "failed" ? "1 h ago" : "5 min ago"} · {checkNow}</>].filter(Boolean);
   return (
     <>
       <SourceScreenHeader props={props} title={local ? LOCAL_SOURCE.name : EXAMPLE_SYSTEM.name} subtitle={local ? `From a file · ${LOCAL_FILE.label}` : EXAMPLE_SYSTEM.repo} />
       <div className="ux-wb-home-body ux-sources-body ux-src-body nxr-body">
-        <PreviewState value={preview} options={[["update", "Update available"], ["current", "Up to date"], ["updating", "Updating"], ["updated", "Updated"], ["not-checked", "Rosters not checked"], ["failed", "Update failed"], ["versions", "Versions"], ["older", "Older version"], ["switched", "Switched"], ["delete-version", "Delete version"], ["remove", "Remove"], ["local", "From a file"]]} onChange={setPreview} />
+        <PreviewState value={preview} options={[["update", "Update available"], ["current", "Up to date"], ["never-checked", "Never checked"], ["updating", "Updating"], ["updated", "Updated"], ["not-checked", "Rosters not checked"], ["failed", "Update failed"], ["versions", "Versions"], ["older", "Older version"], ["switched", "Switched"], ["delete-version", "Delete version"], ["remove", "Remove"], ["local", "From a file"]]} onChange={setPreview} />
         {preview === "update" ? <SourceUpdateCard /> : null}
         {older ? <OlderVersionRow /> : null}
         {preview === "not-checked" ? <LastUpdateCard checked={false} /> : null}
@@ -1232,10 +1234,15 @@ function SourceDetailNext({ props }: { props: ConceptProps }) {
         <NxFacts lines={facts} />
         {preview === "versions" || preview === "delete-version" || older ? <SourceVersions older={older} onDelete={() => setPreview("delete-version")} /> : null}
         <div className="nxr-group">
-          <NxSummaryRow title={`Installed factions · ${local ? LOCAL_SOURCE.factions : 23}`} summary={local ? LOCAL_SOURCE.names : `${EXAMPLE_FACTIONS.slice(0, 3).join(", ")} and 20 more`} />
+          {/* AI1-P3 (as built): the factions unfold in place, no page of their own; Install more sits under the list. */}
+          <NxSummaryRow title={`Installed factions · ${local ? LOCAL_SOURCE.factions : 23}`} summary={local ? LOCAL_SOURCE.names : `${EXAMPLE_FACTIONS.slice(0, 3).join(", ")} and 20 more`} expanded={factionsOpen} onClick={() => setFactionsOpen((v) => !v)} />
+          {factionsOpen ? <div className="nxr-unfold">
+            <ul>{(local ? EXAMPLE_FACTIONS.slice(0, LOCAL_SOURCE.factions) : EXAMPLE_FACTIONS).map((name) => <li key={name}>{name}</li>)}</ul>
+            {local ? null : <NxButton tone="quiet" icon={<Plus size={16} aria-hidden />}>Install more</NxButton>}
+          </div> : null}
           <ImportReportGroups expanded={reportOpen} onToggle={() => setReportOpen((v) => !v)} />
         </div>
-        <button type="button" className="nxr-btn quiet danger nxr-remove" disabled={preview === "updating"}>Remove this data</button>
+        <button type="button" className="nxr-btn quiet danger nxr-remove" disabled={preview === "updating"}><Trash2 size={16} aria-hidden />Remove this data</button>
         {preview === "updating" ? <small className="ux-src-footer">This data is being updated. Try again when it finishes.</small> : null}
       </div>
       {preview === "remove" ? <RemoveSourceAlert /> : null}
@@ -1262,7 +1269,7 @@ function NxReportBody({ checked = true }: { checked?: boolean }) {
   if (!checked) {
     return (
       <>
-        <NxSection icon={<Info size={20} />} title="3 rosters not checked yet" sub="Checking evaluates each roster on the new data and tags the ones that changed." actions={<NxButton tone="primary">Check rosters</NxButton>} />
+        <NxSection icon={<Info size={20} />} title="3 rosters not checked yet" sub="Checking evaluates each roster on the new data and tags the ones that changed." actions={<NxButton tone="primary" icon={<ListChecks size={16} aria-hidden />}>Check rosters</NxButton>} />
         {dataChanges}
       </>
     );
@@ -1290,7 +1297,7 @@ function NxReportBody({ checked = true }: { checked?: boolean }) {
 const DATA_CHANGES = <div className="ux-src-group"><DetailRow label="Glass Legion" value="r12 → r14" /><DetailRow label="Northern Realms" value="r30 → r31" /><DetailRow label="Hollow Crown" value="New" /><DetailRow label="Salt Kings" value="Removed" /></div>;
 
 export function MigrationReportBody({ checked = true }: { checked?: boolean }) {
-  if (useNextLook()) return <NxReportBody checked={checked} />;
+  if (useOpenLook()) return <NxReportBody checked={checked} />;
   if (!checked) {
     return (
       <>
@@ -1721,7 +1728,7 @@ export function SearchGitHubScreen({ props }: { props: ConceptProps }) {
 }
 
 export function MigrationReportScreen({ props }: { props: ConceptProps }) {
-  const nx = useNextLook();
+  const nx = useOpenLook();
   const [preview, setPreview] = useState<"checked" | "not-checked">("checked");
   return (
     <>

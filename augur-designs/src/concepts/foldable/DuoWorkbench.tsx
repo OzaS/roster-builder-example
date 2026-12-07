@@ -18,7 +18,7 @@ import { TabletEnvContext, type TabletEnv } from '../tablet/tabletEnv';
 import { widthClassOf } from '../tablet/tabletDevices';
 import { IconHints } from '../tablet/TabletHint';
 import { useTabletExperience } from '../tablet/tabletExperience';
-import { PinLook } from '../../look';
+import { PinClassic } from '../../look';
 import { BarRegistry, BarRegistryContext, type BarLayer } from './duoBarItems';
 import { DuoBottomTabs, DuoSideBar, type DuoPage } from './DuoBars';
 import { contentWidth, FOLD_GAP, poseById, STATUS_HEIGHT } from './duoPoses';
@@ -126,7 +126,7 @@ function DuoShell({ spec, ...props }: Partial<ConceptProps> & { spec: DuoScreen 
   </TabletEnvContext.Provider></BarRegistryContext.Provider>;
 }
 
-/** The foldable library stays on the approved look in this pass: the proposed look (src/look.ts) does not style it yet. */
+/** The foldable library keeps the earlier look on both tracks: the open look (src/look.ts) does not cover it yet. */
 export function DuoWorkbench(props: Partial<ConceptProps>) {
-  return <PinLook look="current"><DuoWorkbenchBody {...props} /></PinLook>;
+  return <PinClassic><DuoWorkbenchBody {...props} /></PinClassic>;
 }

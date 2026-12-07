@@ -27,7 +27,7 @@ import { SourceStatusAction } from '../ux/SourceJobs';
 import { TabletPrefsContext, makeTabletEnv, TabletEnvContext } from './tabletEnv';
 import { NextChoice } from './TabletEditor';
 import { TbrButton, TbrFacts, TbrSection } from './TabletRaised';
-import { useNextLook } from '../../look';
+import { useNextLook, useOpenLook } from '../../look';
 import { defaultDeviceId, defaultInput, defaultTextScale, tabletDevices, widthClassLabel, widthClassOf, type TabletDeviceId, type TabletInput, type TextScale } from './tabletDevices';
 import './tablet.css';
 
@@ -99,6 +99,7 @@ export function TabletElements() {
   const prefs = useMemo(() => ({ deviceId, input, textScale, setDeviceId, setInput, setTextScale }), [deviceId, input, textScale]);
   // The proposed look (src/look.ts): its new pieces show here only while it is on, so the approved Elements view stays as it was.
   const next = useNextLook();
+  const openLook = useOpenLook();
   const [page, setPage] = useState<'home' | 'rosters' | 'tools'>('rosters');
   const railIn = (mode: TabletInput, device: 'ipad-portrait' | 'android') => <div className={`tb-app ux-screen ux-size-regular dark ${device === 'android' ? 'tb-expanded' : 'tb-medium'}`} data-system={device === 'android' ? 'android' : 'ios'} style={{ height: 'auto', flex: 'none', background: 'var(--ux-bg)', borderRadius: 18, overflow: 'visible', width: 'max-content' }}>
     <TabletEnvContext.Provider value={makeTabletEnv(device, mode)}><div style={{ height: 620, display: 'flex' }}><TabletRail page={page} input={mode} system={device === 'android' ? 'android' : 'ios'} onPage={p => setPage(p as typeof page)} onNewRoster={() => {}} /></div></TabletEnvContext.Provider>
@@ -177,8 +178,8 @@ export function TabletElements() {
         <span className="tb-el-chip-line"><QuotaChip selected={1} max={1} /><LimitAddButton name="Force Commander" points={90} selected={1} max={1} input={theme === 'dark' ? 'touch' : 'pointer'} open={theme === 'dark'} /></span>
       </div>)}</div>
       <div className="tb-el-frames"><TabletDeviceFrame fit="width" device="ipad-landscape"><TabletWorkbench workflowScreen="tablet-editor-limit-caption" /></TabletDeviceFrame></div>
-      {next && <>
-        <h2>Proposed look (not approved) · open option rows, the section’s round Add, the catalogue’s reason line</h2>
+      {openLook && <>
+        <h2>Open look (built, AI-1) · open option rows, the section’s round Add, the catalogue’s reason line</h2>
         <p>No pill or tile on a catalogue entry: a reached limit reads "1 / 1 · Limit reached" and a full slot "Slot full · adds over limit" under the name, in the warning tone, with a muted Add (a press still explains). The unit pane's options are rows without a box: the control, the name and one line under it, the cost on the right; the selected one in the accent. Each roster section heading carries a round tonal Add.</p>
         <div className="tb-el-row">{(['dark', 'light'] as const).map(theme => <div key={theme} className={`tb-app ux-screen ${theme} tb-el-card ${theme === 'dark' ? 'tb-touch' : 'tb-pointer'}`}><div className="tbe" style={{ background: 'transparent' }}><div className="tbe-nx-detail" role="radiogroup" aria-label="Primary weapon (sample)">
           <NextChoice role="radio" name="Service rifle" cost="Included" on onChange={noop} />
@@ -312,14 +313,15 @@ export function TabletElements() {
         <div className="tb-app ux-screen dark tb-el-card tb-touch"><LayersElementsDemo platform="tablet" /></div>
         <div className="tb-el-frames"><TabletDeviceFrame fit="width" device="ipad-landscape"><TabletWorkbench workflowScreen="tablet-layers-problems" /></TabletDeviceFrame><TabletDeviceFrame fit="width" device="ipad-landscape"><TabletWorkbench workflowScreen="tablet-layers-review" /></TabletDeviceFrame></div>
       </>}
-      {next && <>
-        <h2>Raised section · action row (tablet redraw · Next · Proposal, user feedback 2026-12-03)</h2>
-        <p>A status that asks for an action is one quietly raised section (soft surface and shadow, no border, radius 16; an exception to the no-card rule): icon and title line, a few plain lines on the text column, one action row at its end. In the row the filled primary sits last (the same place whatever its label); a secondary is quiet text; a section's only, non-committing action is tonal. At the foot of a sheet (A3 Requirement check, Roster open) the row ends the sheet the same way. Around it the quiet parts: facts as plain lines, a long list as one summary line. A button shows an icon or a text, never both: row and pane actions are 44 pt icons named by their action. The favourite star is small and faint until starred.</p>
+      {openLook && <>
+        <h2>Status edge section · action row (tablet redraw, user feedback 2026-12-03; built with AI-1)</h2>
+        <p>A status that asks for an action is one status edge section, as the app draws it (the phone's section: a 4 pt edge in the status colour down its leading side, no surface; Next drew it raised before the build): icon and title line, a few plain lines on the text column, one action row at its end. In the row the filled primary sits last (the same place whatever its label); a secondary is quiet text; a section's only, non-committing action is tonal. At the foot of a sheet (A3 Requirement check, Roster open) the row ends the sheet the same way. Around it the quiet parts: facts as plain lines, a long list as one summary line. Buttons keep their icon beside the word where the app does (AI1-I1). Next only (proposals): a button shows an icon or a text, never both (B1, undecided), with row and pane actions as 44 pt icons named by their action, and a quieter favourite star (R2).</p>
         <div className="tb-el-row">{(['light', 'dark'] as const).map(theme => <div key={theme} className={`tb-app ux-screen ${theme} tb-el-card tb-touch`} style={{ width: 560, padding: '20px 20px 20px 36px' }}><div className="tbr-pane">
           <TbrSection icon={<ArrowUpCircle size={20} />} title="Update available · v1.4 → v1.5" sub="Changed upstream Oct 19" actions={<><TbrButton tone="quiet">View on GitHub</TbrButton><TbrButton tone="primary">Update</TbrButton></>}><p className="tbr-text"><b>+2</b> units added · <b>~5</b> costs changed · <b>−1</b> rule removed</p></TbrSection>
           <TbrSection icon={<History size={20} />} title="Updated Sep 30 from v3.0.1 to v3.0.2" sub="2 rosters checked: 0 unchanged, 2 changed" actions={<TbrButton>View report</TbrButton>} />
           <TbrFacts lines={['Version v1.4 · changed upstream Oct 19', 'Installed Oct 2 · 14.2 MB · 6 data files']} />
-          <div className="tb-nx-actions"><button type="button" className="ux-primary tb-primary">Open roster</button>{([['Rename', Pencil], ['Duplicate', Copy], ['Export', ArrowDownToLine]] as const).map(([label, Icon]) => <button key={label} type="button" className="ux-job-btn tbr-icon-act" aria-label={label} title={label}><Icon size={20} /></button>)}<button type="button" className="ux-job-btn destructive tbr-icon-act" aria-label="Delete" title="Delete"><Trash2 size={20} /></button></div>
+          {next ? <div className="tb-nx-actions"><button type="button" className="ux-primary tb-primary">Open roster</button>{([['Rename', Pencil], ['Duplicate', Copy], ['Export', ArrowDownToLine]] as const).map(([label, Icon]) => <button key={label} type="button" className="ux-job-btn tbr-icon-act" aria-label={label} title={label}><Icon size={20} /></button>)}<button type="button" className="ux-job-btn destructive tbr-icon-act" aria-label="Delete" title="Delete"><Trash2 size={20} /></button></div>
+            : <div className="tb-nx-actions"><button type="button" className="ux-primary tb-primary">Open roster</button>{([['Rename', Pencil], ['Duplicate', Copy], ['Export', ArrowDownToLine]] as const).map(([label, Icon]) => <button key={label} type="button" className="ux-job-btn"><Icon size={16} />{label}</button>)}<button type="button" className="ux-job-btn destructive"><Trash2 size={16} />Delete</button></div>}
           <div className="tbr-acts"><TbrButton tone="quiet">Keep for review</TbrButton><TbrButton tone="primary">Open with current data</TbrButton></div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}><StarButton on={false} name="Line Infantry" onToggle={noop} /><StarButton on name="Support Battery" onToggle={noop} /><small className="tb-muted">Star, off and on</small></div>
         </div></div>)}</div>

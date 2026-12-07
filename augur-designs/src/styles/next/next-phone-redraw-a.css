@@ -1,5 +1,6 @@
 /*
- * ==== Phone redraw A (Proposal "open-look-phone-sweep", user feedback 2026-12-03, round 2 2026-12-05) ====
+ * ==== Phone redraw A ("open-look-phone-sweep", user feedback 2026-12-03, round 2 2026-12-05; built with AI-1 as S1, S2 and B2
+ *      and promoted to Current 2026-12-06: scoped to :root[data-look], every track) ====
  * The user found the open source detail, update report and the buttons inside opened-up sections noisy ("labels all over the
  * page, hard to read") and the A3 action rows odd. Redraw with less on the page:
  *   - A status that asks for an action is one status edge section (option B, user 2026-12-05): no surface, no card, no shadow; a
@@ -11,9 +12,9 @@
  *     (A3 Requirement check, Roster open) they stack: the primary full width, the secondary under it.
  *   - The source's facts are a short block of plain lines without labels; long lists (installed factions, import report) are one
  *     summary row each.
- * Markup: SourceJobs.tsx (Nx* components, read with useNextLook()). Everything is scoped to the phone frame and phone Elements.
+ * Markup: SourceJobs.tsx (Nx* components, read with useOpenLook()). Everything is scoped to the phone frame and phone Elements.
  */
-:root[data-look="next"] :is(.device-frame.phone, .design-elements-panel.phone) {
+:root[data-look] :is(.device-frame.phone, .design-elements-panel.phone) {
   .ux-wb-home-body.nxr-body { gap: 12px }
   .nxr-body > .ux-job-preview { margin-bottom: 0 }
 
@@ -116,4 +117,13 @@
   /* Buttons on a review line (Install from its link, Show in roster): the same shapes, compact, on the text column. */
   .lyr-phone .lyr-review-line > .lyr-btn { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--nxp-tonal); box-shadow: none; color: var(--ux-accent); font-size: 13px; font-weight: 600 }
   .lyr-phone .lyr-review-line > .lyr-btn.primary { background: var(--ux-accent); color: var(--ux-accent-ink); font-weight: 700 }
+}
+
+/* As built (AI1-P3, approved 2026-12-06): a long list (installed factions) unfolds in place under its summary row, as plain lines
+   on the text column; Install more (with its icon, AI1-I1) ends it. */
+:root[data-look] :is(.device-frame.phone, .design-elements-panel.phone) {
+  .nxr-unfold { display: grid; justify-items: start; gap: 4px; padding: 0 0 8px }
+  .nxr-unfold > ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; color: var(--ux-ink); font-size: 14px; line-height: 20px }
+  .nxr-unfold > .nxr-btn { margin-left: calc(-1 * var(--nxp-pad)) }
+  .nxr-btn > svg { flex: none }
 }

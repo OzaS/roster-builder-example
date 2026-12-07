@@ -3,7 +3,7 @@ import { Plus } from 'lucide-react';
 import { StateChip } from '../workspace/StateChip';
 import type { CatalogueState } from './DesktopEditorFlows';
 import { StarButton } from '../workspace/Stars';
-import { useNextLook } from '../../look';
+import { useOpenLook } from '../../look';
 
 export type CatalogueEntry = { name: string; role: string; models: number; points: number; weapon: string };
 
@@ -23,7 +23,7 @@ export function CatalogueRow({ entry, state, onAdd, hintOpen = false, star, hove
   const [hint, setHint] = useState(hintOpen);
   // The proposed look (src/look.ts) draws the row on one line: the reason sits beside the name in the state's tone and carries
   // the caption as its hint, so the separate state chip is not drawn.
-  const next = useNextLook();
+  const next = useOpenLook();
   const id = useId();
   useEffect(() => { setHint(hintOpen); }, [hintOpen]);
   const unavailable = state?.tone === 'err';

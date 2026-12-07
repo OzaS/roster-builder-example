@@ -1,6 +1,7 @@
 /*
- * The proposed look ("next"), shared values. Scope every rule in this folder to :root[data-look="next"].
- * See src/look.ts. Nothing here is approved (DEC-051); the approved design is the look "current".
+ * The open look, shared values. The app built it with AI-1 (2026-12-06), so it is promoted to Current (DEC-074): rules
+ * scoped to :root[data-look] apply on every track (the same specificity the Next rules had, so the cascade is unchanged);
+ * what is designed but not built yet stays scoped to :root[data-look="next"]. See src/look.ts.
  *
  * The language, in short ("open lists"):
  * - One page background. No bordered or raised boxes around content. Boxes stay for things that float:
@@ -10,7 +11,7 @@
  * - One value on the right of a row (points), status under it. No row menu button; actions are swipe,
  *   long-press, hover or the selected row.
  */
-:root[data-look="next"] {
+:root[data-look] {
   --nx-row-radius: 12px;
   --nx-row-inset: 8px;
   --nx-row-gap: 2px;
@@ -19,5 +20,3 @@
   --nx-heading-weight: 600;
   --nx-chip-height: 34px;
 }
-
-/* Gallery chrome: the look switch. */

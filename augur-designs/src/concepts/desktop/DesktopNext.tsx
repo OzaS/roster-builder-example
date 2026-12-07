@@ -1,5 +1,5 @@
 import { createContext, useContext, type ReactNode } from 'react';
-import { useNextLook } from '../../look';
+import { useNextLook, useOpenLook } from '../../look';
 
 /*
  * Desktop redraw (Next track, user feedback 2026-12-03 carried to the desktop, 2026-12-05). The phone run's direction: a
@@ -12,7 +12,9 @@ import { useNextLook } from '../../look';
 
 /** True inside the desktop window. The Sources flows are shared with the tablet, whose Next design must not change. */
 export const DesktopFrame = createContext(false);
-/** Next markup for the desktop window only. */
+/** The open look's desktop markup (AI-1, promoted to Current): the desktop window only. */
+export const useDesktopOpen = () => { const open = useOpenLook(); return useContext(DesktopFrame) && open; };
+/** Next markup for the desktop window only (designed, not built yet). */
 export const useDesktopNext = () => { const next = useNextLook(); return useContext(DesktopFrame) && next; };
 
 export type NxdTone = 'accent' | 'ok' | 'warn' | 'err' | 'muted';

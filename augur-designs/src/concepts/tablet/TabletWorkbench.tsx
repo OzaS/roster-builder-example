@@ -23,7 +23,7 @@ import { ShortcutOverlay, shortcutGroups, useShortcutOverlay, useShortcuts } fro
 import './tablet.css';
 import './tablet-platform.css';
 import { useTabletExperience } from './tabletExperience';
-import { PinLook } from '../../look';
+import { PinClassic } from '../../look';
 
 type ThemePref = 'system' | 'light' | 'dark';
 
@@ -55,7 +55,7 @@ export function TabletWorkbench(props: Partial<ConceptProps>) {
   if (route) return <TabletShell key={screen} {...props} route={route} initialEditor={editorStart} />;
   const sketch = props as ConceptProps;
   // The archived sketch is a record of an earlier design: it keeps the approved markup in the proposed look too.
-  return <PinLook look="current"><CodexWorkbench {...sketch} screen={screen === 'tablet-archive-sketch' ? 'overview' : sketch.screen} workflowScreen={screen === 'tablet-archive-sketch' ? 'overview' : sketch.workflowScreen} /></PinLook>;
+  return <PinClassic><CodexWorkbench {...sketch} screen={screen === 'tablet-archive-sketch' ? 'overview' : sketch.screen} workflowScreen={screen === 'tablet-archive-sketch' ? 'overview' : sketch.workflowScreen} /></PinClassic>;
 }
 
 /** Overrides the text size of the gallery switch for the screens that show a fixed size. */

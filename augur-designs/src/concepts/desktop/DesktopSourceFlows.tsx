@@ -5,7 +5,7 @@ import { jobPercent, type WorkspaceJobs } from '../workspace/Jobs';
 import type { Notify } from '../workspace/Toasts';
 import { Chip, type ChipTone } from '../workspace/Primitives';
 import { DATA_REPO, DATA_SEARCH, DESKTOP_GUIDE_GROUPS, EXAMPLE_SEARCH_SYSTEM, FINDING, FOUND_COLLECTION, GUIDE, GUIDE_KINDS_TITLE, DESKTOP_GUIDE_NO_COLLECTION, GuideKinds, GuideGroups, INSTALL_FILE, LINK_HELPER, LINK_LABEL, LINK_SAMPLES, NOTHING_FOUND, PASTE_LINK, SEVERAL, SEVERAL_COLLECTIONS, dataSearchQuery, foundIn, type FoundIn, type RepoCollection } from '../workspace/CollectionLinks';
-import { NxdSection, useDesktopNext } from './DesktopNext';
+import { NxdSection, useDesktopNext, useDesktopOpen } from './DesktopNext';
 import './desktop-sources.css';
 import './desktop-links.css';
 
@@ -184,7 +184,7 @@ export function useRosterChecks(jobs: WorkspaceJobs, notify: Notify, go: Go) {
 /** Source detail: when the last update finished and where its roster check stands. */
 export function LastUpdateCard({ source, jobs, notify, go }: { source: SourceInfo; jobs: WorkspaceJobs; notify: Notify; go: Go }) {
   const u = source.lastUpdate;
-  const nx = useDesktopNext();
+  const nx = useDesktopOpen();
   if (nx && u) return <LastUpdateSectionNx source={source} jobs={jobs} notify={notify} go={go} />;
   if (!u) return null;
   const total = source.rosters.length;
@@ -250,7 +250,7 @@ function DataChangesView({ changes }: { changes: DataChanges }) {
 /** Update report in the detail pane: roster check results and the data changes of the last update. */
 export function UpdateReportView({ sourceId, jobs, notify, go, onOpenRoster }: { sourceId: string; jobs: WorkspaceJobs; notify: Notify; go: Go; onOpenRoster?: (name: string) => void }) {
   const source = jobs.sources.find(s => s.id === sourceId);
-  const nx = useDesktopNext();
+  const nx = useDesktopOpen();
   if (nx && source?.lastUpdate) return <UpdateReportNx source={source} jobs={jobs} notify={notify} go={go} onOpenRoster={onOpenRoster} />;
   if (!source?.lastUpdate) return <section className="dtp-card dtp-detail dts-flow" aria-label="Update report">
     <BackButton label={source?.name ?? 'Add game data'} onClick={() => go(source?.id ?? 'add')} />
