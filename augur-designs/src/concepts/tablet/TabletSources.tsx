@@ -11,7 +11,7 @@ import { HintButton } from './TabletHint';
 import { EmptyState, Facts, ListDetail, Row, WorkspaceScope, plural, sourceStatus, Progress, type SessionProps } from './TabletPieces';
 import { TabletToolbar, type ToolbarAction } from './TabletToolbar';
 import type { TabletPage } from './TabletRail';
-import { useTabletNextLook } from './tabletEnv';
+import { useTabletOpenLook } from './tabletEnv';
 import { TbrButton, TbrFacts, TbrSection } from './TabletRaised';
 
 // Sources (T2b): installed game data as list + detail, in-page progress controls and requested jobs details, and the add flows.
@@ -22,7 +22,7 @@ import { TbrButton, TbrFacts, TbrSection } from './TabletRaised';
 export function TabletSources({ env, notify, session, onPage, onOpenRoster }: SessionProps & { onPage: (page: TabletPage) => void; onOpenRoster: (name: string) => void }) {
   const { jobs, sourceDetail, setSourceDetail, setJobsOpen, light, advancedInstall } = session;
   const { sources, setSources } = jobs;
-  const nextLook = useTabletNextLook(env);
+  const nextLook = useTabletOpenLook(env);
   const [open, setOpen] = useState(sourceDetail !== undefined);
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [link, setLink] = useState('');
@@ -153,8 +153,8 @@ export function TabletSources({ env, notify, session, onPage, onOpenRoster }: Se
     </>;
   };
 
-  // Next (tablet redraw, user feedback 2026-12-03: the open source detail was noisy, labels and actions all over the page):
-  // a status that asks for an action is one raised section with its action row; the facts are a few plain lines; the
+  // Built with AI-1 (tablet redraw, user feedback 2026-12-03: the open source detail was noisy, labels and actions all over the page):
+  // a status that asks for an action is one status edge section with its action row (as the app draws it); the facts are a few plain lines; the
   // factions are one summary line; versions and rosters are plain rows; Remove is a red text action. Text-only buttons.
   const removeSource = (s: SourceInfo) => { if (!confirmRemove) return setConfirmRemove(true); setSources(l => l.filter(x => x.id !== s.id)); go(sources.find(x => x.id !== s.id)?.id ?? 'add'); notify(`${s.name} removed`); };
   const sourcePaneNext = (s: SourceInfo) => {

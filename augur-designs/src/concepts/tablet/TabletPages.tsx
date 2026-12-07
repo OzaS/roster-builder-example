@@ -9,7 +9,7 @@ import { HintButton } from './TabletHint';
 import type { TabletInput } from './tabletDevices';
 import { EmptyState, Facts, InstallRow, WorkspaceScope, ListDetail, Meter, Progress, Row, SearchField, pts, rosterStatus, sourceStatus, plural, type PageProps, type SessionProps } from './TabletPieces';
 import { RosterToolbar } from './RosterToolbar';
-import { useTabletNextLook } from './tabletEnv';
+import { useTabletNextLook, useTabletOpenLook } from './tabletEnv';
 import { PageTitle, TabletToolbar, type ToolbarAction } from './TabletToolbar';
 
 // Pages of the tablet: Home, Rosters and Lookup (T2a). Sources and Settings have their own files. Synthetic rows only.
@@ -31,7 +31,7 @@ export function TabletHome({ env, notify, session, onPage, onNewRoster, onOpenRo
   const attention = rosters.filter(r => r.status !== 'ready').length;
   // DEC-059 (R0-09): a build with no default collection fetches nothing on first run; the note points to adding a link.
   const { noPreset } = useFlowStore();
-  const next = useTabletNextLook(env);
+  const next = useTabletOpenLook(env);
   // Proposed look: open rows are 60 pt instead of boxed 72 pt ones, so Recent rosters shows six.
   const recent = rosters.slice(0, next ? 6 : 4);
 
@@ -227,11 +227,12 @@ export const StatusTile = ({ tone, label, expanded, controls, onToggle }: { tone
 
 /** Separate preview selection from entering the roster, matching the user's row navigation schematic. */
 export function RosterNavigationRow({ roster, selected, onSelect, onOpen }: { roster: RosterSummary; selected: boolean; onSelect: () => void; onOpen: () => void }) {
-  // Proposed look: one open row, no monogram tile and no chevron. A press selects it; pressing the selected row again
-  // (or a double-click) opens the roster, as Open roster in the detail does.
-  const next = useTabletNextLook();
+  // Open look (built, AI-1): one open row, no monogram tile; the open-roster chevron stays beside it (AI1-T2). A press selects it; pressing the selected row again
+  // (or a double-click, or the chevron) opens the roster, as Open roster in the detail does.
+  const next = useTabletOpenLook();
   if (next) return <div className={`tb-roster-nav-row tb-nx-nav-row ${selected ? 'selected' : ''}`} onDoubleClick={onOpen}>
     <Row selected={selected} title={roster.name} sub={`${roster.faction} · ${roster.system}`} end={<><b>{pts(roster.used)} / {pts(roster.limit)}</b>{roster.status === 'issues' ? <MobileChip tone="error">{roster.issues} {roster.issues === 1 ? 'error' : 'errors'}</MobileChip> : roster.status === 'ready' ? <small className="tb-nx-when">{roster.opened}</small> : rosterStatus(roster)}</>} onClick={selected ? onOpen : onSelect} />
+    <button type="button" className="tb-roster-enter" aria-label={`Open ${roster.name}`} title="Navigate into this roster" onClick={onOpen}><ChevronRight size={22} aria-hidden="true" /></button>
   </div>;
   return <div className={`tb-roster-nav-row ${selected ? 'selected' : ''}`}>
     <Row selected={selected} mark={roster.mark} title={roster.name} sub={`${roster.faction} · ${roster.system}`} end={<><b>{pts(roster.used)} pts</b>{roster.status === 'issues' ? <MobileChip tone="error">{roster.issues} {roster.issues === 1 ? 'error' : 'errors'}</MobileChip> : rosterStatus(roster)}</>} onClick={onSelect} />
@@ -292,9 +293,10 @@ export function TabletRosters({ env, notify, session, onNewRoster, onOpenRoster,
   const [noteTone, noteTitle, noteText] = current ? rosterNote(current) : ['', '', ''];
   const row = (r: RosterSummary) => <RosterNavigationRow key={r.name} roster={r} selected={r.name === current?.name} onSelect={() => choose(r.name)} onOpen={() => onOpenRoster(r.name)} />;
   const filtered = q !== '' || attention || system !== null;
-  const next = useTabletNextLook(env);
+  const next = useTabletOpenLook(env);
+  const iconOnly = useTabletNextLook(env); // B1 (an icon or a text, never both) is undecided: icon-only actions stay a Next proposal
   const NoteIcon = NOTE_ICONS[noteTone as keyof typeof NOTE_ICONS] ?? Info;
-  // Proposed look: an open panel. Name, points and status in the heading; Open roster and the other actions on one line; the facts as label and value rows.
+  // Open look (built, AI-1): an open panel. Name, points and status in the heading; Open roster and the other actions on one line; the facts as label and value rows.
   const nextDetail = current ? <>
     <div className="tb-nx-roster-head">
       {renaming ? <form className="tb-rename" onSubmit={e => { e.preventDefault(); rename(current, (new FormData(e.currentTarget).get('name') as string).trim()); }}><input name="name" autoFocus maxLength={60} defaultValue={current.name} aria-label="Roster name" /><button type="submit" className="ux-job-btn primary">Save</button></form>
@@ -303,12 +305,19 @@ export function TabletRosters({ env, notify, session, onNewRoster, onOpenRoster,
     </div>
     <p className={`tb-nx-status-line ${noteTone}`} role="status"><NoteIcon size={18} aria-hidden="true" /><span><strong>{noteTitle}</strong> {noteText}</span></p>
     <div className="tb-nx-actions" role="toolbar" aria-label={`Actions for ${current.name}`}>
-      {/* Tablet redraw (user 2026-12-03): a button shows an icon or a text, never both. Open roster is words; the other actions are icons with their name as accessible name and hint. */}
+      {/* Built (AI1-I1): the actions keep their icon beside the word. Next (B1, a proposal): Open roster is words, the other actions icons named by their action. */}
       <HintButton hint="Open this roster in the editor" input={env.input} side="top" wrapClassName="start" className="ux-primary tb-primary" onClick={() => onOpenRoster(current.name)}>Open roster</HintButton>
+      {iconOnly ? <>
       <HintButton hint="Rename this roster" aria-label="Rename" input={env.input} side="top" className="ux-job-btn tbr-icon-act" onClick={() => setRenaming(true)}><Pencil size={20} /></HintButton>
       <HintButton hint="Duplicate: make an editable copy" aria-label="Duplicate" input={env.input} side="top" className="ux-job-btn tbr-icon-act" onClick={() => duplicate(current)}><Copy size={20} /></HintButton>
       <HintButton hint="Export this roster as a file" aria-label="Export" input={env.input} side="top" className="ux-job-btn tbr-icon-act" onClick={() => notify(`“${current.name}” exported`)}><ArrowDownToLine size={20} /></HintButton>
       <HintButton hint="Delete this roster (asks first)" aria-label="Delete" input={env.input} side="top" wrapClassName="end" className="ux-job-btn destructive tbr-icon-act" onClick={() => session.setDeleting(current.name)}><Trash2 size={20} /></HintButton>
+      </> : <>
+        <HintButton hint="Rename this roster" input={env.input} side="top" className="ux-job-btn" onClick={() => setRenaming(true)}><Pencil size={16} />Rename</HintButton>
+        <HintButton hint="Duplicate: make an editable copy" input={env.input} side="top" className="ux-job-btn" onClick={() => duplicate(current)}><Copy size={16} />Duplicate</HintButton>
+        <HintButton hint="Export this roster as a file" input={env.input} side="top" className="ux-job-btn" onClick={() => notify(`“${current.name}” exported`)}><ArrowDownToLine size={16} />Export</HintButton>
+        <HintButton hint="Delete this roster (asks first)" input={env.input} side="top" wrapClassName="end" className="ux-job-btn destructive" onClick={() => session.setDeleting(current.name)}><Trash2 size={16} />Delete</HintButton>
+      </>}
     </div>
     <section className="tb-nx-module tb-nx-roster-facts" aria-label="Roster details">
       <div className="tb-nx-head"><h3>Details</h3></div>

@@ -1,5 +1,8 @@
 /*
- * ==== Tablet redraw (Proposal "open-look-tablet-sweep", user feedback 2026-12-03 on the phone, carried to the tablet) ====
+ * ==== Tablet redraw ("open-look-tablet-sweep", user feedback 2026-12-03 on the phone, carried to the tablet) ====
+ * Built with AI-1 (S1, S2, B2) and promoted to Current 2026-12-06: rules scoped to :root[data-look] apply on every track. The app
+ * draws the phone's status edge sections on the tablet too (the source detail and update report are the phone's screens in a
+ * pane), so the raised surface is replaced by the edge at the end of this file. Parts not built stay on :root[data-look="next"].
  * The phone redraw's direction at tablet width (next-phone-redraw-a/-b.css):
  *   - A status that asks for an action is one quietly raised section: soft surface and shadow, no border, radius 16 (an exception
  *     to the no-card rule, user 2026-12-03). Its icon and title line, a few lines on the text column, one action row at its end.
@@ -10,9 +13,9 @@
  *   - A button shows an icon or a text, never both (icon-only where the icon is clear, with the action as its accessible name).
  *   - A quieter favourite (star) mark.
  * Markup: TabletRaised.tsx (Tbr* pieces), TabletSources.tsx, TabletLayers.tsx, TabletPages.tsx, TabletEditor.tsx, read with
- * useTabletNextLook(). Everything is scoped to the tablet app (the Foldable reuses the pieces under .duo-app and stays Current).
+ * useTabletOpenLook() (built) or useTabletNextLook() (not built). Everything is scoped to the tablet app (the Foldable reuses the pieces under .duo-app and stays Current).
  */
-:root[data-look="next"] .tb-app:not(.duo-app) {
+:root[data-look] .tb-app:not(.duo-app) {
   /* Dark is the base of the --ux-* tokens; light overrides. The raised surface sits one step above the page in both. */
   --tbr-raised: color-mix(in srgb, var(--ux-surface-2) 82%, var(--ux-bg));
   --tbr-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px -4px rgba(0, 0, 0, 0.45);
@@ -95,7 +98,6 @@
   .tb-flow .dts-last-head .dtp-chip { display: none }
   .tb-flow .dts-last-update > .dtp-progress { margin: 2px 0 0 38px }
   .tb-flow .dts-last-actions { justify-content: flex-end; gap: 6px 8px; margin: 0 }
-  .tb-flow .dts-last-actions > .dtp-btn > svg { display: none }
   .tb-flow .dts-last-actions > .dtp-btn { height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--tbr-tonal); color: var(--nx-accent-text); font-size: 14.5px; font-weight: 600 }
   .tb-flow .dts-last-actions > .dtp-btn.primary { background: var(--ux-accent); color: var(--ux-accent-ink); font-weight: 700 }
 
@@ -112,9 +114,12 @@
   .tb-flow .dts-report .dtp-notice.accent:has(> .dtp-btn) { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: 14px; align-items: center; color: var(--ux-ink) }
   .tb-flow .dts-report .dtp-notice.accent:has(> .dtp-btn) > svg { justify-self: center; color: var(--nx-accent-text) }
   .tb-flow .dts-report .dtp-notice.accent > .dtp-btn.primary { background: var(--ux-accent); color: var(--ux-accent-ink); font-weight: 700 }
-  .tb-flow .dts-report .dtp-btn > svg { display: none }
   .tb-flow .dts-report .dtp-notice.accent:has(> .dtp-btn) { margin-top: 12px }
 
+}
+
+/* Not built: icon-only row actions (B1, "an icon or a text, never both", is undecided; the app keeps icon and text). Stays on Next. */
+:root[data-look="next"] .tb-app:not(.duo-app) {
   /* ---------- Add game data, Collection, Search GitHub: a row's action is an icon (an icon or a text, never both). The full action
      stays the accessible name (Install …, Update …, … is installed). Install is the filled one; a running job keeps its words. ---------- */
   .tb-flow .dts-listing > button.dtp-btn:has(> svg) { width: 44px; min-width: 44px; height: 44px; padding: 0; gap: 0; border: 0; border-radius: 999px; background: var(--tbr-tonal); color: var(--nx-accent-text); font-size: 0 }
@@ -122,7 +127,10 @@
   .tb-flow .dts-listing > button.dtp-btn[aria-label^="Install "] { background: var(--ux-accent); color: var(--ux-accent-ink) }
   .tb-flow .dts-listing > button.dtp-btn.dts-quiet:has(> svg) { background: transparent; color: var(--ux-ok) }
   &.tb-pointer .tb-flow .dts-listing > button.dtp-btn:has(> svg):not([aria-label^="Install "]):hover { background: var(--nx-hover) }
+}
 
+/* Not built (A3): stays on Next. */
+:root[data-look="next"] .tb-app:not(.duo-app) {
   /* ---------- A3 Requirement check and Roster open: the action row at the foot of the sheet, the filled primary last; a secondary
      is quiet text; buttons on a review line are the same shapes, compact ---------- */
   .tbs-body .tbr-foot { position: sticky; bottom: -24px; z-index: 2; display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin: 2px -20px -24px; padding: 12px 20px 20px; background: linear-gradient(to bottom, transparent, var(--ux-bg) 14px) }
@@ -133,14 +141,20 @@
   .lyr-tablet .lyr-review-line > .lyr-btn { min-height: 36px; height: auto; padding: 0 14px; border: 0; border-radius: 999px; background: var(--tbr-tonal); box-shadow: none; color: var(--nx-accent-text); font-size: 13.5px; font-weight: 600 }
   .lyr-tablet .lyr-review-line > .lyr-btn.primary { background: var(--ux-accent); color: var(--ux-accent-ink); font-weight: 700 }
   &.tb-pointer .lyr-tablet :is(.lyr-review-actions, .lyr-review-line) > .lyr-btn:not(.primary):hover { background: var(--nx-hover) }
+}
 
+/* Not built (R2 stars): stays on Next. */
+:root[data-look="next"] .tb-app:not(.duo-app) {
   /* ---------- A quieter favourite mark (R2-03 stars): a smaller, faint outline; the starred star small and filled; the Starred
      heading is muted like the other group headings, its glyph in the accent ---------- */
   .ws-star.touch:not(.on) { color: color-mix(in srgb, var(--ux-muted) 55%, transparent) }
   .ws-star.touch svg { width: 16px; height: 16px; stroke-width: 1.7 }
   .ws-starred-head { color: var(--ux-muted) !important }
   .ws-starred-label svg { color: var(--nx-accent-text) }
+}
 
+/* Not built: an icon or a text, never both (B1 undecided; AI1-I1 keeps the icons on the Rosters detail and the unit pane). Stays on Next. */
+:root[data-look="next"] .tb-app:not(.duo-app) {
   /* ---------- An icon or a text, never both: the Rosters detail and the unit pane actions are icons (44 pt, the action as their
      accessible name and hint); Open roster, Continue roster and Update to … are words only ---------- */
   .tb-nx-actions { gap: 4px }
@@ -152,4 +166,23 @@
   :is(.tb-nx-actions, .tbe-unit-actions) .ux-job-btn.tbr-icon-act:not(:disabled):active { background: var(--nx-press) }
   .tbe-nx-detail .tbe-unit-actions.tbr-icon-acts { gap: 4px; margin-left: -10px }
 }
+
+/* Not built (B1, undecided; AI1-I1 keeps the icons, e.g. Check rosters): text-only buttons stay on Next. */
 :root[data-look="next"] .tb-app:not(.duo-app) .tb-select-foot .ux-job-btn > svg { display: none }
+:root[data-look="next"] .tb-app:not(.duo-app) .tb-flow .dts-last-actions > .dtp-btn > svg { display: none }
+:root[data-look="next"] .tb-app:not(.duo-app) .tb-flow .dts-report .dtp-btn > svg { display: none }
+
+/* As built (AI-1): on the tablet a status that asks for an action is the phone's status edge section, no raised surface: a 4 pt
+   edge in the status colour down its leading side (accent changed by an update, green ok, amber needs something, red failed or
+   removed, grey off), the text on the pane's text column. The last update card and the changed rosters of the update report too. */
+:root[data-look] .tb-app:not(.duo-app) {
+  .tbr-sec, .tb-flow .dts-last-update, .tb-flow .dts-changed-card, .tb-flow .dts-report .dtp-notice.accent:has(> .dtp-btn) { position: relative; margin: 0 0 0 -16px; padding: 6px 0 6px 16px; border-radius: 0; background: transparent; box-shadow: none }
+  .tbr-sec::before, .tb-flow .dts-last-update::before, .tb-flow .dts-changed-card::before, .tb-flow .dts-report .dtp-notice.accent:has(> .dtp-btn)::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 4px; border-radius: 2px; background: var(--ux-accent) }
+  .tbr-sec[data-tone="ok"]::before { background: var(--ux-ok) }
+  .tbr-sec[data-tone="warn"]::before { background: var(--ux-warn) }
+  .tbr-sec[data-tone="err"]::before, .tb-flow .dts-last-update.failed::before { background: var(--ux-err) }
+  .tbr-sec[data-tone="muted"]::before { background: var(--ux-muted) }
+  .tb-flow .dts-last-update.failed { box-shadow: none }
+  .tbr-sec + .tbr-sec { margin-top: 8px }
+}
+
