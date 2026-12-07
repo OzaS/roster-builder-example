@@ -118,3 +118,12 @@
   .lyr-phone .lyr-review-line > .lyr-btn { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--nxp-tonal); box-shadow: none; color: var(--ux-accent); font-size: 13px; font-weight: 600 }
   .lyr-phone .lyr-review-line > .lyr-btn.primary { background: var(--ux-accent); color: var(--ux-accent-ink); font-weight: 700 }
 }
+
+/* As built (AI1-P3, approved 2026-12-06): a long list (installed factions) unfolds in place under its summary row, as plain lines
+   on the text column; Install more (with its icon, AI1-I1) ends it. */
+:root[data-look] :is(.device-frame.phone, .design-elements-panel.phone) {
+  .nxr-unfold { display: grid; justify-items: start; gap: 4px; padding: 0 0 8px }
+  .nxr-unfold > ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; color: var(--ux-ink); font-size: 14px; line-height: 20px }
+  .nxr-unfold > .nxr-btn { margin-left: calc(-1 * var(--nxp-pad)) }
+  .nxr-btn > svg { flex: none }
+}

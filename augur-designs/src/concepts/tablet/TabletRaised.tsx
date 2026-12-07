@@ -16,9 +16,9 @@ export function TbrSection({ icon, tone = 'accent', title, sub, children, action
   </section>;
 }
 
-/** The action row's buttons: text only (an icon or a text, never both). */
-export function TbrButton({ tone = 'tonal', danger = false, small = false, children, onClick, disabled, label }: { tone?: 'primary' | 'tonal' | 'quiet'; danger?: boolean; small?: boolean; children: ReactNode; onClick?: () => void; disabled?: boolean; label?: string }) {
-  return <button type="button" className={`tbr-btn ${tone}${danger ? ' danger' : ''}${small ? ' sm' : ''}`} aria-label={label} onClick={onClick} disabled={disabled}>{children}</button>;
+/** The action row's buttons. `icon` (AI1-I1, as built): the app keeps an icon beside the word on some actions (View on GitHub, Switch, Install more, Remove). */
+export function TbrButton({ tone = 'tonal', danger = false, small = false, children, onClick, disabled, label, icon }: { tone?: 'primary' | 'tonal' | 'quiet'; danger?: boolean; small?: boolean; children: ReactNode; onClick?: () => void; disabled?: boolean; label?: string; icon?: ReactNode }) {
+  return <button type="button" className={`tbr-btn ${tone}${danger ? ' danger' : ''}${small ? ' sm' : ''}`} aria-label={label} onClick={onClick} disabled={disabled}>{icon}{children}</button>;
 }
 
 /** The source's facts: a few quiet lines without labels. */

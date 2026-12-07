@@ -184,5 +184,8 @@
   .tbr-sec[data-tone="muted"]::before { background: var(--ux-muted) }
   .tb-flow .dts-last-update.failed { box-shadow: none }
   .tbr-sec + .tbr-sec { margin-top: 8px }
+  /* AI1-I1 (as built): a few actions keep their icon beside the word. */
+  .tbr-btn { gap: 6px }
+  .tbr-btn > svg { flex: none }
 }
 
