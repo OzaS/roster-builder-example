@@ -492,7 +492,8 @@
 /* ============================== desktop redraw (user feedback 2026-12-03, carried to the desktop 2026-12-05) ============================== */
 /* The phone run's direction (next-phone-redraw-a/-b.css) at desktop width. Markup: DesktopNext.tsx (NxdSection), the Next
    branches in DesktopPages.tsx (source detail, update banner) and DesktopSourceFlows.tsx (last update, update report, collection
-   row actions), DesktopDice.tsx (Dice simulator). Proposals: open-look-desktop-sweep, desktop-dice-simulator. */
+   row actions), DesktopDice.tsx (Dice simulator). Built with AI-1 and promoted (open-look-desktop-sweep); the Dice simulator
+   (desktop-dice-simulator) and the icon-only buttons stay on Next. */
 :root[data-look] .dt-app:not(.tb-shim) {
   --nxd-raised: color-mix(in srgb, var(--ux-surface-2) 70%, var(--dt-pane));
   --nxd-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 22px -6px rgba(0, 0, 0, .45);

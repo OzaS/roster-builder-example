@@ -1473,7 +1473,7 @@ function Library({ props }: { props: ConceptProps }) {
           {isV2 ? <section className="ux-all-rosters" aria-labelledby="all-rosters-heading">
             <div className="ux-result-label" id="all-rosters-heading">{activeFilter}</div>
             {filteredRosters.length ? filteredRosters.map((r) => next ? (
-              // Next (open-look-phone-sweep): the Lists row, a status edge and the points on the right, no box.
+              // Next (Roster Organizer, not built): the Lists row, a status edge and the points on the right, no box.
               <button key={r.name} type="button" className="ux-lf-roster ux-nx-row" onClick={() => props.onNavigate("overview")}><span className="ux-nx-edge" aria-hidden data-tone="ok" /><span className="ux-nx-row-main"><strong>{r.name}</strong><small>{r.sub}</small></span><span className="ux-nx-row-end"><b>{r.pts}</b></span></button>
             ) : <button key={r.name} type="button" className="ux-list-card" onClick={() => props.onNavigate("overview")}><span><strong>{r.name}</strong><small>{r.sub}</small></span><b>{r.pts}</b></button>) : <div className="ux-search-empty"><Search size={19} /><strong>No matching rosters</strong><small>Try a different name or filter.</small></div>}
           </section> : null}

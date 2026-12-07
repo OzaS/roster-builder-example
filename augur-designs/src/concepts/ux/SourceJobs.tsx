@@ -1101,7 +1101,7 @@ function SourceDetailCurrent({ props }: { props: ConceptProps }) {
   );
 }
 
-// ---------------------------------------------------------------- Next: phone redraw of source detail and update report (Proposal, open-look-phone-sweep)
+// ---------------------------------------------------------------- phone redraw of source detail and update report (open-look-phone-sweep; built with AI-1, promoted to Current)
 // User 2026-12-03: the open versions were noisy ("labels all over the page"). A status that asks for an action is one section
 // with no surface, anchored by a status edge as on the roster rows (option B, user 2026-12-05), with its few lines and its actions
 // right-aligned at its end; everything else is quiet: the source's facts are a short block of plain lines, long lists are one
