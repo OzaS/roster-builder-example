@@ -236,7 +236,7 @@ export function buildIndex(entryName: (id: string) => string, entryKind: (id: st
  * ===================================================================================================================== */
 
 export type RunOption = { id: string; name: string; kind: "count" | "choice" | "toggle"; min: number; max: number; cost: number; per?: "model"; choices?: { id: string; name: string; cost: number }[]; def?: string; note?: string };
-export type RunUnit = { id: string; name: string; category: string; cost: number; options: RunOption[]; profile: { head: string[]; rows: string[][] }; rules: { name: string; text: string }[] };
+export type RunUnit = { id: string; name: string; category: string; cost: number; options: RunOption[]; profile: { head: string[]; rows: string[][] }; rules: { name: string; text: string; from?: string }[] };
 
 export const runCatalogue: RunUnit[] = [
   {

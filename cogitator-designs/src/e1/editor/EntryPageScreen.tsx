@@ -10,6 +10,7 @@ import { flagsFrom, LinkedPage } from "./page";
 import { Pill } from "./parts";
 import { BackForward, Sidebar, SourceList, Win, type Mode } from "./shell";
 import { TEXT_MIN } from "./SourceScreen";
+import { demoWithNumbers, NUMBER_RULE, NumberRulePage, UsedNumbersPage } from "./RuleNumbers";
 import { ashLodge, CINDER, InheritedCellsPage, x0WithAshLodge } from "./InheritedCells";
 import { x0Tables } from "../redundancy/data";
 import { PageTools, Tip } from "./toolbar";
@@ -23,8 +24,8 @@ import "./feedback.css";
  * inherited `$` cell shows the base's text and language tag, on the X0 dataset (`InheritedCells`). Static starting states,
  * no focus on mount.
  */
-export type EntryPageState = "toolbar" | "toolbar-menu" | "toolbar-tip" | "rule-text" | "label-text" | "resize-list" | "resize-split" | "cell-edit" | "inherited-text" | "inherited-text-tip";
-export const entryPageStates: EntryPageState[] = ["toolbar", "toolbar-menu", "toolbar-tip", "rule-text", "label-text", "resize-list", "resize-split", "cell-edit", "inherited-text", "inherited-text-tip"];
+export type EntryPageState = "toolbar" | "toolbar-menu" | "toolbar-tip" | "rule-text" | "label-text" | "resize-list" | "resize-split" | "cell-edit" | "inherited-text" | "inherited-text-tip" | "rule-number" | "rule-number-rule";
+export const entryPageStates: EntryPageState[] = ["toolbar", "toolbar-menu", "toolbar-tip", "rule-text", "label-text", "resize-list", "resize-split", "cell-edit", "inherited-text", "inherited-text-tip", "rule-number", "rule-number-rule"];
 
 const SQUAD = "iron-wardens:warden-squad";
 const CAPTAIN = "iron-wardens:warden-captain";
@@ -94,7 +95,8 @@ function Handle({ x, label, value, min, max, active, tip, onChange, onReset, onD
 export function EntryPageScreen({ mode, state = "toolbar", interactive }: { mode: Mode; state?: string; interactive: boolean }) {
   const s = (entryPageStates.includes(state as EntryPageState) ? state : "toolbar") as EntryPageState;
   const inherited = s === "inherited-text" || s === "inherited-text-tip";
-  const entry = inherited ? CINDER : s === "rule-text" ? RULE : s === "label-text" ? CAPTAIN : SQUAD;
+  const numberRule = s === "rule-number-rule";
+  const entry = inherited ? CINDER : numberRule ? NUMBER_RULE : s === "rule-text" ? RULE : s === "label-text" ? CAPTAIN : SQUAD;
   const split = s === "resize-split";
   const resizing = s === "resize-list";
 
@@ -110,7 +112,7 @@ export function EntryPageScreen({ mode, state = "toolbar", interactive }: { mode
 
   const pageIssues = allDiagnostics.filter((d) => d.where === entry || d.where.startsWith(`${entry}/`));
   const placed = allDiagnostics.map((d) => place(d)).filter((p): p is NonNullable<typeof p> => Boolean(p && p.module === ironWardens.id));
-  const listSource = inherited ? ashLodge : s === "rule-text" ? sourceById("demo-skirmish")! : sourceById("iron-wardens")!;
+  const listSource = inherited ? ashLodge : numberRule ? demoWithNumbers : s === "rule-text" ? sourceById("demo-skirmish")! : sourceById("iron-wardens")!;
 
   /* FB9: Attack on Warden Squad's profile table, in place; the keys under the table. */
   const cellEdit = s === "cell-edit" ? { [PROFILE]: { cell: 1, content: <>4<span className="cg-caret" aria-hidden /></> } } : undefined;
@@ -120,7 +122,7 @@ export function EntryPageScreen({ mode, state = "toolbar", interactive }: { mode
   /* FB7: the text behind `$` shown resolved, with its language. */
   const texts = s === "label-text" ? { [LABEL]: "Squad leader" } : undefined;
 
-  const page = inherited ? <InheritedCellsPage tip={s === "inherited-text-tip"} /> : s === "rule-text" ? <RulePage /> : (
+  const page = inherited ? <InheritedCellsPage tip={s === "inherited-text-tip"} /> : s === "rule-text" ? <RulePage /> : numberRule ? <NumberRulePage /> : s === "rule-number" ? <UsedNumbersPage /> : (
     <LinkedPage key={s} id={entry} module={ironWardens} flags={flagsFrom(placed)} sel={split ? { line: SQUAD_DECL + 2, onSelect: () => undefined } : undefined}
       after={after} cellEdit={cellEdit} texts={texts} noTail={split} />
   );
@@ -129,11 +131,11 @@ export function EntryPageScreen({ mode, state = "toolbar", interactive }: { mode
       onFix={() => undefined} onUndo={() => undefined} onDiff={() => undefined} onAll={() => undefined} onChecks={() => undefined} onInsert={() => undefined} onProperties={() => undefined} />
   );
 
-  const crumbs = inherited ? <>Ash Lodge<span>/</span>Cinder Warden</> : s === "rule-text" ? <>Demo Skirmish<span>/</span>Shield Wall</> : s === "label-text" ? <>Iron Wardens<span>/</span>Warden Captain</> : <>Iron Wardens<span>/</span>Warden Squad</>;
+  const crumbs = inherited ? <>Ash Lodge<span>/</span>Cinder Warden</> : s === "rule-text" ? <>Demo Skirmish<span>/</span>Shield Wall</> : numberRule ? <>Demo Skirmish<span>/</span>Scout {"{x}"}</> : s === "label-text" ? <>Iron Wardens<span>/</span>Warden Captain</> : <>Iron Wardens<span>/</span>Warden Squad</>;
   const main = (
     <main className="d-main" aria-label="Entry">
       <header className="d-top">
-        <BackForward back={s === "rule-text" ? "Warden Squad" : inherited ? "Ash Priest" : undefined} />
+        <BackForward back={s === "rule-text" || numberRule ? "Warden Squad" : inherited ? "Ash Priest" : undefined} />
         <span className="d-crumbs">{crumbs}</span>
         <span className="d-spacer" />
         <PageTools key={s} interactive={interactive} menu={s === "toolbar-menu"} tip={s === "toolbar-tip" ? "checks" : null} source={split} />

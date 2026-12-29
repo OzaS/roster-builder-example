@@ -131,6 +131,7 @@
 .fc-cg .cg-rn-table td { padding: 3px 12px 3px 8px; border: 1px solid var(--cg-line); }
 .fc-cg .cg-rn-rule { line-height: 1.45; font-size: var(--cg-text-small); }
 .fc-cg .cg-rn-rule strong { margin-right: 6px; font-weight: 600; }
+.fc-cg .cg-rn-rule .cg-rn-from { margin-left: 8px; }
 .fc-cg .cg-rn-break { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--cg-line); color: var(--cg-muted); font-size: var(--cg-text-small); font-variant-numeric: tabular-nums; }
 .fc-cg .cg-rn-break strong { color: var(--cg-ink); font-weight: 600; }
 .fc-cg .cg-rn-moves { display: grid; gap: 2px; }
