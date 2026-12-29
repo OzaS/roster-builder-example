@@ -5,6 +5,7 @@ import {
 import { useEffect, useState, type ReactNode } from "react";
 import { DiagIcon, KindIcon } from "../../glyphs";
 import { SynText } from "../editor/code";
+import { combinedRules, NUMBER_UNIT } from "../editor/RuleNumbers";
 import { runCatalogue, runCategories, startRoster, type RunOption, type RunSel, type RunUnit } from "./data";
 import { SaveOver, ScenarioStartList, ScenarioStrip, scenarioCatalogue, scenarioRoster, type ScenarioFileState } from "./scenario";
 
@@ -15,7 +16,7 @@ import { SaveOver, ScenarioStartList, ScenarioStrip, scenarioCatalogue, scenario
  * full (the 960 px window). Every value from the tokens; the new classes are `cg-rn-*` in `layers.css`.
  */
 
-export type RunnerState = "empty" | "progress" | "reloaded" | "error" | "review" | "save-test" | "detached" | "narrow"
+export type RunnerState = "empty" | "rule-numbers" | "progress" | "reloaded" | "error" | "review" | "save-test" | "detached" | "narrow"
   /* SG2b-D Proposal (J5, J7, Q3): the scenarios at the start, a scenario open, Save over, the scenario file beside it. */
   | "scenarios" | "scenario" | "save-over" | "scenario-file"
   /* SG2b-D round 2 (SB12b, Proposal): the scenario file edited in the text view, and a save refused. */
@@ -116,7 +117,9 @@ export function RunnerPane({ state, variant, interactive, onOpenEntry, reveal, o
     if (hit) setSel(hit.uid);
   }, [reveal]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const cat = scenario ? scenarioCatalogue(catalogueFor(build)) : catalogueFor(build);
+  /* RN4: Warden Squad with two numbered rules, combined over the unit. */
+  const cat = scenario ? scenarioCatalogue(catalogueFor(build))
+    : state === "rule-numbers" ? catalogueFor(build).map((u) => (u.id === NUMBER_UNIT ? { ...u, rules: combinedRules } : u)) : catalogueFor(build);
   const issues = validate(cat, roster);
   const total = roster.reduce((sum, s) => { const u = cat.find((x) => x.id === s.unit); return sum + (u ? costOf(u, s) : 0); }, 0);
   const layersLabel = withLayers ? `Dataset + ${draft ? 4 : 3} layers` : "Dataset alone";
@@ -420,7 +423,7 @@ function SelDetail({ unit, sel, label, captain, issues, onValue, onOpen, onRemov
       {unit.rules.length ? (
         <>
           <p className="cg-rn-h2">Rules</p>
-          {unit.rules.map((r) => <p key={r.name} className="cg-rn-rule"><strong>{r.name}</strong>{r.text}</p>)}
+          {unit.rules.map((r) => <p key={r.name} className="cg-rn-rule"><strong>{r.name}</strong>{r.text}{r.from ? <span className="d-muted cg-rn-from">{r.from}</span> : null}</p>)}
         </>
       ) : null}
       <p className="cg-rn-break">{unit.cost} unit{unit.options.map((o) => { const c = optionCost(o, sel.values[o.id], models); return c ? ` + ${c} ${o.name.split(" › ").pop()?.toLowerCase()}` : ""; }).join("")} = <strong>{costOf(unit, sel)} pts</strong></p>

@@ -164,6 +164,8 @@ export const editorScreens: E1Screen[] = [
       { id: "cell-edit", title: "A profile cell edited in place" },
       { id: "inherited-text", title: "XL-A7: a derived profile's inherited $ cell shows the base's text" },
       { id: "inherited-text-tip", title: "XL-A7: the inherited cell's tooltip" },
+      { id: "rule-number", title: "RN1: a used rule shows its number" },
+      { id: "rule-number-rule", title: "RN2: the Number property on the rule's page" },
       { id: "category-complete", title: "SG2b-D (Q5): a category field completes" },
     ],
     tryIt: [

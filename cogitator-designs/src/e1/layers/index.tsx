@@ -71,6 +71,7 @@ export const layerScreens: E1Screen[] = [
       { id: "save-test", title: "Save as test scenario" },
       { id: "detached", title: "Detached window, live menu open" },
       { id: "narrow", title: "960 px window" },
+      { id: "rule-numbers", title: "RN4: the combined number and its sources" },
       { id: "scenarios", title: "SG2b-D: the start lists the scenarios, Open scenario…" },
       { id: "scenario", title: "SG2b-D: a scenario open, its expectations against now" },
       { id: "save-over", title: "SG2b-D: Save over scenario, what changes" },

@@ -9,6 +9,7 @@ import { CodeHead, CodeStatus, CodeView } from "../editor/code";
 import { LinkedPage } from "../editor/page";
 import { Pill } from "../editor/parts";
 import { BackForward, EditorGrid, Sidebar, Win, type Mode, useWindowKeys } from "../editor/shell";
+import { UsedNumbersPage } from "../editor/RuleNumbers";
 import { RunnerPane, type RunnerState } from "./runner";
 import { SCENARIO_FILE, ScenarioFileEdit, ScenarioFileNote, scenarioLines, type ScenarioFileState } from "./scenario";
 import "./layers.css";
@@ -21,7 +22,7 @@ import "./runner.css";
  * (or, by setting, a pause in typing) rebuilds the dataset and the runner swaps to the new build keeping the roster.
  */
 
-const ALL: RunnerState[] = ["empty", "progress", "reloaded", "error", "review", "save-test", "detached", "narrow", "scenarios", "scenario", "save-over", "scenario-file", "scenario-file-edit", "scenario-file-error"];
+const ALL: RunnerState[] = ["empty", "progress", "reloaded", "error", "review", "save-test", "detached", "narrow", "rule-numbers", "scenarios", "scenario", "save-over", "scenario-file", "scenario-file-edit", "scenario-file-error"];
 /** The page beside the runner keeps at least `pageMin`; the runner is at most what is left at the design width. */
 const RUNNER_MAX = layout.windowDesign - layout.sidebar - layout.pageMin; // 728
 
@@ -105,7 +106,7 @@ export function RunnerScreen({ mode, state = "progress", interactive }: { mode: 
     </div>
   ) : (
     <div className="d-scroll helper-collapsed">
-      <div className="d-doc"><LinkedPage key={entry} id={entry} module={ironWardens} folded={[lineOf(ironWardens, "upgrade banner ..1")]} /></div>
+      <div className="d-doc">{s === "rule-numbers" ? <UsedNumbersPage /> : <LinkedPage key={entry} id={entry} module={ironWardens} folded={[lineOf(ironWardens, "upgrade banner ..1")]} />}</div>
     </div>
   );
 
