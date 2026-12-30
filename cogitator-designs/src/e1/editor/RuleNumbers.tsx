@@ -59,7 +59,7 @@ export function UsedNumbersPage() {
   );
 }
 
-/** RN2: the rule's own page, `param x add max 3` as the Number property. */
+/** RN2: the rule's own page, `param x add once in unit max 3` as the Number property; the words say how it counts (user, 2026-12-29). */
 export function NumberRulePage() {
   return (
     <article className="d-page cg-linked-page">
@@ -69,7 +69,7 @@ export function NumberRulePage() {
       <p className="d-backlinks"><ArrowDownLeft size={14} /><span className="d-muted">2 backlinks</span><span className="d-mention">Warden Squad</span></p>
       <dl className="d-props">
         <div><dt><KindIcon kind="rule" size={14} />Kind</dt><dd>Rule<span className="d-muted"><span className="mono">{NUMBER_RULE}</span></span></dd></div>
-        <div><dt><Sigma size={14} />Number</dt><dd><span className="mono">x</span>adds up over the unit, at most 3</dd></div>
+        <div><dt><Sigma size={14} />Number</dt><dd><span className="mono">x</span>adds up over the unit; each source counts once, at most 3</dd></div>
         <div><dt><Layers size={14} />Layer</dt><dd>Base</dd></div>
       </dl>
       <div className="d-blocks">
